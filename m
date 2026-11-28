@@ -1,44 +1,44 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795910381;
-	b=R5gkBic7p3xCfkmt3bMZmkX8C/jHqoZifMcx0/CcO4suMV0aR8xjpxZ7N8O4ePQLa5c4
-	 5rd5IEgO75lH0FnOvPuEnqpTW4aJbol71Nenu4P07kRYuYFmbHaEkoZKqJw3AKvSAqwZR
-	 Nngy3MK0qvSAw7mvh/BDJd5PcCL2f2YDtxeL5fXnLatLr5C8A/5dqrJZq+qRXKIo+6OEt
-	 k6KFACJSvd+e8R9rxLjmfjRnD4HgAw2FX2UmyGifGYwsNlFv8YDqjm3HRkcrshgl4ifie
-	 L3jU4U/fVWA5QO62K8wJ10+PwUzJf+UfsKVcC9er9BLHw8eu6CmUNxG6sJeQmAF/yqg==
+	t=1795910395;
+	b=A4AaHgAeGJUN7dY6OjFIHudMCb97cvydtNB1yI0YbTWWsJvbIkdY2xoYJdHtGiq2B3ri
+	 eJgypvvkL9J3wypC0/7Tp0m0k7+IQA55N50n8H2IvssEay262N9F1bOK1We8bXH2E4/ZW
+	 fMOjdGHj8pbmxAsLVOpmDLT39F+jeNlyJ5ogPbsWNzq4lc4FAPr0SFKXJoA+Bu4HCqD9t
+	 nN0RBWUd5MCGrGdxwBuyzpM+mfx89LvnYbnIPaUjNy0ERGFT4bAdmYC2l2WBW/VMXHUl3
+	 wuvyPUA93YVdeuV9TCbGtotjLW1Ir8ZFpqXN69dk3AywLcCPXxxJuylJKc+DDfy0Ecw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795910381;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795910395;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=nIcdcpD1ZUIQsU0gGvBv55oeUi6kzx+QX6qII1wqsdE=;
-	b=jvh0xO3LC5KrO/oroQTn+MU9iBuTaFb/3XiyBMJsJeQJzbE+SkXl9vJaCR06jgdMGw5h
-	 wdmgRIvSuJqPgd/er9eKPBU2y7A67gVBIiP5TWcDjesoXXDjqCccoiwyXV12D6tXMjO6H
-	 CCaL+JzzXLNxGw923h7k6Y2ZVPpzx8/CXTkHJHSK38JTALO03OI0HJE+5AnEsL19Y6bog
-	 VkDSovZaEGwJ8e1jX+NQS3pKTqbYeWd9AwkiLcQAZFIirEIqAtHCF+4Oy0GDi4t+9+N8R
-	 Dk6o20nzXIl/XpQ6ydVzlALgcDTzIuHjzV/95Sr8sdn7wQSfJ+SMBBaTowkXO593g6A==
+	bh=kIJqRXYEpzu5fD8yC2GZ5603trhZDgOLT3e3HMJWDHw=;
+	b=h9ys2OxTV0Eq+PnbCsn9tP9rIgaTXiLM2FWCUMURm4y/JKTt+4x/1FEYom6tl0q+TaUI
+	 Rv5DlfULJm+MIgF5Pg+XbzGjQZt1we9wHN08Pu38n20gzKGzb3D9Ggv1agZme24qS02yd
+	 4Kh/S1OohKfUFlTIl20scN0orsWKjSF4sbYLLQhAY8Jq9ILS2OwVqPCuoo7W+Y0PyXt16
+	 U+O8zNylhzB7rhuVWzeaKV52hrTN7lsamsX9SgXoQOOUemkC09kpQ+J6GQR1j5T/BTGX/
+	 5gf89xzQuM7DLfczYDpXvxFTtzNO04A+deuR1lCFko5oaBYLAW3xFYCPAG/7QGpSKrA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ol4Z+mIY;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nsIMBMIO;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 25A29606A32D;
-	Sat, 28 Nov 2026 23:59:40 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 0B4BF606A339;
+	Sat, 28 Nov 2026 23:59:54 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ol4Z+mIY
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id D02ED1F0089C;
-	Sat, 28 Nov 2026 23:59:39 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nsIMBMIO
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 3C1E11F00898;
+	Sat, 28 Nov 2026 23:59:53 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1795910380;
-	bh=nIcdcpD1ZUIQsU0gGvBv55oeUi6kzx+QX6qII1wqsdE=;
+	s=k20260515; t=1795910394;
+	bh=kIJqRXYEpzu5fD8yC2GZ5603trhZDgOLT3e3HMJWDHw=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Ol4Z+mIYCGxHw2QmjiZ0E/jaI8AprBpphFMesOp36nGP+OygvyI8oyKd1ejOB+F4g
-	 QSDYcLx/ZUpstVq8bmhGjSLRdQAyS9MI4oqiYkLSqqKrJjup1HQD51BnUkqOhHQx8M
-	 yudTVcj41NMKi0HwxkGstoTaHd3nGr4FRlDjVZ7bc9tROxDOv1r3NnALVujzvNz8tZ
-	 D6HX2YHF/idOyhZszzamoRfknkNLnlKDrxN3ZHI2mB81BSIMScVim+ATghGZW8w+iV
-	 YyxvvWwGxAgZF75DaS8PN5kWXCdPll+woCho+Wjcq+noCTOli0cfOWyk2onecOvg14
-	 apYbxIdm9cvnw==
+	b=nsIMBMIOzR9w61TKzk6J7T7cvsAHwYq7joY39HDytzEFCByDK18M98fNVHawMoD7C
+	 Rj12KH03AR9UbxJC9g1ibN+ehM69xvtgNWD0/YGx7QUz8SbnK6kfVEbtRDDlMMig7q
+	 VEQBe8/OUrLQ1DNJ+a3ek2oqK6RM7alUS/NpDkv2kv+kqjdoF7E116k9JPEqyIrRqo
+	 1Zp2Ez5YI+PZilHfuAPZvcFC//dNZJDavt6vdRJ7Ex14jnjYVdlMw9fRJONU/ycEXQ
+	 IeytDCwt7SJVeXOQIAJxTQBrKSFiw/hSTyXLS7ctEq4446ZG3K2QEUoj1irzNlrFdI
+	 i7JIXhQs3+yjA==
 From: Jarkko Sakkinen <jarkko@kernel.org>
 To: fsdevel@vger.kernel.org
 Cc: Jarkko Sakkinen <jarkko@kernel.org>,
@@ -82,9 +82,9 @@ Cc: Jarkko Sakkinen <jarkko@kernel.org>,
 	Shuah Khan <skhan@linuxfoundation.org>,
 	Stephen Smalley <stephen.smalley.work@gmail.com>,
 	Zygmunt Krynicki <zygmunt.krynicki@canonical.com>
-Subject: [RFC PATCH v8 20/29] fs: Support FSCONFIG_SET_USERLAND in fsconfig()
-Date: Sun, 29 Nov 2026 01:57:59 +0200
-Message-ID: <20261128235808.2369970-21-jarkko@kernel.org>
+Subject: [RFC PATCH v8 23/29] security: Add userland LSM hooks
+Date: Sun, 29 Nov 2026 01:58:02 +0200
+Message-ID: <20261128235808.2369970-24-jarkko@kernel.org>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <20261128235808.2369970-1-jarkko@kernel.org>
 References: <20261128235808.2369970-1-jarkko@kernel.org>
@@ -99,634 +99,363 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-fsopen() and fsmount() gate on CAP_SYS_ADMIN in the caller's current
-mount namespace and initialize filesystem contexts from current's user
-and network namespaces, preventing an unprivileged external manager from
-creating superblocks and detached mounts for an unentered userland.
+Security modules need visibility into userland creation, teardown,
+namespace sharing, process entry, and userland-wide signal delivery so
+policies can attach per-userland security state and mediate operations
+on userland file descriptors.
 
-Add FSCONFIG_SET_USERLAND and the ->set_userland() fs_context operation
-so callers holding CAP_SYS_ADMIN in the target userland's user namespace
-can bind a newly opened fs_context to that userland once before offering
-parameters. Gate userland context binding on explicit FS_USERLAND_MOUNT
-opt-in (or FS_USERNS_DELEGATABLE), mark tmpfs, ramfs, and devpts with
-FS_USERLAND_MOUNT, refresh fc->cred when FSCONFIG_SET_USERLAND
-authorizes and initializes the context, and keep devpts pty_reserve
-restricted to host mounts.
+Add lbs_userland and userland->security blob management alongside
+security_userland_alloc(), security_userland_free(),
+security_userland_share(), security_userland_clone(), and
+security_userland_kill().
 
-Co-developed-by: David Howells <dhowells@redhat.com>
-Signed-off-by: David Howells <dhowells@redhat.com>
 Signed-off-by: Jarkko Sakkinen <jarkko@kernel.org>
 ---
- Documentation/filesystems/mount_api.rst |  32 +++++-
- fs/devpts/inode.c                       |   8 +-
- fs/filesystems.c                        |  15 +++
- fs/fs_context.c                         |  21 +++-
- fs/fsopen.c                             | 125 ++++++++++++++++++++++--
- fs/internal.h                           |   6 ++
- fs/namespace.c                          |  18 +++-
- fs/ramfs/inode.c                        |   2 +-
- include/linux/fs.h                      |   1 +
- include/linux/fs_context.h              |   6 ++
- include/uapi/linux/mount.h              |   1 +
- mm/shmem.c                              |   5 +-
- 12 files changed, 221 insertions(+), 19 deletions(-)
+ include/linux/lsm_hook_defs.h |  8 ++++
+ include/linux/lsm_hooks.h     |  3 ++
+ include/linux/security.h      | 37 ++++++++++++++++++
+ include/linux/userland.h      |  3 ++
+ kernel/userland.c             | 43 ++++++++++++++++-----
+ security/lsm_init.c           |  6 +++
+ security/security.c           | 72 +++++++++++++++++++++++++++++++++++
+ 7 files changed, 163 insertions(+), 9 deletions(-)
 
-diff --git a/Documentation/filesystems/mount_api.rst b/Documentation/filesystems/mount_api.rst
-index e8b94357b4df..55edc9fdd6fd 100644
---- a/Documentation/filesystems/mount_api.rst
-+++ b/Documentation/filesystems/mount_api.rst
-@@ -80,6 +80,7 @@ context.  This is represented by the fs_context structure::
- 		unsigned int		sb_flags_mask;
- 		unsigned int		s_iflags;
- 		enum fs_context_purpose	purpose:8;
-+		bool			userland_bound:1;
- 		...
- 	};
- 
-@@ -123,7 +124,8 @@ The fs_context fields are as follows:
-      There are a subset of the namespaces in use by the invoking process.  They
-      retain references on each namespace.  The subscribed namespaces may be
-      replaced by the filesystem to reflect other sources, such as the parent
--     mount superblock on an automount.
-+     mount superblock on an automount, or to the target userland's
-+     namespaces when bound via FSCONFIG_SET_USERLAND.
- 
-    * ::
- 
-@@ -186,6 +188,15 @@ The fs_context fields are as follows:
- 	FS_CONTEXT_FOR_RECONFIGURE	Change an existing mount
- 	==========================	======================================
- 
-+   * ::
+diff --git a/include/linux/lsm_hook_defs.h b/include/linux/lsm_hook_defs.h
+index 005a350681c3..17a88f722655 100644
+--- a/include/linux/lsm_hook_defs.h
++++ b/include/linux/lsm_hook_defs.h
+@@ -480,3 +480,11 @@ LSM_HOOK(int, 0, bdev_alloc_security, struct block_device *bdev)
+ LSM_HOOK(void, LSM_RET_VOID, bdev_free_security, struct block_device *bdev)
+ LSM_HOOK(int, 0, bdev_setintegrity, struct block_device *bdev,
+ 	 enum lsm_integrity_type type, const void *value, size_t size)
 +
-+       bool userland_bound:1
-+
-+     Set when the filesystem context has been bound to a target userland via
-+     FSCONFIG_SET_USERLAND.  Filesystems may inspect this flag (for example in
-+     ->init_fs_context() or ->parse_param()) to distinguish userland-delegated
-+     mounts from host mounts.
-+
- The mount context is created by calling vfs_new_fs_context() or
- vfs_dup_fs_context() and is destroyed with put_fs_context().  Note that the
- structure is not refcounted.
-@@ -214,6 +225,8 @@ The filesystem context points to a table of operations::
- 		int (*parse_param)(struct fs_context *fc,
- 				   struct fs_parameter *param);
- 		int (*parse_monolithic)(struct fs_context *fc, void *data);
-+		int (*set_userland)(struct fs_context *fc,
-+				    struct userland *userland);
- 		int (*get_tree)(struct fs_context *fc);
- 		int (*reconfigure)(struct fs_context *fc);
- 	};
-@@ -272,6 +285,23 @@ manage the filesystem context.  They are as follows:
-      finds it's the standard key-val list then it may pass it off to
-      generic_parse_monolithic().
- 
-+   * ::
-+
-+	int (*set_userland)(struct fs_context *fc,
-+			    struct userland *userland);
-+
-+     Called by FSCONFIG_SET_USERLAND after updating fc->user_ns, fc->net_ns,
-+     and fc->cred, setting fc->userland_bound, and re-running
-+     ->init_fs_context().  Filesystems opting into FS_USERLAND_MOUNT (or
-+     FS_USERNS_DELEGATABLE) that capture additional namespaces from current in
-+     ->init_fs_context() (such as PID or IPC namespaces) can implement this
-+     operation to rebind their private context to the target userland's
-+     namespaces.  It may update fc->user_ns, which must equal userland->user_ns
-+     on return or the bind fails with -EOPNOTSUPP.
-+
-+     On success it should return 0.  In the case of an error, it should return
-+     a negative error code and the context transitions to FS_CONTEXT_FAILED.
-+
-    * ::
- 
- 	int (*get_tree)(struct fs_context *fc);
-diff --git a/fs/devpts/inode.c b/fs/devpts/inode.c
-index bd1e8eb26edb..048c0f34d962 100644
---- a/fs/devpts/inode.c
-+++ b/fs/devpts/inode.c
-@@ -231,10 +231,14 @@ static int devpts_parse_param(struct fs_context *fc, struct fs_parameter *param)
- 
- 	switch (opt) {
- 	case Opt_uid:
-+		if (!kuid_has_mapping(fc->user_ns, result.uid))
-+			return invalf(fc, "Invalid uid");
- 		opts->uid = result.uid;
- 		opts->setuid = 1;
- 		break;
- 	case Opt_gid:
-+		if (!kgid_has_mapping(fc->user_ns, result.gid))
-+			return invalf(fc, "Invalid gid");
- 		opts->gid = result.gid;
- 		opts->setgid = 1;
- 		break;
-@@ -434,6 +438,8 @@ static int devpts_init_fs_context(struct fs_context *fc)
- 	fsi->mount_opts.max     = NR_UNIX98_PTY_MAX;
- 
- 	if (fc->purpose == FS_CONTEXT_FOR_MOUNT &&
-+	    !fc->userland_bound &&
-+	    fc->user_ns == &init_user_ns &&
- 	    current->nsproxy->mnt_ns == init_task.nsproxy->mnt_ns)
- 		fsi->mount_opts.reserve = true;
- 
-@@ -457,7 +463,7 @@ static struct file_system_type devpts_fs_type = {
- 	.init_fs_context = devpts_init_fs_context,
- 	.parameters	= devpts_param_specs,
- 	.kill_sb	= devpts_kill_sb,
--	.fs_flags	= FS_USERNS_MOUNT,
-+	.fs_flags	= FS_USERNS_MOUNT | FS_USERLAND_MOUNT,
++#ifdef CONFIG_USERLAND
++LSM_HOOK(int, 0, userland_alloc, struct userland *userland, unsigned int flags)
++LSM_HOOK(void, LSM_RET_VOID, userland_free, struct userland *userland)
++LSM_HOOK(int, 0, userland_share, struct userland *userland, struct ns_common *ns)
++LSM_HOOK(int, 0, userland_clone, struct userland *userland)
++LSM_HOOK(int, 0, userland_kill, struct userland *userland, int sig)
++#endif /* CONFIG_USERLAND */
+diff --git a/include/linux/lsm_hooks.h b/include/linux/lsm_hooks.h
+index 13621e9e233e..7c18370ac427 100644
+--- a/include/linux/lsm_hooks.h
++++ b/include/linux/lsm_hooks.h
+@@ -121,6 +121,9 @@ struct lsm_blob_sizes {
+ 	unsigned int lbs_bpf_map;
+ 	unsigned int lbs_bpf_prog;
+ 	unsigned int lbs_bpf_token;
++#ifdef CONFIG_USERLAND
++	unsigned int lbs_userland;
++#endif
  };
  
  /*
-diff --git a/fs/filesystems.c b/fs/filesystems.c
-index 3083d904df9b..9429844bf6bf 100644
---- a/fs/filesystems.c
-+++ b/fs/filesystems.c
-@@ -18,6 +18,7 @@
- #include <linux/uaccess.h>
- #include <linux/fs_parser.h>
- #include <linux/rculist.h>
-+#include "internal.h"
+diff --git a/include/linux/security.h b/include/linux/security.h
+index 9c8f8da83251..7d906ba97c6e 100644
+--- a/include/linux/security.h
++++ b/include/linux/security.h
+@@ -84,6 +84,7 @@ struct audit_krule;
+ struct ns_common;
+ struct user_namespace;
+ struct timezone;
++struct userland;
  
- /*
-  * Read-mostly filesystem drivers list.
-@@ -390,6 +391,20 @@ static struct file_system_type *__get_fs_type(const char *name, int len)
- 	return fs;
+ enum lsm_event {
+ 	LSM_POLICY_CHANGE,
+@@ -2471,4 +2472,40 @@ static inline void security_initramfs_populated(void)
  }
+ #endif /* CONFIG_SECURITY */
  
-+struct file_system_type *get_fs_type_noload(const char *name)
++#ifdef CONFIG_USERLAND
++#ifdef CONFIG_SECURITY
++int security_userland_alloc(struct userland *userland, unsigned int flags);
++void security_userland_free(struct userland *userland);
++int security_userland_share(struct userland *userland, struct ns_common *ns);
++int security_userland_clone(struct userland *userland);
++int security_userland_kill(struct userland *userland, int sig);
++#else
++static inline int security_userland_alloc(struct userland *userland,
++					  unsigned int flags)
 +{
-+	struct file_system_type *fs;
-+	const char *dot = strchr(name, '.');
-+	int len = dot ? dot - name : strlen(name);
-+
-+	fs = __get_fs_type(name, len);
-+	if (dot && fs && !(fs->fs_flags & FS_HAS_SUBTYPE)) {
-+		put_filesystem(fs);
-+		fs = NULL;
-+	}
-+	return fs;
-+}
-+
- struct file_system_type *get_fs_type(const char *name)
- {
- 	struct file_system_type *fs;
-diff --git a/fs/fs_context.c b/fs/fs_context.c
-index a50584df97be..cd004750b99c 100644
---- a/fs/fs_context.c
-+++ b/fs/fs_context.c
-@@ -249,6 +249,7 @@ EXPORT_SYMBOL(generic_parse_monolithic);
-  * @sb_flags: Filesystem/superblock flags (SB_*)
-  * @sb_flags_mask: Applicable members of @sb_flags
-  * @purpose: The purpose that this configuration shall be used for.
-+ * @init: Whether to initialise the filesystem context immediately.
-  *
-  * Open a filesystem and create a mount context.  The mount context is
-  * initialised with the supplied flags and, if a submount/automount from
-@@ -259,7 +260,8 @@ static struct fs_context *alloc_fs_context(struct file_system_type *fs_type,
- 				      struct dentry *reference,
- 				      unsigned int sb_flags,
- 				      unsigned int sb_flags_mask,
--				      enum fs_context_purpose purpose)
-+				      enum fs_context_purpose purpose,
-+				      bool init)
- {
- 	struct fs_context *fc;
- 	int ret = -ENOMEM;
-@@ -292,6 +294,9 @@ static struct fs_context *alloc_fs_context(struct file_system_type *fs_type,
- 		break;
- 	}
- 
-+	if (!init)
-+		return fc;
-+
- 	ret = fc->fs_type->init_fs_context(fc);
- 	if (ret < 0)
- 		goto err_fc;
-@@ -307,10 +312,16 @@ struct fs_context *fs_context_for_mount(struct file_system_type *fs_type,
- 					unsigned int sb_flags)
- {
- 	return alloc_fs_context(fs_type, NULL, sb_flags, 0,
--					FS_CONTEXT_FOR_MOUNT);
-+				FS_CONTEXT_FOR_MOUNT, true);
- }
- EXPORT_SYMBOL(fs_context_for_mount);
- 
-+struct fs_context *fs_context_for_unpriv_mount(struct file_system_type *fs_type)
-+{
-+	return alloc_fs_context(fs_type, NULL, 0, 0,
-+				FS_CONTEXT_FOR_MOUNT, false);
-+}
-+
- struct fs_context *fs_context_for_reconfigure(struct dentry *dentry,
- 					unsigned int sb_flags,
- 					unsigned int sb_flags_mask)
-@@ -320,7 +331,8 @@ struct fs_context *fs_context_for_reconfigure(struct dentry *dentry,
- 		return ERR_PTR(-EINVAL);
- 
- 	return alloc_fs_context(dentry->d_sb->s_type, dentry, sb_flags,
--				sb_flags_mask, FS_CONTEXT_FOR_RECONFIGURE);
-+				sb_flags_mask, FS_CONTEXT_FOR_RECONFIGURE,
-+				true);
- }
- 
- /**
-@@ -337,7 +349,8 @@ struct fs_context *fs_context_for_submount(struct file_system_type *type,
- 	struct fs_context *fc;
- 	int ret;
- 
--	fc = alloc_fs_context(type, reference, 0, 0, FS_CONTEXT_FOR_SUBMOUNT);
-+	fc = alloc_fs_context(type, reference, 0, 0, FS_CONTEXT_FOR_SUBMOUNT,
-+			      true);
- 	if (IS_ERR(fc))
- 		return fc;
- 
-diff --git a/fs/fsopen.c b/fs/fsopen.c
-index 70024870fefa..17c7289196f9 100644
---- a/fs/fsopen.c
-+++ b/fs/fsopen.c
-@@ -13,9 +13,14 @@
- #include <linux/security.h>
- #include <linux/anon_inodes.h>
- #include <linux/namei.h>
-+#include <linux/capability.h>
-+#include <linux/nsproxy.h>
-+#include <linux/userland.h>
-+#include <linux/user_namespace.h>
- #include <linux/file.h>
- #include <uapi/linux/mount.h>
- #include <linux/audit.h>
-+#include <net/net_namespace.h>
- #include "internal.h"
- #include "mount.h"
- 
-@@ -41,6 +46,80 @@ static inline const char *fetch_message_locked(struct fc_log *log, size_t len,
- 	return p;
- }
- 
-+/**
-+ * DOC: FSCONFIG_SET_USERLAND
-+ *
-+ * ``fsconfig(fsfd, FSCONFIG_SET_USERLAND, NULL, NULL, userland_fd)`` binds a newly
-+ * opened ``FS_USERLAND_MOUNT`` or ``FS_USERNS_DELEGATABLE`` filesystem context
-+ * to ``userland_fd`` once before parameters are supplied. Requires
-+ * ``CAP_SYS_ADMIN`` in the userland's user namespace and binds the context to the
-+ * userland's user, network, PID (``proc``), and IPC (``mqueue``) namespaces.
-+ */
-+static int fsconfig_set_userland(struct fs_context *fc, struct fs_parameter *param)
-+{
-+	struct user_namespace *user_ns;
-+	struct net *net;
-+	struct userland *c;
-+	int ret;
-+
-+	if (!userland_is_file(param->file))
-+		return -EINVAL;
-+
-+	c = param->file->private_data;
-+	user_ns = c->user_ns;
-+	if (!ns_capable(user_ns, CAP_SYS_ADMIN))
-+		return -EPERM;
-+	if (!(fc->fs_type->fs_flags &
-+	      (FS_USERLAND_MOUNT | FS_USERNS_DELEGATABLE)))
-+		return -EOPNOTSUPP;
-+
-+	if (fc->need_free && fc->ops && fc->ops->free)
-+		fc->ops->free(fc);
-+	fc->need_free = false;
-+	fc->fs_private = NULL;
-+	fc->s_fs_info = NULL;
-+	fc->ops = NULL;
-+	fc->sb_flags = 0;
-+	fc->global = false;
-+	security_free_mnt_opts(&fc->security);
-+
-+	scoped_guard(spinlock, &c->lock)
-+		net = get_net(c->ns->net_ns);
-+	put_cred(fc->cred);
-+	fc->cred = get_current_cred();
-+	put_net(fc->net_ns);
-+	fc->net_ns = net;
-+	put_user_ns(fc->user_ns);
-+	fc->user_ns = get_user_ns(user_ns);
-+
-+	fc->userland_bound = true;
-+	fc->userland_mnt_id = c->ns->mnt_ns->ns.ns_id;
-+
-+	ret = fc->fs_type->init_fs_context(fc);
-+	if (ret < 0) {
-+		fc->userland_bound = false;
-+		fc->phase = FS_CONTEXT_FAILED;
-+		return ret;
-+	}
-+	fc->need_free = true;
-+
-+	if (fc->ops->set_userland) {
-+		ret = fc->ops->set_userland(fc, c);
-+		if (ret < 0) {
-+			fc->userland_bound = false;
-+			fc->phase = FS_CONTEXT_FAILED;
-+			return ret;
-+		}
-+	}
-+	if (fc->user_ns != user_ns) {
-+		fc->userland_bound = false;
-+		fc->phase = FS_CONTEXT_FAILED;
-+		return -EOPNOTSUPP;
-+	}
-+	fc->phase = FS_CONTEXT_CREATE_PARAMS;
 +	return 0;
 +}
 +
- /*
-  * Allow the user to read back any error, warning or informational messages.
-  * Only one message is returned for each read(2) call.
-@@ -123,9 +202,11 @@ SYSCALL_DEFINE2(fsopen, const char __user *, _fs_name, unsigned int, flags)
- 	struct file_system_type *fs_type;
- 	struct fs_context *fc;
- 	const char *fs_name;
-+	bool priv;
- 	int ret;
++static inline void security_userland_free(struct userland *userland)
++{
++}
++
++static inline int security_userland_share(struct userland *userland,
++					  struct ns_common *ns)
++{
++	return 0;
++}
++
++static inline int security_userland_clone(struct userland *userland)
++{
++	return 0;
++}
++
++static inline int security_userland_kill(struct userland *userland, int sig)
++{
++	return 0;
++}
++#endif /* CONFIG_SECURITY */
++#endif /* CONFIG_USERLAND */
++
+ #endif /* ! __LINUX_SECURITY_H */
+diff --git a/include/linux/userland.h b/include/linux/userland.h
+index 48597945f3f3..b3a71692c1a8 100644
+--- a/include/linux/userland.h
++++ b/include/linux/userland.h
+@@ -64,6 +64,9 @@ enum userland_state {
+ struct userland {
+ 	refcount_t		usage;
+ 	int			exit_code;
++#ifdef CONFIG_SECURITY
++	void			*security;
++#endif
+ 	struct user_namespace	*user_ns;
+ 	struct nsproxy		*ns;
+ 	struct pid		*init_pid;
+diff --git a/kernel/userland.c b/kernel/userland.c
+index 985d1c187387..bbb160130e1f 100644
+--- a/kernel/userland.c
++++ b/kernel/userland.c
+@@ -40,15 +40,13 @@
+ #include <linux/uts_namespace.h>
+ #include <net/net_namespace.h>
+ #include <linux/idr.h>
++#include <linux/security.h>
+ #include <uapi/linux/userland.h>
  
--	if (!may_mount())
-+	priv = may_mount();
-+	if (!priv && !IS_ENABLED(CONFIG_USERLAND))
+ #include "exit.h"
+ 
+-void userland_put(struct userland *c)
++static void userland_free(struct userland *c)
+ {
+-	if (!c || !refcount_dec_and_test(&c->usage))
+-		return;
+-
+ 	if (c->ns)
+ 		put_nsproxy(c->ns);
+ 	if (c->init_pid)
+@@ -60,6 +58,15 @@ void userland_put(struct userland *c)
+ 	kfree(c);
+ }
+ 
++void userland_put(struct userland *c)
++{
++	if (!c || !refcount_dec_and_test(&c->usage))
++		return;
++
++	security_userland_free(c);
++	userland_free(c);
++}
++
+ static __poll_t userland_poll(struct file *file, poll_table *wait)
+ {
+ 	struct userland *userland = file->private_data;
+@@ -142,6 +149,7 @@ static long userland_share_nsfd(struct userland *c, unsigned long arg)
+ 	struct ns_common *old_time_children = NULL;
+ 	struct ns_common *old_ns = NULL;
+ 	struct ns_common *ns;
++	int ret;
+ 
+ 	if (arg > INT_MAX)
+ 		return -EBADF;
+@@ -172,6 +180,10 @@ static long userland_share_nsfd(struct userland *c, unsigned long arg)
+ 	if (!userland_may_use_ns(ns))
  		return -EPERM;
  
- 	if (flags & ~FSOPEN_CLOEXEC)
-@@ -137,17 +218,23 @@ SYSCALL_DEFINE2(fsopen, const char __user *, _fs_name, unsigned int, flags)
- 
- 	audit_log_fsopen(fs_name);
- 
--	fs_type = get_fs_type(fs_name);
-+	fs_type = priv ? get_fs_type(fs_name) : get_fs_type_noload(fs_name);
- 	kfree(fs_name);
- 	if (!fs_type)
--		return -ENODEV;
-+		return priv ? -ENODEV : -EPERM;
- 
--	fc = fs_context_for_mount(fs_type, 0);
-+	if (!priv && !(fs_type->fs_flags & FS_USERLAND_MOUNT)) {
-+		put_filesystem(fs_type);
-+		return -EPERM;
-+	}
++	ret = security_userland_share(c, ns);
++	if (ret)
++		return ret;
 +
-+	fc = priv ? fs_context_for_mount(fs_type, 0) :
-+		    fs_context_for_unpriv_mount(fs_type);
- 	put_filesystem(fs_type);
- 	if (IS_ERR(fc))
- 		return PTR_ERR(fc);
- 
--	fc->phase = FS_CONTEXT_CREATE_PARAMS;
-+	fc->phase = priv ? FS_CONTEXT_CREATE_NS : FS_CONTEXT_AWAITING_NS;
- 
- 	ret = fscontext_alloc_log(fc);
- 	if (ret < 0)
-@@ -222,7 +309,8 @@ static int vfs_cmd_create(struct fs_context *fc, bool exclusive)
- 	struct super_block *sb;
- 	int ret;
- 
--	if (fc->phase != FS_CONTEXT_CREATE_PARAMS)
-+	if (fc->phase != FS_CONTEXT_CREATE_NS &&
-+	    fc->phase != FS_CONTEXT_CREATE_PARAMS)
- 		return -EBUSY;
- 
- 	if (!mount_capable(fc))
-@@ -291,6 +379,8 @@ static int vfs_fsconfig_locked(struct fs_context *fc, int cmd,
- 	ret = finish_clean_context(fc);
- 	if (ret)
- 		return ret;
-+	if (fc->phase == FS_CONTEXT_AWAITING_NS && cmd != FSCONFIG_SET_USERLAND)
-+		return -EPERM;
- 	switch (cmd) {
- 	case FSCONFIG_CMD_CREATE:
- 		return vfs_cmd_create(fc, false);
-@@ -298,9 +388,17 @@ static int vfs_fsconfig_locked(struct fs_context *fc, int cmd,
- 		return vfs_cmd_create(fc, true);
- 	case FSCONFIG_CMD_RECONFIGURE:
- 		return vfs_cmd_reconfigure(fc);
-+	case FSCONFIG_SET_USERLAND:
-+		if (fc->phase != FS_CONTEXT_AWAITING_NS &&
-+		    fc->phase != FS_CONTEXT_CREATE_NS)
-+			return -EBUSY;
-+		return fsconfig_set_userland(fc, param);
-+
- 	default:
--		if (fc->phase != FS_CONTEXT_CREATE_PARAMS &&
--		    fc->phase != FS_CONTEXT_RECONF_PARAMS)
-+		if (fc->phase == FS_CONTEXT_CREATE_NS)
-+			fc->phase = FS_CONTEXT_CREATE_PARAMS;
-+		else if (fc->phase != FS_CONTEXT_CREATE_PARAMS &&
-+			 fc->phase != FS_CONTEXT_RECONF_PARAMS)
+ 	scoped_guard(spinlock, &c->lock) {
+ 		if (c->state != USERLAND_INIT)
  			return -EBUSY;
+@@ -320,6 +332,7 @@ int userland_send_signal(struct file *file, int sig,
+ 	bool any_perm = false;
+ 	int other_err = 0;
+ 	struct pid *pid;
++	int ret;
+ 	int nr;
  
- 		return vfs_parse_fs_param(fc, param);
-@@ -390,6 +488,10 @@ SYSCALL_DEFINE5(fsconfig,
- 		if (!_key || _value || aux < 0)
- 			return -EINVAL;
- 		break;
-+	case FSCONFIG_SET_USERLAND:
-+		if (_key || _value || aux < 0)
-+			return -EINVAL;
-+		break;
- 	case FSCONFIG_CMD_CREATE:
- 	case FSCONFIG_CMD_CREATE_EXCL:
- 	case FSCONFIG_CMD_RECONFIGURE:
-@@ -457,6 +559,12 @@ SYSCALL_DEFINE5(fsconfig,
- 			goto out_key;
- 		param.dirfd = aux;
- 		break;
-+	case FSCONFIG_SET_USERLAND:
-+		ret = -EBADF;
-+		param.file = fget(aux);
-+		if (!param.file)
-+			goto out_key;
-+		break;
- 	default:
- 		break;
+ 	if (info || flags || sig < 0 || !valid_signal(sig))
+@@ -329,6 +342,10 @@ int userland_send_signal(struct file *file, int sig,
+ 	if (READ_ONCE(userland->state) != USERLAND_RUNNING)
+ 		return -ESRCH;
+ 
++	ret = security_userland_kill(userland, sig);
++	if (ret)
++		return ret;
++
+ 	scoped_guard(rcu) {
+ 		read_lock(&tasklist_lock);
+ 		idr_for_each_entry(&pid_ns->idr, pid, nr) {
+@@ -492,20 +509,20 @@ static struct userland *userland_create(unsigned int flags)
+ 	user_ns = userland_create_user_ns();
+ 	if (IS_ERR(user_ns)) {
+ 		ret = PTR_ERR(user_ns);
+-		goto err_put;
++		goto err_free;
  	}
-@@ -482,6 +590,7 @@ SYSCALL_DEFINE5(fsconfig,
- 			putname(param.name);
- 		break;
- 	case FSCONFIG_SET_FD:
-+	case FSCONFIG_SET_USERLAND:
- 		if (param.file)
- 			fput(param.file);
- 		break;
-diff --git a/fs/internal.h b/fs/internal.h
-index ee3f796241ac..c7b57263ac83 100644
---- a/fs/internal.h
-+++ b/fs/internal.h
-@@ -40,12 +40,18 @@ int __block_write_begin_int(struct folio *folio, loff_t pos, unsigned len,
-  */
- extern void __init chrdev_init(void);
+ 	c->user_ns = user_ns;
+ 	ns_ref_active_get(user_ns);
  
-+/*
-+ * filesystems.c
-+ */
-+struct file_system_type *get_fs_type_noload(const char *name);
+ 	if (!ns_capable(user_ns, CAP_SYS_ADMIN)) {
+ 		ret = -EPERM;
+-		goto err_put;
++		goto err_free;
+ 	}
+ 
+ 	ns = create_new_namespaces(clone_flags, current, user_ns, NULL);
+ 	if (IS_ERR(ns)) {
+ 		ret = PTR_ERR(ns);
+-		goto err_put;
++		goto err_free;
+ 	}
+ 
+ 	if (ns->time_ns != ns->time_ns_for_children) {
+@@ -516,10 +533,14 @@ static struct userland *userland_create(unsigned int flags)
+ 	c->ns = ns;
+ 	nsproxy_ns_active_get(ns);
+ 
++	ret = security_userland_alloc(c, flags);
++	if (ret < 0)
++		goto err_free;
 +
- /*
-  * fs_context.c
-  */
- extern int parse_monolithic_mount_data(struct fs_context *, void *);
- extern void vfs_clean_context(struct fs_context *fc);
- extern int finish_clean_context(struct fs_context *fc);
-+struct fs_context *fs_context_for_unpriv_mount(struct file_system_type *fs_type);
+ 	return c;
  
- /*
-  * namei.c
-diff --git a/fs/namespace.c b/fs/namespace.c
-index e60c589ae015..3308dbbe239a 100644
---- a/fs/namespace.c
-+++ b/fs/namespace.c
-@@ -4721,7 +4721,8 @@ SYSCALL_DEFINE3(fsmount, int, fs_fd, unsigned int, flags,
- 	    !ns_capable(current_user_ns(), CAP_SYS_ADMIN))
- 		return -EPERM;
+-err_put:
+-	userland_put(c);
++err_free:
++	userland_free(c);
+ 	return ERR_PTR(ret);
+ }
  
--	if (!(flags & FSMOUNT_NAMESPACE) && !may_mount())
-+	if (!(flags & FSMOUNT_NAMESPACE) && !IS_ENABLED(CONFIG_USERLAND) &&
-+	    !may_mount())
- 		return -EPERM;
- 
- 	if (attr_flags & ~FSMOUNT_VALID_FLAGS)
-@@ -4756,6 +4757,16 @@ SYSCALL_DEFINE3(fsmount, int, fs_fd, unsigned int, flags,
+@@ -681,6 +702,10 @@ int userland_prepare_fork(struct kernel_clone_args *args)
  	if (ret)
- 		return ret;
+ 		goto err_forking;
  
-+	if (fc->userland_bound) {
-+		if (flags & FSMOUNT_NAMESPACE)
-+			return -EINVAL;
-+		if (!ns_capable(fc->user_ns, CAP_SYS_ADMIN))
-+			return -EPERM;
-+	} else if (!(flags & FSMOUNT_NAMESPACE) &&
-+		   IS_ENABLED(CONFIG_USERLAND) && !may_mount()) {
-+		return -EPERM;
-+	}
++	ret = security_userland_clone(userland);
++	if (ret)
++		goto err_forking;
 +
- 	/* There must be a valid superblock or we can't mount it */
- 	ret = -EINVAL;
- 	if (!fc->root)
-@@ -4797,9 +4808,12 @@ SYSCALL_DEFINE3(fsmount, int, fs_fd, unsigned int, flags,
- 		return FD_ADD((flags & FSMOUNT_CLOEXEC) ? O_CLOEXEC : 0,
- 			      open_new_namespace(&new_path, MOUNT_COPY_NEW));
+ 	args->userland_file = no_free_ptr(file);
+ 	args->userland = userland;
+ 	args->userland_bootstrapping = bootstrapping;
+diff --git a/security/lsm_init.c b/security/lsm_init.c
+index 8d5ecea99c46..b1af1d922c58 100644
+--- a/security/lsm_init.c
++++ b/security/lsm_init.c
+@@ -316,6 +316,9 @@ static void __init lsm_prepare(struct lsm_info *lsm)
+ 	lsm_blob_size_update(&blobs->lbs_bpf_map, &blob_sizes.lbs_bpf_map);
+ 	lsm_blob_size_update(&blobs->lbs_bpf_prog, &blob_sizes.lbs_bpf_prog);
+ 	lsm_blob_size_update(&blobs->lbs_bpf_token, &blob_sizes.lbs_bpf_token);
++#ifdef CONFIG_USERLAND
++	lsm_blob_size_update(&blobs->lbs_userland, &blob_sizes.lbs_userland);
++#endif
+ }
  
--	ns = alloc_mnt_ns(current->nsproxy->mnt_ns->user_ns, true);
-+	ns = alloc_mnt_ns(fc->userland_bound ? fc->user_ns :
-+			  current->nsproxy->mnt_ns->user_ns, true);
- 	if (IS_ERR(ns))
- 		return PTR_ERR(ns);
-+	if (fc->userland_bound)
-+		ns->seq_origin = fc->userland_mnt_id;
- 	mnt = real_mount(new_path.mnt);
- 	ns->root = mnt;
- 	ns->nr_mounts = 1;
-diff --git a/fs/ramfs/inode.c b/fs/ramfs/inode.c
-index ef91b933d4e6..d15542145704 100644
---- a/fs/ramfs/inode.c
-+++ b/fs/ramfs/inode.c
-@@ -319,7 +319,7 @@ static struct file_system_type ramfs_fs_type = {
- 	.init_fs_context = ramfs_init_fs_context,
- 	.parameters	= ramfs_fs_parameters,
- 	.kill_sb	= ramfs_kill_sb,
--	.fs_flags	= FS_USERNS_MOUNT,
-+	.fs_flags	= FS_USERNS_MOUNT | FS_USERLAND_MOUNT,
- };
+ /**
+@@ -460,6 +463,9 @@ int __init security_init(void)
+ 		lsm_pr("blob(bpf_map) size %d\n", blob_sizes.lbs_bpf_map);
+ 		lsm_pr("blob(bpf_prog) size %d\n", blob_sizes.lbs_bpf_prog);
+ 		lsm_pr("blob(bpf_token) size %d\n", blob_sizes.lbs_bpf_token);
++#ifdef CONFIG_USERLAND
++		lsm_pr("blob(userland) size %d\n", blob_sizes.lbs_userland);
++#endif
+ 	}
  
- static int __init init_ramfs_fs(void)
-diff --git a/include/linux/fs.h b/include/linux/fs.h
-index 5b3a100aba77..afb514600372 100644
---- a/include/linux/fs.h
-+++ b/include/linux/fs.h
-@@ -2306,6 +2306,7 @@ struct file_system_type {
- #define FS_USERNS_MOUNT_RESTRICTED 512	/* Restrict mount in userns if not already visible */
- #define FS_USERNS_DELEGATABLE	1024	/* Can be mounted inside userns from outside */
- #define FS_DISALLOW_NOTIFY	2048	/* No fsnotify marks on its objects */
-+#define FS_USERLAND_MOUNT	4096	/* Supports FSCONFIG_SET_USERLAND */
- #define FS_RENAME_DOES_D_MOVE	32768	/* FS will handle d_move() during rename() internally. */
- 	int (*init_fs_context)(struct fs_context *);
- 	const struct fs_parameter_spec *parameters;
-diff --git a/include/linux/fs_context.h b/include/linux/fs_context.h
-index d1727dffecc5..a98e5a40d54c 100644
---- a/include/linux/fs_context.h
-+++ b/include/linux/fs_context.h
-@@ -23,6 +23,7 @@ struct net;
- struct pid_namespace;
- struct super_block;
- struct user_namespace;
-+struct userland;
- struct vfsmount;
- struct path;
+ 	if (blob_sizes.lbs_file)
+diff --git a/security/security.c b/security/security.c
+index b4d60dcf4880..11f94a57d363 100644
+--- a/security/security.c
++++ b/security/security.c
+@@ -30,6 +30,7 @@
+ #include <linux/overflow.h>
+ #include <linux/perf_event.h>
+ #include <linux/fs.h>
++#include <linux/userland.h>
+ #include <net/flow.h>
+ #include <net/sock.h>
  
-@@ -36,6 +37,8 @@ enum fs_context_purpose {
-  * Userspace usage phase for fsopen/fspick.
-  */
- enum fs_context_phase {
-+	FS_CONTEXT_AWAITING_NS,		/* Unprivileged context awaiting target ns */
-+	FS_CONTEXT_CREATE_NS,		/* Set namespaces for sb creation */
- 	FS_CONTEXT_CREATE_PARAMS,	/* Loading params for sb creation */
- 	FS_CONTEXT_CREATING,		/* A superblock is being created */
- 	FS_CONTEXT_AWAITING_MOUNT,	/* Superblock created, awaiting fsmount() */
-@@ -101,6 +104,7 @@ struct fs_context {
- 	const char		*source;	/* The source name (eg. dev path) */
- 	void			*security;	/* LSM options */
- 	void			*s_fs_info;	/* Proposed s_fs_info */
-+	u64			userland_mnt_id;	/* Target userland mnt_ns ID */
- 	unsigned int		sb_flags;	/* Proposed superblock flags (SB_*) */
- 	unsigned int		sb_flags_mask;	/* Superblock flags that were changed */
- 	unsigned int		s_iflags;	/* OR'd with sb->s_iflags */
-@@ -110,6 +114,7 @@ struct fs_context {
- 	bool			global:1;	/* Goes into &init_user_ns */
- 	bool			oldapi:1;	/* Coming from mount(2) */
- 	bool			exclusive:1;    /* create new superblock, reject existing one */
-+	bool			userland_bound:1;	/* Bound via FSCONFIG_SET_USERLAND */
- };
- 
- struct fs_context_operations {
-@@ -117,6 +122,7 @@ struct fs_context_operations {
- 	int (*dup)(struct fs_context *fc, struct fs_context *src_fc);
- 	int (*parse_param)(struct fs_context *fc, struct fs_parameter *param);
- 	int (*parse_monolithic)(struct fs_context *fc, void *data);
-+	int (*set_userland)(struct fs_context *fc, struct userland *userland);
- 	int (*get_tree)(struct fs_context *fc);
- 	int (*reconfigure)(struct fs_context *fc);
- };
-diff --git a/include/uapi/linux/mount.h b/include/uapi/linux/mount.h
-index cb4f7175db02..4c70c0183f5e 100644
---- a/include/uapi/linux/mount.h
-+++ b/include/uapi/linux/mount.h
-@@ -107,6 +107,7 @@ enum fsconfig_command {
- 	FSCONFIG_CMD_CREATE	= 6,	/* Create new or reuse existing superblock */
- 	FSCONFIG_CMD_RECONFIGURE = 7,	/* Invoke superblock reconfiguration */
- 	FSCONFIG_CMD_CREATE_EXCL = 8,	/* Create new superblock, fail if reusing existing superblock */
-+	FSCONFIG_SET_USERLAND	= 9,	/* Set target userland, supplied by fd */
- };
- 
- /*
-diff --git a/mm/shmem.c b/mm/shmem.c
-index a5713109c843..47d31a7c5eb7 100644
---- a/mm/shmem.c
-+++ b/mm/shmem.c
-@@ -5632,7 +5632,8 @@ static struct file_system_type shmem_fs_type = {
- 	.parameters	= shmem_fs_parameters,
- #endif
- 	.kill_sb	= kill_anon_super,
--	.fs_flags	= FS_USERNS_MOUNT | FS_ALLOW_IDMAP | FS_MGTIME,
-+	.fs_flags	= FS_USERNS_MOUNT | FS_USERLAND_MOUNT |
-+			  FS_ALLOW_IDMAP | FS_MGTIME,
- };
- 
- #if defined(CONFIG_SYSFS) && defined(CONFIG_TMPFS)
-@@ -6061,7 +6062,7 @@ static struct file_system_type shmem_fs_type = {
- 	.init_fs_context = ramfs_init_fs_context,
- 	.parameters	= ramfs_fs_parameters,
- 	.kill_sb	= ramfs_kill_sb,
--	.fs_flags	= FS_USERNS_MOUNT,
-+	.fs_flags	= FS_USERNS_MOUNT | FS_USERLAND_MOUNT,
- };
- 
- void __init shmem_init(void)
+@@ -5796,3 +5797,74 @@ void security_initramfs_populated(void)
+ {
+ 	call_void_hook(initramfs_populated);
+ }
++
++#ifdef CONFIG_USERLAND
++/**
++ * security_userland_alloc() - Allocate LSM blob and check userland creation
++ * @userland: the new userland
++ * @flags: creation flags passed to userland_open()
++ *
++ * Return: 0 on success, negative error code on failure.
++ */
++int security_userland_alloc(struct userland *userland, unsigned int flags)
++{
++	int rc;
++
++	rc = lsm_blob_alloc(&userland->security, blob_sizes.lbs_userland,
++			    GFP_KERNEL);
++	if (unlikely(rc))
++		return rc;
++
++	rc = call_int_hook(userland_alloc, userland, flags);
++	if (unlikely(rc))
++		security_userland_free(userland);
++
++	return rc;
++}
++
++/**
++ * security_userland_free() - Release LSM blob from @userland
++ * @userland: the userland being freed
++ */
++void security_userland_free(struct userland *userland)
++{
++	call_void_hook(userland_free, userland);
++	kfree(userland->security);
++	userland->security = NULL;
++}
++
++/**
++ * security_userland_share() - Check permission to share @ns into @userland
++ * @userland: the target userland
++ * @ns: the namespace being shared
++ *
++ * Return: 0 if permission is granted, negative error code on failure.
++ */
++int security_userland_share(struct userland *userland, struct ns_common *ns)
++{
++	return call_int_hook(userland_share, userland, ns);
++}
++
++/**
++ * security_userland_clone() - Check permission to spawn into @userland
++ * @userland: the target userland
++ *
++ * Return: 0 if permission is granted, negative error code on failure.
++ */
++int security_userland_clone(struct userland *userland)
++{
++	return call_int_hook(userland_clone, userland);
++}
++
++/**
++ * security_userland_kill() - Check permission to signal @userland
++ * @userland: the target userland
++ * @sig: signal number (or 0 for permission probe)
++ *
++ * Return: 0 if permission is granted, negative error code on failure.
++ */
++int security_userland_kill(struct userland *userland, int sig)
++{
++	return call_int_hook(userland_kill, userland, sig);
++}
++#endif /* CONFIG_USERLAND */
 -- 
 2.47.3
 
