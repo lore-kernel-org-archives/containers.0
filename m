@@ -1,44 +1,44 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795910300;
-	b=5lLS/By17Z7rApS0F91K5nLo/iG7DVmpbylxj4i4nkpKkE147QjAdYz1TwAJrCP4D3tL
-	 VxjT0ezbPyn9yq3NplRBXz+nnW2se+uivVrCwuoXI0Xqf7kjFoS06Lm0pKswQCE24h31p
-	 7t4YzL5w+YeQnMITyTyw0XVrLGhPPZWv3ttL03qKvl5UNS14E8kc9i3iP7//bbBxJ/Flw
-	 L5IX1k6wrj8K0jiHWwu2VB/DigIjCN9wyEHYZROoc2FkjjedBtbVJPnUCzU/ZyNsf0emz
-	 B6T2rMKXxOm75CRHrqOwsaPiXxgIsOLw2KlXHByvPU8lNsaD+9mc8BbgjS0jdQFWYHA==
+	t=1795910307;
+	b=jRrdVZ7TTtnPTs/tmYxn56NgUeqNVwxgWypmibsFPkpDQhdRxUb/LLTjYZE/PUuz6GUy
+	 /cYR4FUa5w2/b+01CSpJwhreBMchItFF+ZMEHbylX1oHSXJBOF8sLoos1twIUOxyVud3M
+	 Z3qUImjGvevb5705W2pq7I5wS0SBDSuXQbqOf4F95sBvMIqVyEARUQHerIRuxU8ppgbcz
+	 BQParv+edL/NyPd4yFrVHIkEVxTBiHmT2r9m9+ASUU3JUbCLaqaTMmdRSl4QJ2KqRoF5M
+	 NZkUCjvKUe4dD5ukoQXhGwEwpVVYolHS+O6ZO6IUvgOBbEbhviY/+1Gy5vfdIrOyvYA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795910300;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795910307;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=73UmZlDMn7DlPLhm2vUoO+2mt5Ag2MKKXYj/P3QMvxI=;
-	b=O/PiRs/K0f0hvlNetHetECL+BlTDoduOoshUYCn99pUk2mgoXaDj552/Y9t1lozeog6H
-	 xfkAnKnVfAJhf48xz5HnkzQ2bCnKgnx97j3141ZzUy2oFk+x27eAhB5UGdYj0Z1Y8DDaB
-	 nGeY3j9Sa6BpkzGMtiWfGk8PyElbDEUqOo5JJSd/QkjdoxSEa7pv2k9TXV1nhzK3/TkYs
-	 nCMaEyL/yV5qDzqf9Ls6a3RHLeKDBgxOT7pOhABG5YHPlyJ0+GKKNdw8UytecMYh1yUDh
-	 1WN8Hv2LY229Z1/EAonjmUrJoKQAn+IJ44QiXjllOToP2pQ1a3IGmCm2KhwGbFwa1hw==
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=WTm92FlTnZ4onKXtXE8bdQStO05026F9bcqI2ruaTwg=;
+	b=MQzR+UxS2QGWzUpaPzoTPpusSV3C960ONW0WW4Usq00sGHQq2fo4ms1hNaqux4034b8K
+	 mIYtAQD2hIqrDgFIl/9F8WY9BhmoamOmaNpErwqx0TK/2n0f3ofzH9pzUGn3ArawPrlqW
+	 lr2N2CuMK3fIR2JD39U/nFeQIPma7uVcPpj4ZmWMnF4loKMHeiCLAeA91YIeP29EBbjG1
+	 sZSz/X4pTB+Yvv+75AZy8wyz3IAgLRtkC3AEebxICBwa+ufnnWORTlqgvOOArMPuerI9P
+	 pqh+t0uFbTrOIAAYRfm5Q23LHWaTspVZZSVzCph++h/3gEkLdvySCwv2eQ6kWD0pUXg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hJM26tdF;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gX9iwdBV;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 2EEC8606A31C;
-	Sat, 28 Nov 2026 23:58:19 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id D3F41606A31C;
+	Sat, 28 Nov 2026 23:58:27 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hJM26tdF
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 07D741F00893;
-	Sat, 28 Nov 2026 23:58:19 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gX9iwdBV
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id B361D1F00893;
+	Sat, 28 Nov 2026 23:58:26 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1795910299;
-	bh=73UmZlDMn7DlPLhm2vUoO+2mt5Ag2MKKXYj/P3QMvxI=;
-	h=From:To:Cc:Subject:Date;
-	b=hJM26tdFhYwsV4TKfBQHdWPM4mRsGER5o8yGjcjNmCTJJ3T6w0yItz6Vi8T3Xb8CR
-	 vVKDjJw1hK16zrHzGCy+FhjBYI1McrrXgwIJkjJ0sA4TRlCmOHG6Kovf9tw4U/b1mm
-	 gNSVT52fijWziBnPA9M04f8RMaX/QFwFxeXtqghyyt54Fo0SgfaQXI6dMqhM4tqeqv
-	 b4T6lZK3J37qTq5BKZe9ZQcKZox9zvjXGErNRS+NrCdmdtjRenVYpQYDH2rTQWjUeR
-	 SEdAqPZ/xNws6MrUZlBhVMSO3/zPtQ0hSUScw65k0OHBEqgo7vamCjqVFbY8hXfPeT
-	 8oS/cCmlArsog==
+	s=k20260515; t=1795910307;
+	bh=WTm92FlTnZ4onKXtXE8bdQStO05026F9bcqI2ruaTwg=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=gX9iwdBV0RD/a5XCEpOYUHMIGjcL3pU11TogD1r0x+HVVh8ydHCfz8CBtdWUpCCdt
+	 ybWrEJyxAXAD/Y/lBtyXAHruIyF5gN9lPF68/SC8ezr8Zqg9i5Ma9jgycutfhm1WEi
+	 iRJt6Zp3lz0xMjUosuUf+LhTES6S763vovI88N6bb6UbAm/cVgy8Rdew9ukU2B47el
+	 e/tBW5wtpEhd9oz5Gj4VI94H1khmvHruf0KCmQPca/G03A730P+9fh/tdyjickIkDn
+	 8KxcyU3dAwkQZMmeAwRXAr6UcBUBt0QL3Ds93PxKFVhQsjL8O5PpnzM/8qpTWukFWa
+	 0ingeQgtFKq5Q==
 From: Jarkko Sakkinen <jarkko@kernel.org>
 To: fsdevel@vger.kernel.org
 Cc: Jarkko Sakkinen <jarkko@kernel.org>,
@@ -82,10 +82,12 @@ Cc: Jarkko Sakkinen <jarkko@kernel.org>,
 	Shuah Khan <skhan@linuxfoundation.org>,
 	Stephen Smalley <stephen.smalley.work@gmail.com>,
 	Zygmunt Krynicki <zygmunt.krynicki@canonical.com>
-Subject: [RFC PATCH v8 00/29] userland: Userland containers
-Date: Sun, 29 Nov 2026 01:57:39 +0200
-Message-ID: <20261128235808.2369970-1-jarkko@kernel.org>
+Subject: [RFC PATCH v8 02/29] userns: Add userns_set_idmap() system call
+Date: Sun, 29 Nov 2026 01:57:41 +0200
+Message-ID: <20261128235808.2369970-3-jarkko@kernel.org>
 X-Mailer: git-send-email 2.47.3
+In-Reply-To: <20261128235808.2369970-1-jarkko@kernel.org>
+References: <20261128235808.2369970-1-jarkko@kernel.org>
 X-Mailing-List: containers@lists.linux.dev
 List-Id: <containers.lists.linux.dev>
 List-Post: <mailto:containers@lists.linux.dev>
@@ -95,383 +97,382 @@ List-Unsubscribe: <mailto:containers+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:containers+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-OVERVIEW
-========
+Configuring UID, GID, and project ID mappings currently requires writing
+formatted text to /proc/<pid>/{uid_map,gid_map,projid_map,setgroups},
+which depends on a live task in /proc and enforces write(2) file-opener
+CAP_SETUID/CAP_SETGID checks that prevent passing an unprivileged userns
+file descriptor over SCM_RIGHTS to a dedicated CAP_SETUID/CAP_SETGID
+mapping helper.
 
-This is it. This final RFC v8 closes down the circle and wires everything
-together. It demonstrates, an alternative, a sequencing based path
-forward.
+Add userns_set_idmap() to atomically configure setgroups policy and UID,
+GID, and project ID extents directly on a CLONE_NEWUSER nsfs file
+descriptor. Expose USERNS_SETGROUPS_ALLOWED in uapi/linux/nsfs.h as the
+flags bitmask when installing a GID mapping so setgroups(2) is disabled
+by default unless explicitly preserved. Require CAP_SYS_ADMIN over the
+target user namespace in either the caller's or the file opener's
+credentials, and check parent ID-range capabilities strictly against the
+caller's credentials.
 
-A userland is an anonymous-inode control object with separate build and
-live phases that binds together:
+Signed-off-by: Jarkko Sakkinen <jarkko@kernel.org>
+---
+ include/linux/syscalls.h       |   4 +
+ include/linux/user_namespace.h |   2 -
+ include/uapi/linux/nsfs.h      |  46 +++++++
+ kernel/sys_ni.c                |   1 +
+ kernel/user_namespace.c        | 226 +++++++++++++++++++++++++++++++++
+ 5 files changed, 277 insertions(+), 2 deletions(-)
 
-1. A full set of detached namespaces owned by a fresh user namespace,
-   with optional build-phase opt-in sharing (USERLAND_SHARE_NSFD).
-2. A dedicated PID namespace for spawning processes into, signaling
-   members, and polling or waiting on PID 1 exit.
-3. An initially empty mount namespace (CLONE_EMPTY_MNTNS) populated
-   directly in its target user namespace before going live, without
-   inheriting host mounts or cloning staged trees, while still allowing
-   new mounts to be attached at runtime.
-
-Container runtimes today fork helper processes to write
-/proc/<pid>/{setgroups,uid_map,gid_map}, stage mounts via unshare(),
-setns(), and pivot_root(), and coordinate half-configured state across
-live tasks. Building on David Howells' earlier container object work [1],
-the lifecycle follows a two-phase staircase model (similar to Intel SGX
-enclave build vs. live state) with no embryonic task state and no
-parallel namespace syscall API: ID mappings, shared-namespace allow-lists,
-and mounts are configured on file descriptors before any process exists,
-mediated by LSM hooks, with runtime mount hotplug preserved.
-
-[1] https://lwn.net/Articles/780364/
-
-SYSCALLS
-========
-
-New system calls:
-
-1. userland_open(): open an anonymous-inode container control fd in its
-   build phase (USERLAND_INIT), owning a fresh user namespace and
-   detached mount, PID, UTS, IPC, network, cgroup, and time namespaces.
-2. userns_set_idmap(): atomically configure USERNS_SETGROUPS_ALLOWED and
-   UID, GID, and project ID map extents on a CLONE_NEWUSER nsfs fd.
-
-Extensions to existing system calls:
-
-1. move_mount() (MOVE_MOUNT_T_MNTNS, MOVE_MOUNT_CLONE): install "/" and
-   relative submounts into a mount namespace fd before entry or at
-   runtime, and recursively bind-clone subtrees without OPEN_TREE_CLONE.
-2. clone3() (CLONE_INTO_USERLAND, struct clone_args.userland): spawn PID
-   1 and subsequent processes directly into a userland without mutating
-   the caller's own live state.
-3. fsopen() / fsconfig() / fsmount() (FSCONFIG_SET_USERLAND): bind a
-   filesystem context to a userland's namespaces and create mounts
-   directly in its user namespace.
-4. waitid() (P_USERLAND): wait on a userland fd for PID 1 exit and read
-   its exit status without consuming it.
-5. pidfd_send_signal(): broadcast signals to member thread groups via a
-   userland fd.
-6. ioctl() (USERLAND_GET_NSFD, USERLAND_SHARE_NSFD): open member nsfs fds
-   and opt cgroup, IPC, UTS, network, or time namespaces into existing
-   nsfs fds during USERLAND_INIT.
-
-IMPLEMENTATION
-==============
-
-Standalone fd-based setup (patches 01-09) decouples user and mount
-namespace configuration from live helper tasks. userns_set_idmap()
-validates parent ID ranges against current_cred() so an unprivileged
-creator can delegate a userns fd via SCM_RIGHTS to a privileged mapping
-daemon. move_mount(..., MOVE_MOUNT_T_MNTNS) installs "/" onto the nullfs
-root once and attaches submounts before entry or at runtime, while
-MOVE_MOUNT_CLONE mediates recursive bind clones as MS_BIND | MS_REC in
-LSMs.
-
-Superblocks are configured in the target user namespace via
-FSCONFIG_SET_USERLAND for filesystems opting into FS_USERLAND_MOUNT
-(tmpfs, ramfs, devpts, proc, mqueue) or FS_USERNS_DELEGATABLE. Once "/"
-is installed, clone3(CLONE_INTO_USERLAND) transitions the userland
-through USERLAND_FORKING to USERLAND_RUNNING for PID 1 and admits
-subsequent processes until teardown begins. CLONE_VM, CLONE_FILES,
-CLONE_FS, and CLONE_SIGHAND are rejected, and whenever the caller's
-exec_state originates outside the target user namespace,
-exec_state->user_ns stays in that outer user namespace with dumpability
-reset to suid_dumpable so member processes cannot ptrace the child or
-access /proc/<pid>/{exe,mem,fd} before execve() (e.g. via
-openat2(RESOLVE_IN_ROOT) and execveat()).
-
-Once PID 1 exits and zap_pid_ns_processes() reaps all members, poll()
-reports EPOLLHUP and waitid(P_USERLAND) returns init's exit status.
-Dedicated LSM hooks (wired into Landlock and BPF LSM) mediate userland
-allocation, teardown, namespace sharing, process entry, and signaling.
-
-HOTPLUG
-=======
-
-1. Open a userland, set ID maps, populate "/", and spawn PID 1 with
-   clone3(CLONE_INTO_USERLAND).
-2. PID 1 watches /proc/self/ns/mnt via fanotify(FAN_REPORT_MNT |
-   FAN_MARK_MNTNS, FAN_MNT_ATTACH).
-3. Host prepares a mount via fsopen() / fsconfig(FSCONFIG_SET_USERLAND) /
-   fsmount() (or a bind source) and creates the mountpoint with
-   openat2(RESOLVE_IN_ROOT) + mkdirat().
-4. Host attaches the mount via move_mount(..., MOVE_MOUNT_T_MNTNS); PID 1
-   receives FAN_MNT_ATTACH and queries it with statmount().
-
-WIRING
-======
-
-Experimental userspace integrations probe userns_set_idmap() and
-userland_open() at runtime and fall back to
-/proc/<pid>/{setgroups,uid_map,gid_map} and classic namespace cloning on
-older kernels:
-
-1. SystemD: atomic ID mapping via userns_set_idmap(), systemd-nspawn
-   bootstrap via userland_open(), USERLAND_SHARE_NSFD,
-   MOVE_MOUNT_T_MNTNS, and clone3(CLONE_INTO_USERLAND), plus live
-   systemd-machined bind mounts and udev device hotplug.
-   https://github.com/jarkkojs/systemd/commits/userland
-2. Bubblewrap: opportunistic userns_set_idmap() and direct sandbox mount
-   population via userland_open(), FSCONFIG_SET_USERLAND,
-   MOVE_MOUNT_T_MNTNS, and clone3(CLONE_INTO_USERLAND) without
-   pivot_root().
-   https://github.com/jarkkojs/bubblewrap/commits/userland
-3. Podman: opportunistic userns_set_idmap() and a built-in "userland"
-   runtime (--runtime=userland, also used opportunistically for default
-   pod infra containers) backed by userland_open(), MOVE_MOUNT_T_MNTNS,
-   CLONE_INTO_USERLAND, waitid(P_USERLAND), and pidfd_send_signal().
-   https://github.com/jarkkojs/podman/commits/userland
-
-CHANGES
-=======
-
-v8:
-- Pass MOVE_MOUNT_* flags to security_move_mount(), mediate
-  MOVE_MOUNT_CLONE as MS_BIND | MS_REC in AppArmor, and enforce Landlock
-  namespace restrictions on userland entry and sharing (Sashiko).
-- Move USERLAND_ALL_FLAGS out of uAPI, rename USERLAND_CLOSE_ON_EXEC to
-  USERLAND_CLOEXEC, drop unused userland_copy(), userland_exit(), and
-  fsconfig_set_userland() code, and reset exec_state->dumpable whenever
-  exec_state->user_ns originates outside the target user namespace
-  (Sashiko, Askar Safin).
-- Fix sys_userns_set_idmap() kernel-doc range syntax and document
-  CLONE_INTO_USERLAND pre-execve() ptrace_may_access() isolation
-  (Sashiko, Askar Safin).
-- Route unshare() and setns() via ctypes for Python 3.9 compatibility,
-  isolate /tmp mount propagation when running as root, and derive the
-  E2BIG buffer size from SC_PAGE_SIZE in selftests/userland (Sashiko).
-
-v7:
-- Move userland_copy() outside tasklist_lock, loop in userland_waitid()
-  across bootstrap retries, defer fsmount() may_mount() on
-  userland_bound contexts, and clean up mount/idmap helpers (Sashiko).
-- Move userland.rst prose into modular kernel-doc comments, document
-  ->set_userland() in mount_api.rst, and harden selftests/userland for
-  x32/i386, CONFIG_TIME_NS=n, and SOCK_SEQPACKET fd passing (Sashiko).
-
-v6:
-- Rename rootns to userland, replace ROOTNS_WAIT and ROOTNS_KILL ioctls
-  with waitid(P_USERLAND) and pidfd_send_signal(), and add
-  USERLAND_SHARE_NSFD plus security_userland_share().
-- Gate FSCONFIG_SET_USERLAND on FS_USERLAND_MOUNT, pass
-  USERNS_SETGROUPS_ALLOWED via syscall flags, bound userns_set_idmap()
-  size to PAGE_SIZE, and tighten mount and pidns checks (Sashiko).
-
-v5:
-- Split standalone fd-based user and mount namespace setup ahead of core
-  control object patches, and add userns_set_idmap() (Andy Lutomirski)
-  plus MOVE_MOUNT_CLONE.
-
-v4:
-- Consolidate control syscalls into an anonymous-inode fd, add LSM hooks
-  and bpf_lsm wiring, disallow CLONE_VM, and rewrite kselftests in
-  Python (Sashiko).
-
-v3:
-- Replace MOVE_MOUNT_T_ROOTNS_ROOT with MOVE_MOUNT_T_MNTNS, add
-  GET_NSFD ioctl, and support unprivileged FSCONFIG_SET_ROOTNS mount
-  configuration (Andy Lutomirski, Sashiko).
-
-v2:
-- Rely on user_namespace ownership for setns() isolation and replace
-  rootns_enter() with clone3() entry (Andy Lutomirski).
-
-VERSIONS
-========
-
-v7: https://lore.kernel.org/linux-fsdevel/20261122193539.3334213-1-jarkko@kernel.org/
-v6: https://lore.kernel.org/linux-fsdevel/20261122011809.2667684-1-jarkko@kernel.org/
-v5: https://lore.kernel.org/linux-fsdevel/20261121000844.1863324-1-jarkko@kernel.org/
-v4: https://lore.kernel.org/linux-fsdevel/20261119224312.1037966-1-jarkko@kernel.org/
-v3: https://lore.kernel.org/linux-fsdevel/20261118193539.240065-1-jarkko@kernel.org/
-v2: https://lore.kernel.org/linux-fsdevel/20261117231352.3816603-1-jarkko@kernel.org/
-v1: https://lore.kernel.org/linux-fsdevel/20261117050841.3289652-1-jarkko@kernel.org/
-
-Cc: bpf@vger.kernel.org
-Cc: containers@lists.linux.dev
-Cc: linux-api@vger.kernel.org
-Cc: linux-arch@vger.kernel.org
-Cc: linux-doc@vger.kernel.org
-Cc: linux-fsdevel@vger.kernel.org
-Cc: linux-kernel@vger.kernel.org
-Cc: linux-kselftest@vger.kernel.org
-Cc: linux-mm@kvack.org
-Cc: linux-security-module@vger.kernel.org
-Cc: Aleksa Sarai <aleksa@amutable.com>
-Cc: Alexander Mikhalitsyn <alex@amutable.com>
-Cc: Alexander Viro <viro@zeniv.linux.org.uk>
-Cc: Andy Lutomirski <luto@amacapital.net>
-Cc: Arnd Bergmann <arnd@arndb.de>
-Cc: Christian Brauner <brauner@kernel.org>
-Cc: David Howells <dhowells@redhat.com>
-Cc: Eric Biggers <ebiggers@kernel.org>
-Cc: Georgia Garcia <georgia.garcia@canonical.com>
-Cc: Giuseppe Scrivano <giuseppe@scrivano.org>
-Cc: Hugh Dickins <hughd@google.com>
-Cc: James Morris <jmorris@namei.org>
-Cc: Jan Kara <jack@suse.cz>
-Cc: Jeff Layton <jlayton@kernel.org>
-Cc: John Johansen <john.johansen@canonical.com>
-Cc: Jonathan Corbet <corbet@lwn.net>
-Cc: Josef Bacik <josef@toxicpanda.com>
-Cc: Kees Cook <kees@kernel.org>
-Cc: KP Singh <kpsingh@kernel.org>
-Cc: Lennart Poettering <lennart@poettering.net>
-Cc: Matt Bobrowski <matt@bobrowski.net>
-Cc: Mickaël Salaün <mic@digikod.net>
-Cc: Neal Gompa <neal@gompa.dev>
-Cc: Oleg Nesterov <oleg@redhat.com>
-Cc: Paul Moore <paul@paul-moore.com>
-Cc: Pavel Tikhomirov <ptikhomirov@virtuozzo.com>
-Cc: Serge Hallyn <sergeh@kernel.org>
-Cc: Shuah Khan <skhan@linuxfoundation.org>
-Cc: Stephen Smalley <stephen.smalley.work@gmail.com>
-Cc: Zygmunt Krynicki <zygmunt.krynicki@canonical.com>
-
-Jarkko Sakkinen (29):
-  userns: Factor out idmap validation and commit helpers
-  userns: Add userns_set_idmap() system call
-  arch: Wire up userns_set_idmap() system call
-  mount: Add mnt_ns_get_root()
-  mount: Enforce mount_too_revealing() for foreign mntns
-  mount: Support MOVE_MOUNT_T_MNTNS in move_mount()
-  security: Pass flags to security_move_mount()
-  mount: Support MOVE_MOUNT_CLONE with MOVE_MOUNT_T_MNTNS
-  apparmor: Mediate MOVE_MOUNT_CLONE as recursive bind
-  userns: Factor out install_user_ns_cred()
-  nsproxy: Expose create_new_namespaces()
-  userland: Add core infrastructure
-  userland: Track init lifecycle via copy_process() and pid_namespace
-  userland: Add userland_open() system call
-  userland: Add USERLAND_GET_NSFD ioctl
-  userland: Add USERLAND_SHARE_NSFD ioctl
-  exit: Support P_USERLAND in waitid()
-  signal: Support userland fds in pidfd_send_signal()
-  fork: Support CLONE_INTO_USERLAND in clone3()
-  fs: Support FSCONFIG_SET_USERLAND in fsconfig()
-  proc: Implement ->set_userland() fs_context operation
-  ipc/mqueue: Implement ->set_userland() fs_context operation
-  security: Add userland LSM hooks
-  landlock: Enforce namespace use restrictions on userland
-  bpf: Register userland LSM hooks
-  arch: Wire up userland_open() system call
-  docs: Document userland uAPI
-  selftests/userland: Add userland test suite
-  MAINTAINERS: Add entry for USERLAND
-
- Documentation/filesystems/mount_api.rst       |   32 +-
- Documentation/userspace-api/index.rst         |    1 +
- .../userspace-api/ioctl/ioctl-number.rst      |    1 +
- Documentation/userspace-api/userland.rst      |   77 +
- MAINTAINERS                                   |   11 +
- arch/alpha/kernel/syscalls/syscall.tbl        |    2 +
- arch/arm/tools/syscall.tbl                    |    2 +
- arch/arm64/tools/syscall_32.tbl               |    2 +
- arch/m68k/kernel/syscalls/syscall.tbl         |    2 +
- arch/microblaze/kernel/syscalls/syscall.tbl   |    2 +
- arch/mips/kernel/syscalls/syscall_n32.tbl     |    2 +
- arch/mips/kernel/syscalls/syscall_n64.tbl     |    2 +
- arch/mips/kernel/syscalls/syscall_o32.tbl     |    2 +
- arch/parisc/kernel/syscalls/syscall.tbl       |    2 +
- arch/powerpc/kernel/syscalls/syscall.tbl      |    2 +
- arch/s390/kernel/syscalls/syscall.tbl         |    2 +
- arch/sh/kernel/syscalls/syscall.tbl           |    2 +
- arch/sparc/kernel/syscalls/syscall.tbl        |    2 +
- arch/x86/entry/syscalls/syscall_32.tbl        |    2 +
- arch/x86/entry/syscalls/syscall_64.tbl        |    2 +
- arch/xtensa/kernel/syscalls/syscall.tbl       |    2 +
- fs/devpts/inode.c                             |    8 +-
- fs/filesystems.c                              |   15 +
- fs/fs_context.c                               |   21 +-
- fs/fsopen.c                                   |  125 +-
- fs/internal.h                                 |    7 +-
- fs/namespace.c                                |  374 ++-
- fs/pnode.c                                    |    7 +-
- fs/pnode.h                                    |    3 +-
- fs/proc/root.c                                |   26 +-
- fs/ramfs/inode.c                              |    2 +-
- include/linux/cred.h                          |    4 +-
- include/linux/fs.h                            |    1 +
- include/linux/fs_context.h                    |    6 +
- include/linux/lsm_hook_defs.h                 |   10 +-
- include/linux/lsm_hooks.h                     |    3 +
- include/linux/mnt_namespace.h                 |    2 +
- include/linux/nsfs.h                          |    1 +
- include/linux/nsproxy.h                       |    8 +-
- include/linux/pid_namespace.h                 |    4 +
- include/linux/sched/task.h                    |    6 +
- include/linux/security.h                      |   43 +-
- include/linux/syscalls.h                      |    5 +
- include/linux/user_namespace.h                |    9 +-
- include/linux/userland.h                      |  136 +
- include/uapi/asm-generic/unistd.h             |   10 +-
- include/uapi/linux/mount.h                    |    5 +-
- include/uapi/linux/nsfs.h                     |   46 +
- include/uapi/linux/sched.h                    |    5 +
- include/uapi/linux/userland.h                 |   57 +
- include/uapi/linux/wait.h                     |    1 +
- init/Kconfig                                  |   10 +
- ipc/mqueue.c                                  |   18 +-
- kernel/Makefile                               |    2 +
- kernel/bpf/bpf_lsm.c                          |   11 +
- kernel/cred.c                                 |   20 +-
- kernel/exit.c                                 |    4 +
- kernel/fork.c                                 |   85 +-
- kernel/nsproxy.c                              |   15 +-
- kernel/pid_namespace.c                        |    2 +
- kernel/signal.c                               |    4 +
- kernel/sys_ni.c                               |    4 +
- kernel/user_namespace.c                       |  459 ++-
- kernel/userland.c                             |  760 +++++
- mm/shmem.c                                    |    5 +-
- scripts/syscall.tbl                           |    2 +
- security/apparmor/include/mount.h             |    2 +-
- security/apparmor/lsm.c                       |    4 +-
- security/apparmor/mount.c                     |   12 +-
- security/landlock/fs.c                        |    3 +-
- security/landlock/ns.c                        |   63 +-
- security/lsm_init.c                           |    6 +
- security/security.c                           |   79 +-
- security/selinux/hooks.c                      |    2 +-
- tools/include/uapi/asm-generic/unistd.h       |   10 +-
- .../perf/arch/arm/entry/syscalls/syscall.tbl  |    2 +
- .../arch/mips/entry/syscalls/syscall_n64.tbl  |    2 +
- .../arch/powerpc/entry/syscalls/syscall.tbl   |    2 +
- .../perf/arch/s390/entry/syscalls/syscall.tbl |    2 +
- tools/perf/arch/sh/entry/syscalls/syscall.tbl |    2 +
- .../arch/sparc/entry/syscalls/syscall.tbl     |    2 +
- .../arch/x86/entry/syscalls/syscall_32.tbl    |    2 +
- .../arch/x86/entry/syscalls/syscall_64.tbl    |    2 +
- .../arch/xtensa/entry/syscalls/syscall.tbl    |    2 +
- tools/scripts/syscall.tbl                     |    2 +
- tools/testing/selftests/Makefile              |    1 +
- tools/testing/selftests/userland/Makefile     |    6 +
- tools/testing/selftests/userland/config       |   10 +
- .../testing/selftests/userland/test_smoke.sh  |   11 +
- .../selftests/userland/userland_cells.py      | 1103 +++++++
- .../selftests/userland/userland_test.py       | 2633 +++++++++++++++++
- 91 files changed, 6240 insertions(+), 230 deletions(-)
- create mode 100644 Documentation/userspace-api/userland.rst
- create mode 100644 include/linux/userland.h
- create mode 100644 include/uapi/linux/userland.h
- create mode 100644 kernel/userland.c
- create mode 100644 tools/testing/selftests/userland/Makefile
- create mode 100644 tools/testing/selftests/userland/config
- create mode 100755 tools/testing/selftests/userland/test_smoke.sh
- create mode 100644 tools/testing/selftests/userland/userland_cells.py
- create mode 100755 tools/testing/selftests/userland/userland_test.py
-
-
-base-commit: 822ba3a89c7896b26e4beb70e2ebffb881924dfe
-prerequisite-patch-id: 6b9f0c26cb5c2290d5a2a78c18ccf225b09a6bbb
-prerequisite-patch-id: 0f71199bbbbaf9fe1fa82afb1926b452c493532e
-prerequisite-patch-id: 97be79eb77addef7282d5cb9966c4208cf0e965e
-prerequisite-patch-id: 4517a290b914c1a79717aece49041479eca4b399
-prerequisite-patch-id: 0b49963321abe30437c8e82ffd64fa235c9746bd
+diff --git a/include/linux/syscalls.h b/include/linux/syscalls.h
+index 552d9710a0d5..72308cc11908 100644
+--- a/include/linux/syscalls.h
++++ b/include/linux/syscalls.h
+@@ -77,6 +77,7 @@ struct cachestat;
+ struct statmount;
+ struct mnt_id_req;
+ struct ns_id_req;
++struct userns_idmap;
+ struct xattr_args;
+ struct file_attr;
+ 
+@@ -909,6 +910,9 @@ asmlinkage long sys_clock_adjtime32(clockid_t which_clock,
+ 				struct old_timex32 __user *tx);
+ asmlinkage long sys_syncfs(int fd);
+ asmlinkage long sys_setns(int fd, int nstype);
++asmlinkage long sys_userns_set_idmap(int fd,
++				     const struct userns_idmap __user *map,
++				     size_t size, unsigned int flags);
+ asmlinkage long sys_pidfd_open(pid_t pid, unsigned int flags);
+ asmlinkage long sys_sendmmsg(int fd, struct mmsghdr __user *msg,
+ 			     unsigned int vlen, unsigned flags);
+diff --git a/include/linux/user_namespace.h b/include/linux/user_namespace.h
+index 91232053775d..b4a50edfe003 100644
+--- a/include/linux/user_namespace.h
++++ b/include/linux/user_namespace.h
+@@ -35,8 +35,6 @@ struct uid_gid_map { /* 64 bytes -- 1 cache line */
+ 	};
+ };
+ 
+-#define USERNS_SETGROUPS_ALLOWED 1UL
+-
+ #define USERNS_INIT_FLAGS USERNS_SETGROUPS_ALLOWED
+ 
+ struct ucounts;
+diff --git a/include/uapi/linux/nsfs.h b/include/uapi/linux/nsfs.h
+index e5909266ec3f..f919b19a2c74 100644
+--- a/include/uapi/linux/nsfs.h
++++ b/include/uapi/linux/nsfs.h
+@@ -44,6 +44,52 @@ struct mnt_ns_info {
+ #define NS_GET_MNTNS_ID		_IOR(NSIO, 5,  __u64)
+ #define NS_GET_ID		_IOR(NSIO, 13, __u64)
+ 
++/**
++ * struct userns_idmap_extent - Single ID mapping range for userns_set_idmap()
++ * @first: First ID inside the target user namespace.
++ * @lower_first: First ID inside the parent user namespace.
++ * @count: Number of consecutive IDs in the range.
++ * @reserved: Reserved for future use; must be zero.
++ */
++struct userns_idmap_extent {
++	__u32 first;
++	__u32 lower_first;
++	__u32 count;
++	__u32 reserved;
++};
++
++/**
++ * enum userns_flags - User namespace flags
++ * @USERNS_SETGROUPS_ALLOWED: Allow setgroups(2) inside the user namespace
++ *                            once its GID mapping is established.
++ */
++enum userns_flags {
++	USERNS_SETGROUPS_ALLOWED	= (1 << 0),
++};
++
++/**
++ * struct userns_idmap - Arguments for userns_set_idmap()
++ * @nr_uid_extents: Number of entries in @uid_extents.
++ * @nr_gid_extents: Number of entries in @gid_extents.
++ * @nr_projid_extents: Number of entries in @projid_extents.
++ * @reserved: Reserved for future use; must be zero.
++ * @uid_extents: User pointer to array of &struct userns_idmap_extent for UIDs.
++ * @gid_extents: User pointer to array of &struct userns_idmap_extent for GIDs.
++ * @projid_extents: User pointer to array of &struct userns_idmap_extent for
++ *                  project IDs.
++ */
++struct userns_idmap {
++	__u32 nr_uid_extents;
++	__u32 nr_gid_extents;
++	__u32 nr_projid_extents;
++	__u32 reserved;
++	__aligned_u64 uid_extents;
++	__aligned_u64 gid_extents;
++	__aligned_u64 projid_extents;
++};
++
++#define USERNS_IDMAP_SIZE_VER0 40 /* sizeof first published struct */
++
+ enum init_ns_ino {
+ 	IPC_NS_INIT_INO		= 0xEFFFFFFFU,
+ 	UTS_NS_INIT_INO		= 0xEFFFFFFEU,
+diff --git a/kernel/sys_ni.c b/kernel/sys_ni.c
+index c8be0abaa407..e3202e7cc2a1 100644
+--- a/kernel/sys_ni.c
++++ b/kernel/sys_ni.c
+@@ -172,6 +172,7 @@ COND_SYSCALL_COMPAT(fadvise64_64);
+ COND_SYSCALL(lsm_get_self_attr);
+ COND_SYSCALL(lsm_set_self_attr);
+ COND_SYSCALL(lsm_list_modules);
++COND_SYSCALL(userns_set_idmap);
+ 
+ /* CONFIG_MMU only */
+ COND_SYSCALL(swapon);
+diff --git a/kernel/user_namespace.c b/kernel/user_namespace.c
+index caba2ac33077..e5054e273e93 100644
+--- a/kernel/user_namespace.c
++++ b/kernel/user_namespace.c
+@@ -22,7 +22,11 @@
+ #include <linux/fs_struct.h>
+ #include <linux/bsearch.h>
+ #include <linux/sort.h>
++#include <linux/file.h>
+ #include <linux/nstree.h>
++#include <linux/proc_fs.h>
++#include <linux/syscalls.h>
++#include <uapi/linux/nsfs.h>
+ 
+ static struct kmem_cache *user_ns_cachep __ro_after_init;
+ static DEFINE_MUTEX(userns_state_mutex);
+@@ -1176,6 +1180,228 @@ static ssize_t map_write(struct file *file, const char __user *buf,
+ 	return ret;
+ }
+ 
++static bool caller_idmap_permitted(struct user_namespace *ns, int cap_setid,
++				   unsigned long ns_flags,
++				   const struct uid_gid_map *new_map)
++{
++	const struct cred *cred = current_cred();
++
++	if (cap_setid == CAP_SETUID && idmap_maps_root(new_map)) {
++		if (cred->user_ns == ns) {
++			if (!ns->parent_could_setfcap)
++				return false;
++		} else {
++			if (!ns_capable(ns->parent, CAP_SETFCAP))
++				return false;
++		}
++	}
++
++	if (unpriv_idmap_permitted(ns, cred, cap_setid, ns_flags, new_map))
++		return true;
++
++	if (!cap_valid(cap_setid))
++		return ns_capable(ns, CAP_SYS_ADMIN) ||
++		       ns_capable(ns->parent, CAP_SETUID);
++
++	return ns_capable(ns->parent, cap_setid);
++}
++
++static int prepare_caller_idmap(struct user_namespace *ns, int cap_setid,
++				unsigned long ns_flags,
++				struct uid_gid_map *new_map,
++				struct uid_gid_map *parent_map)
++{
++	if (!caller_idmap_permitted(ns, cap_setid, ns_flags, new_map))
++		return -EPERM;
++
++	return resolve_new_idmap(new_map, parent_map);
++}
++
++static int parse_user_idmap_extents(__u64 uptr, __u32 nr_extents,
++				    struct uid_gid_map *new_map)
++{
++	const struct userns_idmap_extent __user *uext = u64_to_user_ptr(uptr);
++	unsigned int i;
++	int ret;
++
++	if (!nr_extents || nr_extents > UID_GID_MAP_MAX_EXTENTS || !uptr)
++		return -EINVAL;
++
++	for (i = 0; i < nr_extents; i++) {
++		struct userns_idmap_extent kext;
++		struct uid_gid_extent extent;
++
++		if (copy_from_user(&kext, &uext[i], sizeof(kext)))
++			return -EFAULT;
++		if (kext.reserved)
++			return -EINVAL;
++
++		extent.first = kext.first;
++		extent.lower_first = kext.lower_first;
++		extent.count = kext.count;
++
++		ret = validate_and_insert_extent(new_map, &extent);
++		if (ret < 0)
++			return ret;
++	}
++	return 0;
++}
++
++/**
++ * sys_userns_set_idmap - Configure ID mappings on a user namespace fd
++ * @fd: File descriptor referencing a %CLONE_NEWUSER ``nsfs`` namespace
++ * @map: User pointer to &struct userns_idmap configuration
++ * @size: Size of @map structure in bytes (%USERNS_IDMAP_SIZE_VER0 to %PAGE_SIZE)
++ * @flags: Bitmask of &enum userns_flags values (%USERNS_SETGROUPS_ALLOWED)
++ *
++ * Atomically configure UID, GID, and project ID mappings (and, when
++ * @map->nr_gid_extents is non-zero, the %USERNS_SETGROUPS_ALLOWED policy) of
++ * @fd. Requires ``CAP_SYS_ADMIN`` over the target user namespace in the
++ * caller's or @fd opener's credentials, with parent ID ranges authorized
++ * against the caller's credentials.
++ *
++ * Return: 0 on success, negative error code on failure.
++ */
++SYSCALL_DEFINE4(userns_set_idmap, int, fd,
++		const struct userns_idmap __user *, map,
++		size_t, size, unsigned int, flags)
++{
++	struct uid_gid_map new_uid = {}, new_gid = {}, new_projid = {};
++	struct userns_idmap req = {};
++	struct ns_common *ns_common;
++	struct user_namespace *ns;
++	unsigned long new_flags;
++	struct file *filp;
++	bool file_ok;
++	int ret;
++
++	BUILD_BUG_ON(sizeof(struct userns_idmap) != USERNS_IDMAP_SIZE_VER0);
++
++	if (flags & ~USERNS_SETGROUPS_ALLOWED)
++		return -EINVAL;
++
++	CLASS(fd, f)(fd);
++	if (fd_empty(f))
++		return -EBADF;
++
++	filp = fd_file(f);
++	if (!proc_ns_file(filp))
++		return -EINVAL;
++
++	ns_common = get_proc_ns(file_inode(filp));
++	if (ns_common->ns_type != CLONE_NEWUSER)
++		return -EINVAL;
++	ns = to_user_ns(ns_common);
++
++	if (!map || size < USERNS_IDMAP_SIZE_VER0)
++		return -EINVAL;
++	if (unlikely(size > PAGE_SIZE))
++		return -E2BIG;
++	ret = copy_struct_from_user(&req, sizeof(req), map, size);
++	if (ret)
++		return ret;
++	if (req.reserved)
++		return -EINVAL;
++	if (!req.nr_uid_extents != !req.uid_extents ||
++	    !req.nr_gid_extents != !req.gid_extents ||
++	    !req.nr_projid_extents != !req.projid_extents)
++		return -EINVAL;
++	if (!req.nr_uid_extents && !req.nr_gid_extents &&
++	    !req.nr_projid_extents)
++		return -EINVAL;
++	if ((flags & USERNS_SETGROUPS_ALLOWED) && !req.nr_gid_extents)
++		return -EINVAL;
++
++	if (!ns->parent)
++		return -EPERM;
++	if (current_user_ns() != ns && current_user_ns() != ns->parent)
++		return -EPERM;
++
++	file_ok = (filp->f_cred->user_ns == ns ||
++		   filp->f_cred->user_ns == ns->parent) &&
++		  file_ns_capable(filp, ns, CAP_SYS_ADMIN);
++	if (!ns_capable(ns, CAP_SYS_ADMIN) && !file_ok)
++		return -EPERM;
++
++	if (req.nr_uid_extents) {
++		ret = parse_user_idmap_extents(req.uid_extents,
++					       req.nr_uid_extents, &new_uid);
++		if (ret < 0)
++			goto out_free;
++	}
++	if (req.nr_gid_extents) {
++		ret = parse_user_idmap_extents(req.gid_extents,
++					       req.nr_gid_extents, &new_gid);
++		if (ret < 0)
++			goto out_free;
++	}
++	if (req.nr_projid_extents) {
++		ret = parse_user_idmap_extents(req.projid_extents,
++					       req.nr_projid_extents,
++					       &new_projid);
++		if (ret < 0)
++			goto out_free;
++	}
++
++	mutex_lock(&userns_state_mutex);
++	new_flags = ns->flags;
++	ret = -EPERM;
++
++	if (req.nr_uid_extents && ns->uid_map.nr_extents != 0)
++		goto out_unlock;
++	if (req.nr_gid_extents && ns->gid_map.nr_extents != 0)
++		goto out_unlock;
++	if (req.nr_projid_extents && ns->projid_map.nr_extents != 0)
++		goto out_unlock;
++
++	if (req.nr_gid_extents) {
++		if ((flags & USERNS_SETGROUPS_ALLOWED) &&
++		    !(new_flags & USERNS_SETGROUPS_ALLOWED))
++			goto out_unlock;
++		if (!(flags & USERNS_SETGROUPS_ALLOWED))
++			new_flags &= ~USERNS_SETGROUPS_ALLOWED;
++	}
++
++	if (req.nr_uid_extents) {
++		ret = prepare_caller_idmap(ns, CAP_SETUID, new_flags, &new_uid,
++					   &ns->parent->uid_map);
++		if (ret < 0)
++			goto out_unlock;
++	}
++	if (req.nr_gid_extents) {
++		ret = prepare_caller_idmap(ns, CAP_SETGID, new_flags, &new_gid,
++					   &ns->parent->gid_map);
++		if (ret < 0)
++			goto out_unlock;
++	}
++	if (req.nr_projid_extents) {
++		ret = prepare_caller_idmap(ns, -1, new_flags, &new_projid,
++					   &ns->parent->projid_map);
++		if (ret < 0)
++			goto out_unlock;
++	}
++
++	if (new_flags != ns->flags)
++		WRITE_ONCE(ns->flags, new_flags);
++	if (req.nr_uid_extents)
++		commit_new_idmap(&ns->uid_map, &new_uid);
++	if (req.nr_gid_extents)
++		commit_new_idmap(&ns->gid_map, &new_gid);
++	if (req.nr_projid_extents)
++		commit_new_idmap(&ns->projid_map, &new_projid);
++
++	mutex_unlock(&userns_state_mutex);
++	return 0;
++
++out_unlock:
++	mutex_unlock(&userns_state_mutex);
++out_free:
++	free_new_idmap(&new_uid);
++	free_new_idmap(&new_gid);
++	free_new_idmap(&new_projid);
++	return ret;
++}
++
+ ssize_t proc_uid_map_write(struct file *file, const char __user *buf,
+ 			   size_t size, loff_t *ppos)
+ {
 -- 
 2.47.3
 
