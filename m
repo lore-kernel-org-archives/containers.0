@@ -1,44 +1,44 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795910359;
-	b=5sZeRo/MNl2FBD/dc1IGwNrP29dYsH4XMpm4uviL2T0HG8dTfX7Cr7uCJU/Dn/kR2aSY
-	 yzff0a10hPaRbuUDQd9pUlFp+IyYbNGoQ+hmvIrGWwwcLVy8pkjBWDZ+nciqUsCBY0LO8
-	 +fkCfPE82yufElJeZ+O7AeY6UhDzkREGshAo9XDeubdQMRLqANXvhSKp+86iEw5iYMKn9
-	 uLjh6ZI/7eR9O6QKw3ZmIOYH1M2XX7j+evw9fXGG/zYW+yQT9HCprHbvtC3nGOqDqDcTA
-	 /YNNn8dWHWjajl5ZFNETm8GLCw5e6e4Ttwfb+aTW7Cc5Zf3UBq71WIw/L8zVqdwR3tg==
+	t=1795910363;
+	b=KLM4JolQbpxCVmmCfdQGCzO218SnA53dSm7orQqHjlVcQC7+UTAXQbjwuBhPXhRCTyNN
+	 25Jgnx0ZWra+74f4DDYn71rzKhBZ+JY4lOXu/EJd8PUrxl9ZDKBYPXHi9w6y/6RW0kQV+
+	 WwgdCV58XWKAKS33hCai23s8gfI/UcaWVr4fHgqfUZsrR4YKMPmf9wKT+le+rpK7r6uLo
+	 T3ORSQVVBbhin8xJyuUsUBs9M86ya9UVSEW6LPa57foJJkj0pE2DXWVOxn7BBvgleVg7D
+	 hTn/EZPq+9bYkSqilJqVDWNWD0CKgI+xc07gRl3+l6rA9WEZDPJfr94qJcz4b6yu1Eg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795910359;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795910363;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=E45sgLkJnX7CjJ8+6VXA6+9n7kEiy6+dPnXjwnle4Yo=;
-	b=1zP4OPH0REORXHaR6n3FrwaQY+ag5sFTrAUx+l1APq0Mi67hzwwvbFt+LiVl4zyJ7ift
-	 1+00DK7lp4LoJAzjW6fQTXcond9QbJtACfyOGNLaRFa+9HOoqvDV00saoIdsbU1rOhLU/
-	 FUoSPI23PI6+f8bjPmUSYQu+2381dFocF1lQ/y3P7s0PZkPI1YNzTVpOsBwpEVVvP7wZR
-	 6S07Hpx/+jTwam6C7oXQZSTou2bdEE1DD/1Y9W1dIjcEpuMpTpyjYwSbAF9MGVsoIhbHA
-	 7CAgPfLw5C7+lHLDhnxtew82Xdca3p/XjO8MDEEnzVotTWpWkZC1rAmDEbBdN/gxXAA==
+	bh=4d/7P/hYUnZkexiHBmkwXWZpbJqlPFLkV5QFYsSL3b0=;
+	b=fnXtz9qJQQDHRpiLxWJw5W0RhFkuZ8Se93ymBgQRVK2SCtdzW3FvX1vkRHnCqXRTGJjT
+	 lt+6P5UQ+l2OvfQ40MkwPjlKMfTTGkWmqOu17yyo6Pe23buLNDScM3dB7HnBO4N7XD6gK
+	 2rjc95XQHmcY2cHUVqVLOEqsrg/3i93wefe/okJCRvcSWe9VqhDaq12iIY4O1Wb+kzEnj
+	 vXV5QKEVbzcuAvMt3OCYWtDlq6lB7F/Adju4al9d4AiV2KVAcELmK8w4xLhJRuqM+pbA2
+	 ioawDhXikWltB4uTF000mZAF7wO8HDh/6wL5in/FH/1/RVn4cXXqICJknqWrsLkfGYQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kAbSxrPO;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="I/2knj/m";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 36006606A68F;
-	Sat, 28 Nov 2026 23:59:19 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 5E96E606A6B3;
+	Sat, 28 Nov 2026 23:59:23 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kAbSxrPO
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 1A56D1F00A2D;
-	Sat, 28 Nov 2026 23:59:18 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=I/2knj/m
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 6B5841F00A2A;
+	Sat, 28 Nov 2026 23:59:22 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1795910358;
-	bh=E45sgLkJnX7CjJ8+6VXA6+9n7kEiy6+dPnXjwnle4Yo=;
+	s=k20260515; t=1795910363;
+	bh=4d/7P/hYUnZkexiHBmkwXWZpbJqlPFLkV5QFYsSL3b0=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=kAbSxrPO35BchiQ8mgri6etd7GU8hblA6Hbli5TPWmk0NklFouuXPsGAyZ+8r4TRR
-	 fl7rEYALaSUomnStxhHAiIJbVDeULfyeERyF8gFfGS0RRJ0h13CsIjuTqLNpBcj4Cj
-	 kfMfLLc4bSb5cZFyR+Rm0tFGx2p0a5tiqs/PtTI7m6ekzo1JBPSBkLfZzmdRhMEp48
-	 zSPGi7TksQeI7W3CMsSLpZtaIhGorFP75vFzs1vnXVyg8RL0y2drIJEDn8MH6v3DAE
-	 +10NSvT8DxOlDOqgFkMCNxc/zCmNa0syrQeqpeOB0J2tli+jOl7JUq2rnWbBf0dTRI
-	 GwnYX48hRi/ug==
+	b=I/2knj/mCLVivVHXzBcD55NH/PzXNaPrZs3z/9reL0oYO/fnikOis+QTU4Sit0Ytg
+	 1Ygh5g8pMetzrVYs5ZMWHLX+jWSMvtnirSpQzBDit9HnVWHTPyYglRvXCwbR9S+vNN
+	 Nry25SmMRN8Ls21yI0EuaooTr73xMZCbbpEqO2Bw5sU2IGGs5PcZW4Knf3K7wWZrTw
+	 mLN0oKzBzYhvSIhwtKFYBj8p0zJFviShFOV6wL0EFJuUAsMtS7CtLVWByRUwiQN9cA
+	 /KRF0Zjf93fhaeoj/PhEu1eRp3GTn+bcW2qd+jo9dr37g2tUjJ2/YKWIEfwbhXt+XA
+	 FMxwL6ZBEDz7g==
 From: Jarkko Sakkinen <jarkko@kernel.org>
 To: fsdevel@vger.kernel.org
 Cc: Jarkko Sakkinen <jarkko@kernel.org>,
@@ -82,9 +82,9 @@ Cc: Jarkko Sakkinen <jarkko@kernel.org>,
 	Shuah Khan <skhan@linuxfoundation.org>,
 	Stephen Smalley <stephen.smalley.work@gmail.com>,
 	Zygmunt Krynicki <zygmunt.krynicki@canonical.com>
-Subject: [RFC PATCH v8 15/29] userland: Add USERLAND_GET_NSFD ioctl
-Date: Sun, 29 Nov 2026 01:57:54 +0200
-Message-ID: <20261128235808.2369970-16-jarkko@kernel.org>
+Subject: [RFC PATCH v8 16/29] userland: Add USERLAND_SHARE_NSFD ioctl
+Date: Sun, 29 Nov 2026 01:57:55 +0200
+Message-ID: <20261128235808.2369970-17-jarkko@kernel.org>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <20261128235808.2369970-1-jarkko@kernel.org>
 References: <20261128235808.2369970-1-jarkko@kernel.org>
@@ -99,192 +99,163 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Standalone namespace operations such as userns_set_idmap() and
-move_mount(..., MOVE_MOUNT_T_MNTNS) operate on nsfs file descriptors,
-requiring a way to obtain member namespace fds from a userland file
-descriptor before any process has entered it.
+userland_open() isolates every namespace by default rather than relying
+on unshare() deny-listing, which prevents workloads such as
+host-networked sandboxes or sidecars sharing a network or IPC namespace
+from opting into specific existing namespaces.
 
-Add the USERLAND_GET_NSFD ioctl to open an O_CLOEXEC nsfs file
-descriptor for a requested member namespace when the caller holds
-CAP_SYS_ADMIN in the userland's user namespace, additionally requiring
-an ancestor active PID namespace and a running init process for
-CLONE_NEWPID.
+Add the build-phase USERLAND_SHARE_NSFD ioctl to replace the userland's
+cgroup, IPC, UTS, network, or time namespace with a supplied nsfs file
+descriptor in-place under userland->lock while the userland is still in
+USERLAND_INIT, rejecting calls with -EBUSY once CLONE_INTO_USERLAND
+begins. Require CAP_SYS_ADMIN in the userland's user namespace, and
+require CAP_SYS_ADMIN in the target namespace's owning user namespace
+when the caller is not already a member of that namespace.
 
 Signed-off-by: Jarkko Sakkinen <jarkko@kernel.org>
 ---
- fs/internal.h                 |  1 -
- include/linux/nsfs.h          |  1 +
- include/uapi/linux/userland.h | 19 +++++++++
- kernel/userland.c             | 76 +++++++++++++++++++++++++++++++++++
- 4 files changed, 96 insertions(+), 1 deletion(-)
+ include/uapi/linux/userland.h | 14 ++++++
+ kernel/userland.c             | 90 +++++++++++++++++++++++++++++++++++
+ 2 files changed, 104 insertions(+)
 
-diff --git a/fs/internal.h b/fs/internal.h
-index 3f2fbac40f8e..ee3f796241ac 100644
---- a/fs/internal.h
-+++ b/fs/internal.h
-@@ -250,7 +250,6 @@ extern void mnt_pin_kill(struct mount *m);
-  * fs/nsfs.c
-  */
- extern const struct dentry_operations ns_dentry_operations;
--int open_namespace(struct ns_common *ns);
- struct file *open_namespace_file(struct ns_common *ns);
- 
- /*
-diff --git a/include/linux/nsfs.h b/include/linux/nsfs.h
-index 731b67fc2fec..40912c1eb5ff 100644
---- a/include/linux/nsfs.h
-+++ b/include/linux/nsfs.h
-@@ -23,6 +23,7 @@ bool ns_match(const struct ns_common *ns, dev_t dev, ino_t ino);
- int ns_get_name(char *buf, size_t size, struct task_struct *task,
- 			const struct proc_ns_operations *ns_ops);
- void nsfs_init(void);
-+int open_namespace(struct ns_common *ns);
- 
- #define __current_namespace_from_type(__ns)				\
- 	_Generic((__ns),						\
 diff --git a/include/uapi/linux/userland.h b/include/uapi/linux/userland.h
-index ecc9cc3fb539..16b540fe80c9 100644
+index 16b540fe80c9..bf325b572f5d 100644
 --- a/include/uapi/linux/userland.h
 +++ b/include/uapi/linux/userland.h
-@@ -7,6 +7,8 @@
- #ifndef _UAPI_LINUX_USERLAND_H
- #define _UAPI_LINUX_USERLAND_H
+@@ -40,4 +40,18 @@ enum userland_flags {
+  */
+ #define USERLAND_GET_NSFD	_IO(USERLAND_IOCTL_MAGIC, 0x01)
  
-+#include <linux/ioctl.h>
-+
- /**
-  * enum userland_flags - Flags for userland_open()
-  * @USERLAND_KILL_ON_CLOSE:	Send %SIGKILL to userland init on final fd
-@@ -21,4 +23,21 @@ enum userland_flags {
- 	USERLAND_CLOEXEC	= 0x00000002,
- };
- 
-+#define USERLAND_IOCTL_MAGIC	0xB9
-+
 +/**
-+ * DOC: USERLAND_GET_NSFD
++ * DOC: USERLAND_SHARE_NSFD
 + *
-+ * ``ioctl(userland_fd, USERLAND_GET_NSFD, nstype)`` opens an ``nsfs`` file
-+ * descriptor (with ``O_CLOEXEC``) for the member namespace identified by
-+ * ``nstype`` (one of ``CLONE_NEWNS``, ``CLONE_NEWCGROUP``,
-+ * ``CLONE_NEWUTS``, ``CLONE_NEWIPC``, ``CLONE_NEWUSER``, ``CLONE_NEWPID``,
-+ * ``CLONE_NEWNET``, or ``CLONE_NEWTIME``).
++ * ``ioctl(userland_fd, USERLAND_SHARE_NSFD, ns_fd)`` replaces the corresponding
++ * member namespace of ``userland_fd`` with ``ns_fd`` (``CLONE_NEWCGROUP``,
++ * ``CLONE_NEWIPC``, ``CLONE_NEWUTS``, ``CLONE_NEWNET``, or ``CLONE_NEWTIME``)
++ * while ``userland_fd`` is in ``USERLAND_INIT``.
 + *
-+ * Requires ``CAP_SYS_ADMIN`` in the userland's user namespace.
-+ * Opening ``CLONE_NEWPID`` additionally requires running in an ancestor
-+ * active PID namespace and that userland init is running.
++ * Requires ``CAP_SYS_ADMIN`` in the userland's user namespace, plus
++ * ``CAP_SYS_ADMIN`` in ``ns_fd``'s owning user namespace when the caller is
++ * not already a member of ``ns_fd``.
 + */
-+#define USERLAND_GET_NSFD	_IO(USERLAND_IOCTL_MAGIC, 0x01)
++#define USERLAND_SHARE_NSFD	_IO(USERLAND_IOCTL_MAGIC, 0x02)
 +
  #endif /* _UAPI_LINUX_USERLAND_H */
 diff --git a/kernel/userland.c b/kernel/userland.c
-index 22575f60e682..8e4b527fa0ea 100644
+index 8e4b527fa0ea..90931e3a0bf6 100644
 --- a/kernel/userland.c
 +++ b/kernel/userland.c
-@@ -23,6 +23,8 @@
- #include <linux/slab.h>
- #include <linux/syscalls.h>
- #include <linux/uaccess.h>
-+#include <linux/cgroup_namespace.h>
-+#include <linux/ipc_namespace.h>
- #include <linux/mnt_namespace.h>
- #include <linux/nsproxy.h>
- #include <linux/ns_common.h>
-@@ -31,6 +33,8 @@
+@@ -31,6 +31,8 @@
+ #include <linux/nsfs.h>
+ #include <linux/pid.h>
  #include <linux/pid_namespace.h>
++#include <linux/proc_fs.h>
++#include <linux/proc_ns.h>
  #include <linux/time_namespace.h>
  #include <linux/user_namespace.h>
-+#include <linux/uts_namespace.h>
-+#include <net/net_namespace.h>
- #include <linux/idr.h>
- #include <uapi/linux/userland.h>
- 
-@@ -63,6 +67,76 @@ static __poll_t userland_poll(struct file *file, poll_table *wait)
- 	return mask;
+ #include <linux/uts_namespace.h>
+@@ -125,6 +127,92 @@ static long userland_get_nsfd(struct userland *userland, unsigned long nstype)
+ 	return open_namespace(ns);
  }
  
-+static long userland_get_nsfd(struct userland *userland, unsigned long nstype)
++static long userland_share_nsfd(struct userland *c, unsigned long arg)
 +{
-+	struct ns_common *ns = NULL;
++	struct ns_common *old_time_children = NULL;
++	struct ns_common *old_ns = NULL;
++	struct ns_common *ns;
 +
-+	if (nstype > UINT_MAX)
++	if (arg > INT_MAX)
++		return -EBADF;
++
++	CLASS(fd, f)((int)arg);
++	if (fd_empty(f))
++		return -EBADF;
++	if (!proc_ns_file(fd_file(f)))
 +		return -EINVAL;
-+	if (!ns_capable(userland->user_ns, CAP_SYS_ADMIN))
++
++	ns = get_proc_ns(file_inode(fd_file(f)));
++	switch (ns->ns_type) {
++	case CLONE_NEWCGROUP:
++	case CLONE_NEWIPC:
++	case CLONE_NEWUTS:
++	case CLONE_NEWNET:
++		break;
++	case CLONE_NEWTIME:
++		if (!IS_ENABLED(CONFIG_TIME_NS))
++			return -EOPNOTSUPP;
++		break;
++	default:
++		return -EINVAL;
++	}
++
++	if (!ns_capable(c->user_ns, CAP_SYS_ADMIN))
++		return -EPERM;
++	if (!is_current_namespace(ns) &&
++	    !ns_capable(ns->ops->owner(ns), CAP_SYS_ADMIN))
 +		return -EPERM;
 +
-+	if (nstype == CLONE_NEWPID) {
-+		if (!pidns_is_ancestor(userland->ns->pid_ns_for_children,
-+				       task_active_pid_ns(current)))
-+			return -EXDEV;
-+		if (READ_ONCE(userland->state) != USERLAND_RUNNING)
-+			return -ESRCH;
-+	}
++	scoped_guard(spinlock, &c->lock) {
++		if (c->state != USERLAND_INIT)
++			return -EBUSY;
 +
-+	scoped_guard(spinlock, &userland->lock) {
-+		switch (nstype) {
-+		case CLONE_NEWNS:
-+			ns = from_mnt_ns(userland->ns->mnt_ns);
-+			break;
++		__ns_ref_inc(ns);
++		__ns_ref_active_get(ns);
++
++		switch (ns->ns_type) {
 +		case CLONE_NEWCGROUP:
-+			ns = to_ns_common(userland->ns->cgroup_ns);
-+			break;
-+		case CLONE_NEWUTS:
-+			ns = to_ns_common(userland->ns->uts_ns);
++			old_ns = to_ns_common(c->ns->cgroup_ns);
++			c->ns->cgroup_ns = to_cg_ns(ns);
 +			break;
 +		case CLONE_NEWIPC:
-+			ns = to_ns_common(userland->ns->ipc_ns);
++			old_ns = to_ns_common(c->ns->ipc_ns);
++			c->ns->ipc_ns = to_ipc_ns(ns);
 +			break;
-+		case CLONE_NEWUSER:
-+			ns = to_ns_common(userland->user_ns);
-+			break;
-+		case CLONE_NEWPID:
-+			ns = to_ns_common(userland->ns->pid_ns_for_children);
++		case CLONE_NEWUTS:
++			old_ns = to_ns_common(c->ns->uts_ns);
++			c->ns->uts_ns = to_uts_ns(ns);
 +			break;
 +		case CLONE_NEWNET:
-+			ns = to_ns_common(userland->ns->net_ns);
++			old_ns = to_ns_common(c->ns->net_ns);
++			c->ns->net_ns = to_net_ns(ns);
 +			break;
-+		case CLONE_NEWTIME:
 +#ifdef CONFIG_TIME_NS
-+			ns = to_ns_common(userland->ns->time_ns);
++		case CLONE_NEWTIME:
++			__ns_ref_inc(ns);
++			__ns_ref_active_get(ns);
++			old_ns = to_ns_common(c->ns->time_ns);
++			old_time_children =
++				to_ns_common(c->ns->time_ns_for_children);
++			c->ns->time_ns = to_time_ns(ns);
++			c->ns->time_ns_for_children = to_time_ns(ns);
 +			break;
-+#else
-+			return -EOPNOTSUPP;
 +#endif
 +		default:
-+			return -EINVAL;
++			WARN_ON_ONCE(1);
++			break;
 +		}
-+
-+		if (!__ns_ref_get(ns))
-+			return -ESRCH;
 +	}
 +
-+	return open_namespace(ns);
-+}
-+
-+static long userland_ioctl(struct file *file, unsigned int cmd, unsigned long arg)
-+{
-+	struct userland *userland = file->private_data;
-+
-+	switch (cmd) {
-+	case USERLAND_GET_NSFD:
-+		return userland_get_nsfd(userland, arg);
-+	default:
-+		return -ENOIOCTLCMD;
++	__ns_ref_active_put(old_ns);
++	old_ns->ops->put(old_ns);
++	if (old_time_children) {
++		__ns_ref_active_put(old_time_children);
++		old_time_children->ops->put(old_time_children);
 +	}
++	return 0;
 +}
 +
- static int userland_release(struct inode *inode, struct file *file)
+ static long userland_ioctl(struct file *file, unsigned int cmd, unsigned long arg)
  {
  	struct userland *userland = file->private_data;
-@@ -85,6 +159,8 @@ static int userland_release(struct inode *inode, struct file *file)
- 
- static const struct file_operations userland_fops = {
- 	.poll		= userland_poll,
-+	.unlocked_ioctl	= userland_ioctl,
-+	.compat_ioctl	= userland_ioctl,
- 	.release	= userland_release,
- };
- 
+@@ -132,6 +220,8 @@ static long userland_ioctl(struct file *file, unsigned int cmd, unsigned long ar
+ 	switch (cmd) {
+ 	case USERLAND_GET_NSFD:
+ 		return userland_get_nsfd(userland, arg);
++	case USERLAND_SHARE_NSFD:
++		return userland_share_nsfd(userland, arg);
+ 	default:
+ 		return -ENOIOCTLCMD;
+ 	}
 -- 
 2.47.3
 
