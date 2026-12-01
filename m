@@ -1,44 +1,44 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796094695;
-	b=s6oJfsU+qJswLA1Q62+6/dUI56rP/ixOwGRwWN2OCqMuyJp9yrkXi/p4jBlAe2slLBvN
-	 7DkQii0US0PviSNuSmTCFFO86ynZBcPfHSHNYpF81qEJtJBOep9AN6PAHRwOjgsWE9F9s
-	 xj/BvxKVgvbNSKqHEo7s3Hex+kV41Mq871hYewd9hvfEkD7WkpysIbNmQvbrA2kGNjiI1
-	 47fnRh8AOxx4f5XD5Q6nrxfR7bTg9pst88n1/j26oHTYIm+nkU+FqFAs0Ckk7p0z2hvCA
-	 QEDkgXA1qyJYKKN5slH+h11q8fJIrsCpCpyffqX0xve4o2hwMJGLqVOWAZOMqr1Ny3w==
+	t=1796094704;
+	b=DNgpedcPR+GrTQtNHtZAkMzFWqJMEVCATjIWBcyoxlLQsEs5+ae3rE1fdI4uR0yxw39+
+	 Wg0Y84braBh8S+PJentBl3VrseqWiMpeLlHnmvb8AyPxmcnNSyr0XnZZwfYxDIC5nxOxr
+	 9wvGxm2efNkPIr1N1QyX8k7tfq6+qU2OWjLSxa8WxxD8SvNphSiPeXll6kMzS0PowZyrO
+	 2QNTogm1nCvIBfyF57vP5U0WBcLXgcJFh8uhPb5tjqWkV75dPb0yPhdwvF5OAH8qX6/YY
+	 3CpYsiDDTzbysRyc1myDWPaJcjMBp2603upipRgPpPgH2VnssxGf2zy7Eu8nG4mnvYQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796094695;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796094704;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=2NGj7+1bXO2eVw1tXQSlHBIKQL5CKO1CyLwW3LPplGs=;
-	b=sc4CbrN6u8exnZxRfrYaGeEPvMRB07Lcww5FMqfJjmRIcuicDP9PeO4D1bhphjBI39+f
-	 iaAd5shvuBuATaAaSi5R6/gUMkDfpu1Mti/ixY1/H4NsUCOFx11K9MQNzNh7KL0LGrVrt
-	 5A+VMvnlpcICusJ44al42FezNHMDJOOh8kQVtAakZuu7PBiyOz5eWIWSywq5cHu1o9jwX
-	 gkCtFjsqHOD3lknwYBnkIsflmTuxn1uWPsO4dlYLuH0reyW5QUaftzbd7jC9vnJJtfXuk
-	 FzGWLuMhKTuWuaUFUlr4WglviHTLooO3y4xkJagpEJbyFspAVehceTvul1/r032St2g==
+	bh=UGc3BH9f0cYtD19NY3UL10ARHL4wMnFIlPYkhavKkRo=;
+	b=nAuBs7RuFJqYYtkriNUhFvE1agAAXZaacBVQo5PRY8dLC/iY8SXHpX7JqTQR9MhoVrrB
+	 rHZ+8/gTw88EPKqgDbZxVw0JORg82NpEbNQkUiKEvEraBmcXNpaGGfdDf/giSRRTl1i6s
+	 tLOBwh+hbjRt8x7uWLgih23EgidSFKzAPBjoIYkGs8heabYPT87dmFta0fhH9VdEp8Xl2
+	 X8B97UQTHis34+J5lZybYWq6V194A4n9Q2A8/1OkLMMJawzIC35JMnzv+et7jm+jEyDjZ
+	 ais7P4EsL1MFRCaZqa+2rAPzEan+juJj25D3SC7rlRxVYB1OiuKgdjgxrVyxO+/LbzQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gS7c9ksr;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=brDc6tkz;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 5AB98606A329;
-	Tue,  1 Dec 2026 03:11:35 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 0CA7D606A327;
+	Tue,  1 Dec 2026 03:11:44 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gS7c9ksr
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id BDCD21F00899;
-	Tue,  1 Dec 2026 03:11:33 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=brDc6tkz
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 341571F00A18;
+	Tue,  1 Dec 2026 03:11:43 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796094694;
-	bh=2NGj7+1bXO2eVw1tXQSlHBIKQL5CKO1CyLwW3LPplGs=;
+	s=k20260515; t=1796094703;
+	bh=UGc3BH9f0cYtD19NY3UL10ARHL4wMnFIlPYkhavKkRo=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=gS7c9ksrEkPJhvabfDvBDb5gE7808v4Q+l65nvo2K8XlhT9eCvy8UesNryBtEWJMw
-	 fVivqNS5daWqAM77NUKOoXF1OeI1Mka59irAIvbHddSOPq8GKWCGVRNVj4iXArEFgh
-	 bRCPKrDn4TCKU19DQ9W8PHvYIoelC4lh7NCn8uZ5ncjUQHJiu6xsjQPL9ZgPyRWg2j
-	 cXFsKBKi4+7mzS5b7OhqAomhGwX3dfLta3ldWYI0hYalGvpbg9fouvmn6WhJY5dNIN
-	 XDN6b5QiBn+v+iG+C7m6AYcbgU6v4SAF+tYp4bpv+KMZDTQCLxdpbR96eKRwDn5tL+
-	 BMrff8MNfBUHQ==
+	b=brDc6tkzmFsmRbKB2baKnDJClYNgguZ/qemdORCiVObcQU55x7CDo102C89VgEc5i
+	 cqzaHvlxnFri+2YBZ1ZrXEOt4j7Q9+8EQW/kcL5TbZ9MA+AHWWz/w7yvCxtbg/UTDA
+	 bJTZOEVgeoc5TkwNO6oLlSDsw9cRCQPqaKK1BIge2APdxzgMDMt7sYwZHbGt8B4hG4
+	 NXDkJ8/7LiStEEMsqOf7AO1Jk6DH2hnH0Co9mTgJOgLh14/T3UmpFIa0KlGlU8eD5N
+	 87qLOO3ybf+Osg++5mgBogqtiWRuNInstjXNNmizUGyxB9OSNlM0J8xnGn5RIAW5Dx
+	 hSDImfunS/zeg==
 From: Jarkko Sakkinen <jarkko@kernel.org>
 To: fsdevel@vger.kernel.org
 Cc: Jarkko Sakkinen <jarkko@kernel.org>,
@@ -117,9 +117,9 @@ Cc: Jarkko Sakkinen <jarkko@kernel.org>,
 	Vincent Guittot <vincent.guittot@linaro.org>,
 	Yonghong Song <yonghong.song@linux.dev>,
 	Zygmunt Krynicki <zygmunt.krynicki@canonical.com>
-Subject: [RFC PATCH v9 16/29] nsexec: Add NSEXEC_SHARE_NSFD ioctl
-Date: Tue,  1 Dec 2026 05:09:48 +0200
-Message-ID: <20261201031002.593830-17-jarkko@kernel.org>
+Subject: [RFC PATCH v9 18/29] signal: Support nsexec fds in pidfd_send_signal()
+Date: Tue,  1 Dec 2026 05:09:50 +0200
+Message-ID: <20261201031002.593830-19-jarkko@kernel.org>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <20261201031002.593830-1-jarkko@kernel.org>
 References: <20261201031002.593830-1-jarkko@kernel.org>
@@ -134,163 +134,150 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-nsexec_open() isolates every namespace by default rather than relying
-on unshare() deny-listing, which prevents workloads such as
-host-networked sandboxes or sidecars sharing a network or IPC namespace
-from opting into specific existing namespaces.
+Signaling every process inside an nsexec from userspace via /proc is
+racy against concurrent fork() calls.
 
-Add the build-phase NSEXEC_SHARE_NSFD ioctl to replace the nsexec's
-cgroup, IPC, UTS, network, or time namespace with a supplied nsfs file
-descriptor in-place under nsexec->lock while the nsexec is still in
-NSEXEC_INIT, rejecting calls with -EBUSY once CLONE_INTO_NSEXEC
-begins. Require CAP_SYS_ADMIN in the nsexec's user namespace, and
-require CAP_SYS_ADMIN in the target namespace's owning user namespace
-when the caller is not already a member of that namespace.
+Teach pidfd_send_signal() to dispatch nsexec file descriptors to
+nsexec_send_signal() when info is NULL and flags is 0. Require an
+ancestor active PID namespace, walk the nsexec's PID namespace IDR
+under tasklist_lock, and deliver a validated signal once to each thread
+group including in-flight forks by member processes, aggregating
+per-process delivery results.
 
 Signed-off-by: Jarkko Sakkinen <jarkko@kernel.org>
 ---
- include/uapi/linux/nsexec.h | 14 ++++++
- kernel/nsexec.c             | 90 +++++++++++++++++++++++++++++++++++++
- 2 files changed, 104 insertions(+)
+ include/linux/nsexec.h | 10 +++++++
+ kernel/nsexec.c        | 59 ++++++++++++++++++++++++++++++++++++++++++
+ kernel/signal.c        |  4 +++
+ 3 files changed, 73 insertions(+)
 
-diff --git a/include/uapi/linux/nsexec.h b/include/uapi/linux/nsexec.h
-index af8e287c229d..7b2d1280d329 100644
---- a/include/uapi/linux/nsexec.h
-+++ b/include/uapi/linux/nsexec.h
-@@ -38,4 +38,18 @@ enum nsexec_flags {
-  */
- #define NSEXEC_GET_NSFD	_IO(NSEXEC_IOCTL_MAGIC, 0x01)
- 
-+/**
-+ * DOC: NSEXEC_SHARE_NSFD
-+ *
-+ * ``ioctl(nsexec_fd, NSEXEC_SHARE_NSFD, ns_fd)`` replaces the corresponding
-+ * member namespace of ``nsexec_fd`` with ``ns_fd`` (``CLONE_NEWCGROUP``,
-+ * ``CLONE_NEWIPC``, ``CLONE_NEWUTS``, ``CLONE_NEWNET``, or ``CLONE_NEWTIME``)
-+ * while ``nsexec_fd`` is in ``NSEXEC_INIT``.
-+ *
-+ * Requires ``CAP_SYS_ADMIN`` in the nsexec's user namespace, plus
-+ * ``CAP_SYS_ADMIN`` in ``ns_fd``'s owning user namespace when the caller is
-+ * not already a member of ``ns_fd``.
-+ */
-+#define NSEXEC_SHARE_NSFD	_IO(NSEXEC_IOCTL_MAGIC, 0x02)
+diff --git a/include/linux/nsexec.h b/include/linux/nsexec.h
+index e6d772482d1f..6eee61c30f3c 100644
+--- a/include/linux/nsexec.h
++++ b/include/linux/nsexec.h
+@@ -20,6 +20,7 @@ struct nsproxy;
+ struct pid;
+ struct pid_namespace;
+ struct rusage;
++struct siginfo;
+ struct task_struct;
+ struct user_namespace;
+ struct waitid_info;
+@@ -79,6 +80,8 @@ void nsexec_copy(struct pid *pid, struct nsexec *nsexec);
+ void nsexec_exit(struct pid_namespace *pid_ns, struct task_struct *tsk);
+ long nsexec_waitid(int upid, struct waitid_info *infop, int options,
+ 		    struct rusage *ru);
++int nsexec_send_signal(struct file *file, int sig,
++			struct siginfo __user *info, unsigned int flags);
+ #else
+ static inline void nsexec_put(struct nsexec *c)
+ {
+@@ -103,6 +106,13 @@ static inline long nsexec_waitid(int upid, struct waitid_info *infop,
+ {
+ 	return -EINVAL;
+ }
 +
- #endif /* _UAPI_LINUX_NSEXEC_H */
++static inline int nsexec_send_signal(struct file *file, int sig,
++				      struct siginfo __user *info,
++				      unsigned int flags)
++{
++	return -EBADF;
++}
+ #endif /* CONFIG_NSEXEC */
+ 
+ #endif /* _LINUX_NSEXEC_H */
 diff --git a/kernel/nsexec.c b/kernel/nsexec.c
-index 383fcc7112d4..8c3726b05d55 100644
+index 1df16f70b456..895cc8c3429d 100644
 --- a/kernel/nsexec.c
 +++ b/kernel/nsexec.c
-@@ -32,6 +32,8 @@
- #include <linux/nsfs.h>
- #include <linux/pid.h>
- #include <linux/pid_namespace.h>
-+#include <linux/proc_fs.h>
-+#include <linux/proc_ns.h>
- #include <linux/time_namespace.h>
- #include <linux/user_namespace.h>
- #include <linux/uts_namespace.h>
-@@ -126,6 +128,92 @@ static long nsexec_get_nsfd(struct nsexec *nsexec, unsigned long nstype)
- 	return open_namespace(ns);
+@@ -297,6 +297,65 @@ long nsexec_waitid(int upid, struct waitid_info *infop, int options,
+ 	return ret;
  }
  
-+static long nsexec_share_nsfd(struct nsexec *c, unsigned long arg)
++/**
++ * DOC: pidfd_send_signal
++ *
++ * ``pidfd_send_signal(nsexec_fd, sig, NULL, 0)`` delivers ``sig`` (or ``0`` for
++ * a permission and existence probe) once to each member thread group in a
++ * running nsexec. ``info`` must be ``NULL``, ``flags`` must be ``0``, and the
++ * caller must run in an ancestor active PID namespace.
++ */
++int nsexec_send_signal(struct file *file, int sig,
++			struct siginfo __user *info, unsigned int flags)
 +{
-+	struct ns_common *old_time_children = NULL;
-+	struct ns_common *old_ns = NULL;
-+	struct ns_common *ns;
++	struct nsexec *nsexec = file->private_data;
++	struct pid_namespace *pid_ns = nsexec->ns->pid_ns_for_children;
++	bool any_success = false;
++	bool any_other = false;
++	bool any_perm = false;
++	int other_err = 0;
++	struct pid *pid;
++	int nr;
 +
-+	if (arg > INT_MAX)
-+		return -EBADF;
-+
-+	CLASS(fd, f)((int)arg);
-+	if (fd_empty(f))
-+		return -EBADF;
-+	if (!proc_ns_file(fd_file(f)))
++	if (info || flags || sig < 0 || !valid_signal(sig))
 +		return -EINVAL;
++	if (!pidns_is_ancestor(pid_ns, task_active_pid_ns(current)))
++		return -EXDEV;
++	if (READ_ONCE(nsexec->state) != NSEXEC_RUNNING)
++		return -ESRCH;
 +
-+	ns = get_proc_ns(file_inode(fd_file(f)));
-+	switch (ns->ns_type) {
-+	case CLONE_NEWCGROUP:
-+	case CLONE_NEWIPC:
-+	case CLONE_NEWUTS:
-+	case CLONE_NEWNET:
-+		break;
-+	case CLONE_NEWTIME:
-+		if (!IS_ENABLED(CONFIG_TIME_NS))
-+			return -EOPNOTSUPP;
-+		break;
-+	default:
-+		return -EINVAL;
-+	}
++	scoped_guard(rcu) {
++		read_lock(&tasklist_lock);
++		idr_for_each_entry(&pid_ns->idr, pid, nr) {
++			struct task_struct *task = pid_task(pid, PIDTYPE_TGID);
++			int err;
 +
-+	if (!ns_capable(c->user_ns, CAP_SYS_ADMIN))
-+		return -EPERM;
-+	if (!is_current_namespace(ns) &&
-+	    !ns_capable(ns->ops->owner(ns), CAP_SYS_ADMIN))
-+		return -EPERM;
++			if (!task)
++				continue;
 +
-+	scoped_guard(spinlock, &c->lock) {
-+		if (c->state != NSEXEC_INIT)
-+			return -EBUSY;
-+
-+		__ns_ref_inc(ns);
-+		__ns_ref_active_get(ns);
-+
-+		switch (ns->ns_type) {
-+		case CLONE_NEWCGROUP:
-+			old_ns = to_ns_common(c->ns->cgroup_ns);
-+			c->ns->cgroup_ns = to_cg_ns(ns);
-+			break;
-+		case CLONE_NEWIPC:
-+			old_ns = to_ns_common(c->ns->ipc_ns);
-+			c->ns->ipc_ns = to_ipc_ns(ns);
-+			break;
-+		case CLONE_NEWUTS:
-+			old_ns = to_ns_common(c->ns->uts_ns);
-+			c->ns->uts_ns = to_uts_ns(ns);
-+			break;
-+		case CLONE_NEWNET:
-+			old_ns = to_ns_common(c->ns->net_ns);
-+			c->ns->net_ns = to_net_ns(ns);
-+			break;
-+#ifdef CONFIG_TIME_NS
-+		case CLONE_NEWTIME:
-+			__ns_ref_inc(ns);
-+			__ns_ref_active_get(ns);
-+			old_ns = to_ns_common(c->ns->time_ns);
-+			old_time_children =
-+				to_ns_common(c->ns->time_ns_for_children);
-+			c->ns->time_ns = to_time_ns(ns);
-+			c->ns->time_ns_for_children = to_time_ns(ns);
-+			break;
-+#endif
-+		default:
-+			WARN_ON_ONCE(1);
-+			break;
++			err = group_send_sig_info(sig, SEND_SIG_NOINFO, task,
++						  PIDTYPE_MAX);
++			if (!err) {
++				any_success = true;
++			} else if (err == -EPERM) {
++				any_perm = true;
++			} else if (err != -ESRCH && !any_other) {
++				any_other = true;
++				other_err = err;
++			}
 +		}
++		read_unlock(&tasklist_lock);
 +	}
 +
-+	__ns_ref_active_put(old_ns);
-+	old_ns->ops->put(old_ns);
-+	if (old_time_children) {
-+		__ns_ref_active_put(old_time_children);
-+		old_time_children->ops->put(old_time_children);
-+	}
-+	return 0;
++	if (any_success)
++		return 0;
++	if (any_other)
++		return other_err;
++	if (any_perm)
++		return -EPERM;
++	return -ESRCH;
 +}
 +
  static long nsexec_ioctl(struct file *file, unsigned int cmd, unsigned long arg)
  {
  	struct nsexec *nsexec = file->private_data;
-@@ -133,6 +221,8 @@ static long nsexec_ioctl(struct file *file, unsigned int cmd, unsigned long arg)
- 	switch (cmd) {
- 	case NSEXEC_GET_NSFD:
- 		return nsexec_get_nsfd(nsexec, arg);
-+	case NSEXEC_SHARE_NSFD:
-+		return nsexec_share_nsfd(nsexec, arg);
- 	default:
- 		return -ENOIOCTLCMD;
- 	}
+diff --git a/kernel/signal.c b/kernel/signal.c
+index dd770e68faee..217e99c6ac63 100644
+--- a/kernel/signal.c
++++ b/kernel/signal.c
+@@ -37,6 +37,7 @@
+ #include <linux/capability.h>
+ #include <linux/freezer.h>
+ #include <linux/pid_namespace.h>
++#include <linux/nsexec.h>
+ #include <linux/nsproxy.h>
+ #include <linux/user_namespace.h>
+ #include <linux/uprobes.h>
+@@ -4181,6 +4182,9 @@ SYSCALL_DEFINE4(pidfd_send_signal, int, pidfd, int, sig,
+ 		if (fd_empty(f))
+ 			return -EBADF;
+ 
++		if (nsexec_is_file(fd_file(f)))
++			return nsexec_send_signal(fd_file(f), sig, info, flags);
++
+ 		/* Is this a pidfd? */
+ 		pid = pidfd_to_pid(fd_file(f));
+ 		if (IS_ERR(pid))
 -- 
 2.47.3
 
