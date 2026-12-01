@@ -1,44 +1,44 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796094736;
-	b=WYwN8tO1NHt/DAqA1SICQv8RXbQOZ6qhmc6IoJhS7dI2LuX0TAIS9sZV8smTsWMCgL7C
-	 xY1Dg0MI4dGzIzKg8N/aY0WqMiYIh2u5AiK7X6mHTwbAoLpUnT7aPq1/UQYrGyzqTNKwI
-	 FNfQa71tz2ht6huY6igwOAurierfI+5qyIBlqD+9+pMXGXCDzp+eCKhit7xQQXM8YwhKM
-	 g7QB7oeG/BqI0KlebJCE9e1M4KeRLqrFj/e7RTyKtnKBmjs9HE4FsZRfoq5N8Y3Zqt3YF
-	 n2YrFlwMaxXiOITn0ywKFwxiV/BBBwnr9v/BKiA8iNryaI6zTIi4S505cmX8sjU/IwA==
+	t=1796094741;
+	b=K1ojFAtVeZ4x3rkwQNOmTRSX6k0qFTadrQAk0oKBJryk8TfS8gngPH6tMNgKqyEf0CNV
+	 jo9mNrprRZpi13qpFcZgzZKgE95o1mcRuH8tZT6TwnvG5aaHP2CtOg4yl+g80cW5oQQED
+	 +I+7/xq23NTpd29ekSQHHKOD0t2Dd0W3nB97/tfWEenQsCWGyLb2FglfM3xaIs2gpA1y0
+	 Zg2qqkFPWSvuVsyGn1qWbryS9PWB4t6pmbWhJkGk3znD+JQICgh5uwnAqeaGmo18izBVk
+	 +orR3Rzh86hx7QzjwOg58aHvtoqHx7zGM8xIAaGoSJwuXPbfxPusTrBiJR2IBpHDaaA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796094736;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796094741;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=YQ/PReeHMeYqyXkCSPTmMJeEW6VmwZ3K9bLm0uzN+dM=;
-	b=DjVrMql5/2xyQGQDliWXcZOAeRy9icV3s10GmGLWLAZEKoF1Q/aRlKlyv22V5ayEjYKZ
-	 UbUX2YvEUaGN3qfIQ4U1VW+h7bT3sFxD6h96gpQMtbFRSMTrCiJD8U43AahqNKgOuhiP8
-	 8BHDc0FMzJFG8Q9KvOT3OnyTr1xPsa0J0ktO1CUu+aDO0loxrqqXFwrB9Ib+TFX0G/lLd
-	 xMZDg2cAujmDZqE9DjKD/OEV9mmebTsIzObo2N3gOHDWGOyOp/SpCOeXBe2S7qv2qZYhM
-	 yLw0FNKGSuiS8Xg4665knK/59PXAXTokD0Mor8M2qsmYRqB13lcloBacIQ3vA/HfOJQ==
+	bh=3sHF8WyW/lb0qvR6DkOxtHqI0sY3S4dWn6Ol0sM5xCw=;
+	b=qHgrMd6wd9DDM4C7FPQCrPmTEC/1npmZIiFj//1kl9qFarfA1UfL8luD3JMxkNE3DNe+
+	 ccyQWFOdmZ7678PCs2w8a9yMNsxoTfl+hf4epbtvCgKpEi7p/eetf6k21AyBEi9/ru+v6
+	 CDhBFD4DsP0yoPQ4zc0nD4ZnMAH+NctCPT9Z6mYyqt2LsAxA66HntlOaOZjfTIy813QOI
+	 4R/Xqvz/aK9+uDB3PP0FeYr1TBhVssDc7ikBrnQR9rch7meM7qr6a2iG9H53kWwugm+fb
+	 ibYLyBVxqIp2/IqCbZd1sY/4E+gzfCxSDEr/v+4HmXL1Zf7nDmw1sruD5vGRahGReiA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VfGPjQIM;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TxfCnF7P;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 45641606A680;
-	Tue,  1 Dec 2026 03:12:16 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id AEAD1606A333;
+	Tue,  1 Dec 2026 03:12:20 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VfGPjQIM
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 337701F0089C;
-	Tue,  1 Dec 2026 03:12:15 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TxfCnF7P
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 862611F0089A;
+	Tue,  1 Dec 2026 03:12:19 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796094735;
-	bh=YQ/PReeHMeYqyXkCSPTmMJeEW6VmwZ3K9bLm0uzN+dM=;
+	s=k20260515; t=1796094740;
+	bh=3sHF8WyW/lb0qvR6DkOxtHqI0sY3S4dWn6Ol0sM5xCw=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=VfGPjQIMHQiGVI6keCkRajfIKtmz8VGrOWPDq5wqQgRuEfZ02xAawMaWOoQDHM+De
-	 hFGiLXWdcniJBnc21V8mnlnH/Kt/Fxmq4ne/Nlxzc54feqgAxSC4MOnbvVsutFZz1Y
-	 XfEFnsxht63xVPsL7OqvBvMPiKR6TQEKn/YUgN8GfnApxM7M+CEcfdqBZFvP3ldMWy
-	 eFTjzW3XBy3h5uQcG0+m5FRs9CFf04qz7rmAk2Zty9cLovbnGKKCvXLs5mXfnIix5F
-	 SuqJSDHfJDfYT62qIMENG0w87ZxWJpBIrzNanCQAkWnahNZEJzNyiRPjKEVUBeaSzm
-	 YsCdRMjiKqsng==
+	b=TxfCnF7PfDu9c0/NF8xJaC8nD8+kjhaRYGf22pOm9YEdrirZB4oDmttjBac356r1i
+	 k/AJhCASQ9Kp8i0/NF3Tldarooy9/qBAGq/v87/5fr70tuomzeXmsPnEh+h6XteZpK
+	 1D7e3GivxAoMwEK7wIs4Wz+dZoS4SC+RL+DO1JTH8LcmChA9bgxY75TZRh7+U2VP9n
+	 R/iiPzmsuj5Yg2ORqmc1jzGjit+eEB3CohB+yyZgLph33wWlvX+apJgspuOOH5RjSH
+	 MlsNEClAcdf2v/jQ57gmuv6LaW/nrFun8feWIDxX5qRtAb60nk6hSFjTT+h20oKbDa
+	 GRZnbQEp6rD9g==
 From: Jarkko Sakkinen <jarkko@kernel.org>
 To: fsdevel@vger.kernel.org
 Cc: Jarkko Sakkinen <jarkko@kernel.org>,
@@ -117,9 +117,9 @@ Cc: Jarkko Sakkinen <jarkko@kernel.org>,
 	Vincent Guittot <vincent.guittot@linaro.org>,
 	Yonghong Song <yonghong.song@linux.dev>,
 	Zygmunt Krynicki <zygmunt.krynicki@canonical.com>
-Subject: [RFC PATCH v9 25/29] bpf: Register nsexec LSM hooks
-Date: Tue,  1 Dec 2026 05:09:57 +0200
-Message-ID: <20261201031002.593830-26-jarkko@kernel.org>
+Subject: [RFC PATCH v9 26/29] arch: Wire up nsexec_open() system call
+Date: Tue,  1 Dec 2026 05:09:58 +0200
+Message-ID: <20261201031002.593830-27-jarkko@kernel.org>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <20261201031002.593830-1-jarkko@kernel.org>
 References: <20261201031002.593830-1-jarkko@kernel.org>
@@ -134,56 +134,329 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-BPF LSM programs need sleepable and untrusted hook classifications for
-the nsexec LSM hooks in order to attach policies to nsexec
-allocation, namespace sharing, cloning, signaling, and release.
-
-Register bpf_lsm_nsexec_alloc, bpf_lsm_nsexec_share,
-bpf_lsm_nsexec_clone, and bpf_lsm_nsexec_kill in
-sleepable_lsm_hooks, and bpf_lsm_nsexec_alloc and
-bpf_lsm_nsexec_free in untrusted_lsm_hooks under CONFIG_NSEXEC.
+Now that nsexec lifecycle and VFS mount-tree installation are in
+place, expose nsexec_open() (474, 584 on Alpha) across all
+architecture system call tables, asm-generic unistd.h, and the mirrored
+copies under tools/.
 
 Signed-off-by: Jarkko Sakkinen <jarkko@kernel.org>
 ---
- kernel/bpf/bpf_lsm.c | 11 +++++++++++
- 1 file changed, 11 insertions(+)
+ arch/alpha/kernel/syscalls/syscall.tbl              | 1 +
+ arch/arm/tools/syscall.tbl                          | 1 +
+ arch/arm64/tools/syscall_32.tbl                     | 1 +
+ arch/m68k/kernel/syscalls/syscall.tbl               | 1 +
+ arch/microblaze/kernel/syscalls/syscall.tbl         | 1 +
+ arch/mips/kernel/syscalls/syscall_n32.tbl           | 1 +
+ arch/mips/kernel/syscalls/syscall_n64.tbl           | 1 +
+ arch/mips/kernel/syscalls/syscall_o32.tbl           | 1 +
+ arch/parisc/kernel/syscalls/syscall.tbl             | 1 +
+ arch/powerpc/kernel/syscalls/syscall.tbl            | 1 +
+ arch/s390/kernel/syscalls/syscall.tbl               | 1 +
+ arch/sh/kernel/syscalls/syscall.tbl                 | 1 +
+ arch/sparc/kernel/syscalls/syscall.tbl              | 1 +
+ arch/x86/entry/syscalls/syscall_32.tbl              | 1 +
+ arch/x86/entry/syscalls/syscall_64.tbl              | 1 +
+ arch/xtensa/kernel/syscalls/syscall.tbl             | 1 +
+ include/uapi/asm-generic/unistd.h                   | 6 +++++-
+ scripts/syscall.tbl                                 | 1 +
+ tools/include/uapi/asm-generic/unistd.h             | 6 +++++-
+ tools/perf/arch/arm/entry/syscalls/syscall.tbl      | 1 +
+ tools/perf/arch/mips/entry/syscalls/syscall_n64.tbl | 1 +
+ tools/perf/arch/powerpc/entry/syscalls/syscall.tbl  | 1 +
+ tools/perf/arch/s390/entry/syscalls/syscall.tbl     | 1 +
+ tools/perf/arch/sh/entry/syscalls/syscall.tbl       | 1 +
+ tools/perf/arch/sparc/entry/syscalls/syscall.tbl    | 1 +
+ tools/perf/arch/x86/entry/syscalls/syscall_32.tbl   | 1 +
+ tools/perf/arch/x86/entry/syscalls/syscall_64.tbl   | 1 +
+ tools/perf/arch/xtensa/entry/syscalls/syscall.tbl   | 1 +
+ tools/scripts/syscall.tbl                           | 1 +
+ 29 files changed, 37 insertions(+), 2 deletions(-)
 
-diff --git a/kernel/bpf/bpf_lsm.c b/kernel/bpf/bpf_lsm.c
-index ae23511fd811..41a62fb08656 100644
---- a/kernel/bpf/bpf_lsm.c
-+++ b/kernel/bpf/bpf_lsm.c
-@@ -16,6 +16,7 @@
- #include <linux/btf_ids.h>
- #include <linux/ima.h>
- #include <linux/bpf-cgroup.h>
-+#include <linux/nsexec.h>
+diff --git a/arch/alpha/kernel/syscalls/syscall.tbl b/arch/alpha/kernel/syscalls/syscall.tbl
+index 60d330a51476..da5325263638 100644
+--- a/arch/alpha/kernel/syscalls/syscall.tbl
++++ b/arch/alpha/kernel/syscalls/syscall.tbl
+@@ -513,3 +513,4 @@
+ 581	common	rseq_slice_yield		sys_rseq_slice_yield
+ 582	common	fchroot				sys_fchroot
+ 583	common	userns_set_idmap		sys_userns_set_idmap
++584	common	nsexec_open			sys_nsexec_open
+diff --git a/arch/arm/tools/syscall.tbl b/arch/arm/tools/syscall.tbl
+index d055515e98cd..612e96ed7794 100644
+--- a/arch/arm/tools/syscall.tbl
++++ b/arch/arm/tools/syscall.tbl
+@@ -488,3 +488,4 @@
+ 471	common	rseq_slice_yield		sys_rseq_slice_yield
+ 472	common	fchroot				sys_fchroot
+ 473	common	userns_set_idmap		sys_userns_set_idmap
++474	common	nsexec_open			sys_nsexec_open
+diff --git a/arch/arm64/tools/syscall_32.tbl b/arch/arm64/tools/syscall_32.tbl
+index a18982ead3bf..279863e4bb19 100644
+--- a/arch/arm64/tools/syscall_32.tbl
++++ b/arch/arm64/tools/syscall_32.tbl
+@@ -485,3 +485,4 @@
+ 471	common	rseq_slice_yield		sys_rseq_slice_yield
+ 472	common	fchroot				sys_fchroot
+ 473	common	userns_set_idmap		sys_userns_set_idmap
++474	common	nsexec_open			sys_nsexec_open
+diff --git a/arch/m68k/kernel/syscalls/syscall.tbl b/arch/m68k/kernel/syscalls/syscall.tbl
+index e89ec7d54b8c..1d59fbad252b 100644
+--- a/arch/m68k/kernel/syscalls/syscall.tbl
++++ b/arch/m68k/kernel/syscalls/syscall.tbl
+@@ -473,3 +473,4 @@
+ 471	common	rseq_slice_yield		sys_rseq_slice_yield
+ 472	common	fchroot				sys_fchroot
+ 473	common	userns_set_idmap		sys_userns_set_idmap
++474	common	nsexec_open			sys_nsexec_open
+diff --git a/arch/microblaze/kernel/syscalls/syscall.tbl b/arch/microblaze/kernel/syscalls/syscall.tbl
+index 0dfcd6f9e4e7..80eda90b7a6c 100644
+--- a/arch/microblaze/kernel/syscalls/syscall.tbl
++++ b/arch/microblaze/kernel/syscalls/syscall.tbl
+@@ -479,3 +479,4 @@
+ 471	common	rseq_slice_yield		sys_rseq_slice_yield
+ 472	common	fchroot				sys_fchroot
+ 473	common	userns_set_idmap		sys_userns_set_idmap
++474	common	nsexec_open			sys_nsexec_open
+diff --git a/arch/mips/kernel/syscalls/syscall_n32.tbl b/arch/mips/kernel/syscalls/syscall_n32.tbl
+index 882ff15f3e6d..ccb516fba904 100644
+--- a/arch/mips/kernel/syscalls/syscall_n32.tbl
++++ b/arch/mips/kernel/syscalls/syscall_n32.tbl
+@@ -412,3 +412,4 @@
+ 471	n32	rseq_slice_yield		sys_rseq_slice_yield
+ 472	n32	fchroot				sys_fchroot
+ 473	n32	userns_set_idmap		sys_userns_set_idmap
++474	n32	nsexec_open			sys_nsexec_open
+diff --git a/arch/mips/kernel/syscalls/syscall_n64.tbl b/arch/mips/kernel/syscalls/syscall_n64.tbl
+index daa95049baef..9f5077c1907c 100644
+--- a/arch/mips/kernel/syscalls/syscall_n64.tbl
++++ b/arch/mips/kernel/syscalls/syscall_n64.tbl
+@@ -388,3 +388,4 @@
+ 471	n64	rseq_slice_yield		sys_rseq_slice_yield
+ 472	n64	fchroot				sys_fchroot
+ 473	n64	userns_set_idmap		sys_userns_set_idmap
++474	n64	nsexec_open			sys_nsexec_open
+diff --git a/arch/mips/kernel/syscalls/syscall_o32.tbl b/arch/mips/kernel/syscalls/syscall_o32.tbl
+index 9e0040399fef..d20188c8ae37 100644
+--- a/arch/mips/kernel/syscalls/syscall_o32.tbl
++++ b/arch/mips/kernel/syscalls/syscall_o32.tbl
+@@ -461,3 +461,4 @@
+ 471	o32	rseq_slice_yield		sys_rseq_slice_yield
+ 472	o32	fchroot				sys_fchroot
+ 473	o32	userns_set_idmap		sys_userns_set_idmap
++474	o32	nsexec_open			sys_nsexec_open
+diff --git a/arch/parisc/kernel/syscalls/syscall.tbl b/arch/parisc/kernel/syscalls/syscall.tbl
+index b77482e68d1a..ea014e714fa2 100644
+--- a/arch/parisc/kernel/syscalls/syscall.tbl
++++ b/arch/parisc/kernel/syscalls/syscall.tbl
+@@ -472,3 +472,4 @@
+ 471	common	rseq_slice_yield		sys_rseq_slice_yield
+ 472	common	fchroot				sys_fchroot
+ 473	common	userns_set_idmap		sys_userns_set_idmap
++474	common	nsexec_open			sys_nsexec_open
+diff --git a/arch/powerpc/kernel/syscalls/syscall.tbl b/arch/powerpc/kernel/syscalls/syscall.tbl
+index 973562f20a94..f20748489a5b 100644
+--- a/arch/powerpc/kernel/syscalls/syscall.tbl
++++ b/arch/powerpc/kernel/syscalls/syscall.tbl
+@@ -564,3 +564,4 @@
+ 471	nospu	rseq_slice_yield		sys_rseq_slice_yield
+ 472	common	fchroot				sys_fchroot
+ 473	nospu	userns_set_idmap		sys_userns_set_idmap
++474	nospu	nsexec_open			sys_nsexec_open
+diff --git a/arch/s390/kernel/syscalls/syscall.tbl b/arch/s390/kernel/syscalls/syscall.tbl
+index 19d7b234b31b..aa2567400bc2 100644
+--- a/arch/s390/kernel/syscalls/syscall.tbl
++++ b/arch/s390/kernel/syscalls/syscall.tbl
+@@ -400,3 +400,4 @@
+ 471	common	rseq_slice_yield		sys_rseq_slice_yield
+ 472	common	fchroot				sys_fchroot
+ 473	common	userns_set_idmap		sys_userns_set_idmap
++474	common	nsexec_open			sys_nsexec_open
+diff --git a/arch/sh/kernel/syscalls/syscall.tbl b/arch/sh/kernel/syscalls/syscall.tbl
+index 252e6f9aa04c..cf960fe387a1 100644
+--- a/arch/sh/kernel/syscalls/syscall.tbl
++++ b/arch/sh/kernel/syscalls/syscall.tbl
+@@ -477,3 +477,4 @@
+ 471	common	rseq_slice_yield		sys_rseq_slice_yield
+ 472	common	fchroot				sys_fchroot
+ 473	common	userns_set_idmap		sys_userns_set_idmap
++474	common	nsexec_open			sys_nsexec_open
+diff --git a/arch/sparc/kernel/syscalls/syscall.tbl b/arch/sparc/kernel/syscalls/syscall.tbl
+index 1263d0e825c1..ce29cdbc984b 100644
+--- a/arch/sparc/kernel/syscalls/syscall.tbl
++++ b/arch/sparc/kernel/syscalls/syscall.tbl
+@@ -519,3 +519,4 @@
+ 471	common	rseq_slice_yield		sys_rseq_slice_yield
+ 472	common	fchroot				sys_fchroot
+ 473	common	userns_set_idmap		sys_userns_set_idmap
++474	common	nsexec_open			sys_nsexec_open
+diff --git a/arch/x86/entry/syscalls/syscall_32.tbl b/arch/x86/entry/syscalls/syscall_32.tbl
+index 0f8c81c584e0..a391fdd4aae9 100644
+--- a/arch/x86/entry/syscalls/syscall_32.tbl
++++ b/arch/x86/entry/syscalls/syscall_32.tbl
+@@ -479,3 +479,4 @@
+ 471	i386	rseq_slice_yield	sys_rseq_slice_yield
+ 472	i386	fchroot			sys_fchroot
+ 473	i386	userns_set_idmap	sys_userns_set_idmap
++474	i386	nsexec_open		sys_nsexec_open
+diff --git a/arch/x86/entry/syscalls/syscall_64.tbl b/arch/x86/entry/syscalls/syscall_64.tbl
+index 5452b7567bf8..173646c89ef1 100644
+--- a/arch/x86/entry/syscalls/syscall_64.tbl
++++ b/arch/x86/entry/syscalls/syscall_64.tbl
+@@ -398,6 +398,7 @@
+ 471	common	rseq_slice_yield	sys_rseq_slice_yield
+ 472	common	fchroot			sys_fchroot
+ 473	common	userns_set_idmap	sys_userns_set_idmap
++474	common	nsexec_open		sys_nsexec_open
  
- /* For every LSM hook that allows attachment of BPF programs, declare a nop
-  * function where a BPF program can be attached. Notably, we qualify each with
-@@ -404,6 +405,12 @@ BTF_ID(func, bpf_lsm_task_setscheduler)
- BTF_ID(func, bpf_lsm_userns_create)
- BTF_ID(func, bpf_lsm_bdev_alloc_security)
- BTF_ID(func, bpf_lsm_bdev_setintegrity)
-+#ifdef CONFIG_NSEXEC
-+BTF_ID(func, bpf_lsm_nsexec_alloc)
-+BTF_ID(func, bpf_lsm_nsexec_share)
-+BTF_ID(func, bpf_lsm_nsexec_clone)
-+BTF_ID(func, bpf_lsm_nsexec_kill)
-+#endif /* CONFIG_NSEXEC */
- BTF_SET_END(sleepable_lsm_hooks)
+ #
+ # Due to a historical design error, certain syscalls are numbered differently
+diff --git a/arch/xtensa/kernel/syscalls/syscall.tbl b/arch/xtensa/kernel/syscalls/syscall.tbl
+index f10b491c873c..9313bb7d053d 100644
+--- a/arch/xtensa/kernel/syscalls/syscall.tbl
++++ b/arch/xtensa/kernel/syscalls/syscall.tbl
+@@ -444,3 +444,4 @@
+ 471	common	rseq_slice_yield		sys_rseq_slice_yield
+ 472	common	fchroot				sys_fchroot
+ 473	common	userns_set_idmap		sys_userns_set_idmap
++474	common	nsexec_open			sys_nsexec_open
+diff --git a/include/uapi/asm-generic/unistd.h b/include/uapi/asm-generic/unistd.h
+index 695eac2d356b..818f3600300b 100644
+--- a/include/uapi/asm-generic/unistd.h
++++ b/include/uapi/asm-generic/unistd.h
+@@ -871,8 +871,12 @@ __SYSCALL(__NR_fchroot, sys_fchroot)
+ #define __NR_userns_set_idmap 473
+ __SYSCALL(__NR_userns_set_idmap, sys_userns_set_idmap)
  
- BTF_SET_START(untrusted_lsm_hooks)
-@@ -422,6 +429,10 @@ BTF_ID(func, bpf_lsm_sk_free_security)
- BTF_ID(func, bpf_lsm_task_free)
- BTF_ID(func, bpf_lsm_bdev_alloc_security)
- BTF_ID(func, bpf_lsm_bdev_free_security)
-+#ifdef CONFIG_NSEXEC
-+BTF_ID(func, bpf_lsm_nsexec_alloc)
-+BTF_ID(func, bpf_lsm_nsexec_free)
-+#endif /* CONFIG_NSEXEC */
- BTF_SET_END(untrusted_lsm_hooks)
++/* kernel/nsexec.c */
++#define __NR_nsexec_open 474
++__SYSCALL(__NR_nsexec_open, sys_nsexec_open)
++
+ #undef __NR_syscalls
+-#define __NR_syscalls 474
++#define __NR_syscalls 475
  
- bool bpf_lsm_is_sleepable_hook(u32 btf_id)
+ /*
+  * 32 bit systems traditionally used different
+diff --git a/scripts/syscall.tbl b/scripts/syscall.tbl
+index 7ba073cc0e80..15ac7383c94f 100644
+--- a/scripts/syscall.tbl
++++ b/scripts/syscall.tbl
+@@ -414,3 +414,4 @@
+ 471	common	rseq_slice_yield		sys_rseq_slice_yield
+ 472	common	fchroot				sys_fchroot
+ 473	common	userns_set_idmap		sys_userns_set_idmap
++474	common	nsexec_open			sys_nsexec_open
+diff --git a/tools/include/uapi/asm-generic/unistd.h b/tools/include/uapi/asm-generic/unistd.h
+index 695eac2d356b..818f3600300b 100644
+--- a/tools/include/uapi/asm-generic/unistd.h
++++ b/tools/include/uapi/asm-generic/unistd.h
+@@ -871,8 +871,12 @@ __SYSCALL(__NR_fchroot, sys_fchroot)
+ #define __NR_userns_set_idmap 473
+ __SYSCALL(__NR_userns_set_idmap, sys_userns_set_idmap)
+ 
++/* kernel/nsexec.c */
++#define __NR_nsexec_open 474
++__SYSCALL(__NR_nsexec_open, sys_nsexec_open)
++
+ #undef __NR_syscalls
+-#define __NR_syscalls 474
++#define __NR_syscalls 475
+ 
+ /*
+  * 32 bit systems traditionally used different
+diff --git a/tools/perf/arch/arm/entry/syscalls/syscall.tbl b/tools/perf/arch/arm/entry/syscalls/syscall.tbl
+index d055515e98cd..612e96ed7794 100644
+--- a/tools/perf/arch/arm/entry/syscalls/syscall.tbl
++++ b/tools/perf/arch/arm/entry/syscalls/syscall.tbl
+@@ -488,3 +488,4 @@
+ 471	common	rseq_slice_yield		sys_rseq_slice_yield
+ 472	common	fchroot				sys_fchroot
+ 473	common	userns_set_idmap		sys_userns_set_idmap
++474	common	nsexec_open			sys_nsexec_open
+diff --git a/tools/perf/arch/mips/entry/syscalls/syscall_n64.tbl b/tools/perf/arch/mips/entry/syscalls/syscall_n64.tbl
+index daa95049baef..9f5077c1907c 100644
+--- a/tools/perf/arch/mips/entry/syscalls/syscall_n64.tbl
++++ b/tools/perf/arch/mips/entry/syscalls/syscall_n64.tbl
+@@ -388,3 +388,4 @@
+ 471	n64	rseq_slice_yield		sys_rseq_slice_yield
+ 472	n64	fchroot				sys_fchroot
+ 473	n64	userns_set_idmap		sys_userns_set_idmap
++474	n64	nsexec_open			sys_nsexec_open
+diff --git a/tools/perf/arch/powerpc/entry/syscalls/syscall.tbl b/tools/perf/arch/powerpc/entry/syscalls/syscall.tbl
+index 973562f20a94..f20748489a5b 100644
+--- a/tools/perf/arch/powerpc/entry/syscalls/syscall.tbl
++++ b/tools/perf/arch/powerpc/entry/syscalls/syscall.tbl
+@@ -564,3 +564,4 @@
+ 471	nospu	rseq_slice_yield		sys_rseq_slice_yield
+ 472	common	fchroot				sys_fchroot
+ 473	nospu	userns_set_idmap		sys_userns_set_idmap
++474	nospu	nsexec_open			sys_nsexec_open
+diff --git a/tools/perf/arch/s390/entry/syscalls/syscall.tbl b/tools/perf/arch/s390/entry/syscalls/syscall.tbl
+index 19d7b234b31b..aa2567400bc2 100644
+--- a/tools/perf/arch/s390/entry/syscalls/syscall.tbl
++++ b/tools/perf/arch/s390/entry/syscalls/syscall.tbl
+@@ -400,3 +400,4 @@
+ 471	common	rseq_slice_yield		sys_rseq_slice_yield
+ 472	common	fchroot				sys_fchroot
+ 473	common	userns_set_idmap		sys_userns_set_idmap
++474	common	nsexec_open			sys_nsexec_open
+diff --git a/tools/perf/arch/sh/entry/syscalls/syscall.tbl b/tools/perf/arch/sh/entry/syscalls/syscall.tbl
+index 252e6f9aa04c..cf960fe387a1 100644
+--- a/tools/perf/arch/sh/entry/syscalls/syscall.tbl
++++ b/tools/perf/arch/sh/entry/syscalls/syscall.tbl
+@@ -477,3 +477,4 @@
+ 471	common	rseq_slice_yield		sys_rseq_slice_yield
+ 472	common	fchroot				sys_fchroot
+ 473	common	userns_set_idmap		sys_userns_set_idmap
++474	common	nsexec_open			sys_nsexec_open
+diff --git a/tools/perf/arch/sparc/entry/syscalls/syscall.tbl b/tools/perf/arch/sparc/entry/syscalls/syscall.tbl
+index 1263d0e825c1..ce29cdbc984b 100644
+--- a/tools/perf/arch/sparc/entry/syscalls/syscall.tbl
++++ b/tools/perf/arch/sparc/entry/syscalls/syscall.tbl
+@@ -519,3 +519,4 @@
+ 471	common	rseq_slice_yield		sys_rseq_slice_yield
+ 472	common	fchroot				sys_fchroot
+ 473	common	userns_set_idmap		sys_userns_set_idmap
++474	common	nsexec_open			sys_nsexec_open
+diff --git a/tools/perf/arch/x86/entry/syscalls/syscall_32.tbl b/tools/perf/arch/x86/entry/syscalls/syscall_32.tbl
+index 0f8c81c584e0..a391fdd4aae9 100644
+--- a/tools/perf/arch/x86/entry/syscalls/syscall_32.tbl
++++ b/tools/perf/arch/x86/entry/syscalls/syscall_32.tbl
+@@ -479,3 +479,4 @@
+ 471	i386	rseq_slice_yield	sys_rseq_slice_yield
+ 472	i386	fchroot			sys_fchroot
+ 473	i386	userns_set_idmap	sys_userns_set_idmap
++474	i386	nsexec_open		sys_nsexec_open
+diff --git a/tools/perf/arch/x86/entry/syscalls/syscall_64.tbl b/tools/perf/arch/x86/entry/syscalls/syscall_64.tbl
+index 5452b7567bf8..173646c89ef1 100644
+--- a/tools/perf/arch/x86/entry/syscalls/syscall_64.tbl
++++ b/tools/perf/arch/x86/entry/syscalls/syscall_64.tbl
+@@ -398,6 +398,7 @@
+ 471	common	rseq_slice_yield	sys_rseq_slice_yield
+ 472	common	fchroot			sys_fchroot
+ 473	common	userns_set_idmap	sys_userns_set_idmap
++474	common	nsexec_open		sys_nsexec_open
+ 
+ #
+ # Due to a historical design error, certain syscalls are numbered differently
+diff --git a/tools/perf/arch/xtensa/entry/syscalls/syscall.tbl b/tools/perf/arch/xtensa/entry/syscalls/syscall.tbl
+index f10b491c873c..9313bb7d053d 100644
+--- a/tools/perf/arch/xtensa/entry/syscalls/syscall.tbl
++++ b/tools/perf/arch/xtensa/entry/syscalls/syscall.tbl
+@@ -444,3 +444,4 @@
+ 471	common	rseq_slice_yield		sys_rseq_slice_yield
+ 472	common	fchroot				sys_fchroot
+ 473	common	userns_set_idmap		sys_userns_set_idmap
++474	common	nsexec_open			sys_nsexec_open
+diff --git a/tools/scripts/syscall.tbl b/tools/scripts/syscall.tbl
+index 7ba073cc0e80..15ac7383c94f 100644
+--- a/tools/scripts/syscall.tbl
++++ b/tools/scripts/syscall.tbl
+@@ -414,3 +414,4 @@
+ 471	common	rseq_slice_yield		sys_rseq_slice_yield
+ 472	common	fchroot				sys_fchroot
+ 473	common	userns_set_idmap		sys_userns_set_idmap
++474	common	nsexec_open			sys_nsexec_open
 -- 
 2.47.3
 
