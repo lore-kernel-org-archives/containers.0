@@ -1,45 +1,45 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796160004;
-	b=3ZHw8NTzDtwW9ueoF0ErfoWoMAQsVKeq4Nb2kP+kWJfxxUaqBQQi76LFqPbPbySgfb2O
-	 wKa9/SRtEzp5pjhI49nr05Y4pFtqqQjhBmKE+33VpCd1wd5CLLAynb9sS4oPTu0Pp/i6W
-	 FA7gU6+PfGjoVwSGu1XsAgSzIpMN30zwvf6wNC6o5+q62sjdipG/K6vH9j/6pgYAb1QRd
-	 akPIoBq5toAiVNYDtxeZiA+KtpeWuR24ovAaS5oZ3H/winxMAmUCSAnq1lSOqp2+hx2IH
-	 /S+B3A69v5VrJm1LGAa70ZuWhRnG8UdbEFNDLjDUBskvdXPX+86j/rSg9oKhtXoYNQA==
+	t=1796161024;
+	b=eb6/MoyPA5+2wEOKgTTAA9w6rCMNWZn8404XAUQP4QwqPphE6Y1yt9gn/rFgIQg3j8rJ
+	 21M5wy5jgfRqAV6SAQm1MWesdxM5OeOIXCumc7vfBcdLK+gIete2RKIBpUV69AbeT/rGZ
+	 XI3+BeFLv2lzMN9R4yIXrR2JEDu92d697iErHlboZ7eZxbFwePr93THN81rNcvKtXgCl2
+	 yw+0BQuz+SPuldMhWtaeNRz5SAtNm4S1QboMDYy+CCbfldkfHyzq+oFx8SEZ3VyE9hHCc
+	 5frBhz6nSqgjqshn8BY5Xg/Fi/mVI5OpgyUasHJ3JRiC6VCKEFbWDndtyjH9AZXhh6Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796160004;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796161024;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=bvFCxj8hEHBOhzSINksUWrjDXmRKqNn0gcUYV9Mg13Q=;
-	b=NC46MdBtqeWE4hGkT48YfgNBcgsEoldxvp+YeM1djuk0SNucU8ZPWQYuIMcmwZYNc3y0
-	 UUdH7JpC8tSE5/V9DRrG72jBcWCbC3JbpbxkR0/xAEEz0zmwCPYq/2la3/XK9nqi0ZnI9
-	 Ng8VEDSokGlhhS1Bj9XT2iw7QSTmOG5Jqu9jaANU4JnM2SDkIKvekhYLRW01iVq8Int9r
-	 ca6kiUlbXEtkgGKYotOsOSbNB9uJ43uCNpNR3HYRf/fUbcIVqcQobllLcqFqhEMuXjO3z
-	 gy15GbOrJojefS6XCdeE6uQUVAi8UqZWod/d5fpYckSGWl+w2pNQbLupCKPGmdhQW5w==
+	bh=KVbtsBvSACJL4UoAuppG8TjGJHKXM2a2m5A0O/6LKn8=;
+	b=vKHQtB5XCgeN/bLB4p2hGLaI16skYHt5FbalfB6sfRRntlYB7usHqxy8X9FeeUueoNEK
+	 uoh12zrxiH4AQaMfle16Swbd+5UDF9xbZlfJE7DF6DPpBme4YTvLXDwx42rzCL9vsq++y
+	 HoMD17a8nvFHIejvAc7kMkXfbUj0u8uTUXBZTzNRUiQXCvMAblES0PK9Q2o9js5bNg/lE
+	 sxUgo3E4eYT094pEgd6mAmoXpSWT2qUAH8tDDYNhHuujAzlr2agMwtVmmXh61NDLzTVs1
+	 MGVQAcK3eETA68crpGohTbczVwwldmBh3yQh/wkFTL1yvpPyvgGzKRYj/wwMUOlF1Gw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JUiKbjZB;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HiGGhy5Q;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id BD01F606A31A;
-	Tue,  1 Dec 2026 21:20:04 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 4433E606A327;
+	Tue,  1 Dec 2026 21:37:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JUiKbjZB
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id CF2961F000C1;
-	Tue,  1 Dec 2026 21:20:03 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HiGGhy5Q
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 08CA51F000C1;
+	Tue,  1 Dec 2026 21:37:03 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796160004;
-	bh=bvFCxj8hEHBOhzSINksUWrjDXmRKqNn0gcUYV9Mg13Q=;
+	s=k20260515; t=1796161023;
+	bh=KVbtsBvSACJL4UoAuppG8TjGJHKXM2a2m5A0O/6LKn8=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=JUiKbjZBBHY0kegg/FnC/TfvpOOcmNCEXeQDKqAZnOlv5xtKLQNdmTiCINB3QixDh
-	 QjEly0Oc3TVKGOD3V7tFWXjKUQw5nW9U5uizbZJQxls7g6FPCXHp5lDhfhGe5VbMVL
-	 e3gRhaWaavywqeqoCpfZhzXcGsOoRnfXsl55G5NqLzk7AZhpgJPFuLZkJgaTaUfZ1l
-	 +jpD6/SgfD1Cb2+smkjNO+/trHK1bsfpXCGn0mtBPvI3X/zzKmT7/Jj0IEm1g6I/uC
-	 nwMi4rY1NkKEa+ok9lK5GyMOSSIgkTeG35ZV9dgr7TwA/jpcv8lRXOsu8bko2cXSSR
-	 roUyTR6bdT4kw==
-Date: Tue, 1 Dec 2026 23:20:00 +0200
+	b=HiGGhy5QT1rlRKcZqmcniEZdm9Bx60iUlyNKZa7WuV5U4+NUFaLL2Hjvjxg0QK39Z
+	 Lq93BQc3XpQakyLpOLPOBbbwMoNZHZjT7QMdetIUhQrlqz5O2z43tPO7thztjBj8rb
+	 254Gk4T/j/ZUp6LpGSSxsavP0uU1TRnF0ePMUsZ/eTNZUXlqkNzuMlhJJxCEH91Zbi
+	 nbs/pfNUSM3KitFqH/tXERxtIUROS7kuEI3y+c8czRTunH0ukrqbfZ2Qn3PsL/+vmY
+	 UhcX0DadMuWYOTtMFCuaOdYnOIi7mQiyQQEosk5+q2rG/ER2n7NrzBIzwb3W6UFjAT
+	 x7YiVbE+9pUng==
+Date: Tue, 1 Dec 2026 23:36:59 +0200
 From: Jarkko Sakkinen <jarkko@kernel.org>
 To: fsdevel@vger.kernel.org
 Cc: bpf@vger.kernel.org, containers@lists.linux.dev,
@@ -105,9 +105,10 @@ Cc: bpf@vger.kernel.org, containers@lists.linux.dev,
 	Yonghong Song <yonghong.song@linux.dev>,
 	Zygmunt Krynicki <zygmunt.krynicki@canonical.com>
 Subject: Re: [RFC PATCH v9 29/29] MAINTAINERS: Add entry for NSEXEC
-Message-ID: <aw86AMDZZdPft3m3@kernel.org>
+Message-ID: <aw89-6Z7cNQXs_zr@kernel.org>
 References: <20261201031002.593830-1-jarkko@kernel.org>
  <20261201031002.593830-30-jarkko@kernel.org>
+ <aw86AMDZZdPft3m3@kernel.org>
 X-Mailing-List: containers@lists.linux.dev
 List-Id: <containers.lists.linux.dev>
 List-Post: <mailto:containers@lists.linux.dev>
@@ -119,49 +120,60 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261201031002.593830-30-jarkko@kernel.org>
+In-Reply-To: <aw86AMDZZdPft3m3@kernel.org>
 
-On Tue, Dec 01, 2026 at 05:10:01AM +0200, Jarkko Sakkinen wrote:
-> Record maintainership and mailing list routing for nsexecs across
-> their uAPI headers, core implementation, documentation, and selftests.
+On Tue, Dec 01, 2026 at 11:20:04PM +0200, Jarkko Sakkinen wrote:
+> On Tue, Dec 01, 2026 at 05:10:01AM +0200, Jarkko Sakkinen wrote:
+> > Record maintainership and mailing list routing for nsexecs across
+> > their uAPI headers, core implementation, documentation, and selftests.
+> > 
+> > Signed-off-by: Jarkko Sakkinen <jarkko@kernel.org>
+> > ---
+> >  MAINTAINERS | 11 +++++++++++
+> >  1 file changed, 11 insertions(+)
+> > 
+> > diff --git a/MAINTAINERS b/MAINTAINERS
+> > index c72a281a8167..9a856e611796 100644
+> > --- a/MAINTAINERS
+> > +++ b/MAINTAINERS
+> > @@ -19976,6 +19976,17 @@ S:	Maintained
+> >  F:	Documentation/core-api/symbol-namespaces.rst
+> >  F:	scripts/nsdeps
+> >  
+> > +NSEXEC
+> > +M:	David Howells <dhowells@redhat.com>
+> > +M:	Jarkko Sakkinen <jarkko@kernel.org>
+> > +L:	linux-fsdevel@vger.kernel.org
+> > +S:	Maintained
+> > +F:	Documentation/userspace-api/nsexec.rst
+> > +F:	include/linux/nsexec.h
+> > +F:	include/uapi/linux/nsexec.h
+> > +F:	kernel/nsexec.c
+> > +F:	tools/testing/selftests/nsexec/
+> > +
+> >  NTB AMD DRIVER
+> >  M:	Basavaraj Natikar <Basavaraj.Natikar@amd.com>
+> >  M:	Shyam Sundar S K <Shyam-sundar.S-k@amd.com>
+> > -- 
+> > 2.47.3
+> > 
+> > 
 > 
-> Signed-off-by: Jarkko Sakkinen <jarkko@kernel.org>
-> ---
->  MAINTAINERS | 11 +++++++++++
->  1 file changed, 11 insertions(+)
+> This is a technicality; not a goal - as Claude likes to phrase arguments
+> at social media.
 > 
-> diff --git a/MAINTAINERS b/MAINTAINERS
-> index c72a281a8167..9a856e611796 100644
-> --- a/MAINTAINERS
-> +++ b/MAINTAINERS
-> @@ -19976,6 +19976,17 @@ S:	Maintained
->  F:	Documentation/core-api/symbol-namespaces.rst
->  F:	scripts/nsdeps
->  
-> +NSEXEC
-> +M:	David Howells <dhowells@redhat.com>
-> +M:	Jarkko Sakkinen <jarkko@kernel.org>
-> +L:	linux-fsdevel@vger.kernel.org
-> +S:	Maintained
-> +F:	Documentation/userspace-api/nsexec.rst
-> +F:	include/linux/nsexec.h
-> +F:	include/uapi/linux/nsexec.h
-> +F:	kernel/nsexec.c
-> +F:	tools/testing/selftests/nsexec/
-> +
->  NTB AMD DRIVER
->  M:	Basavaraj Natikar <Basavaraj.Natikar@amd.com>
->  M:	Shyam Sundar S K <Shyam-sundar.S-k@amd.com>
-> -- 
-> 2.47.3
-> 
-> 
+> I.e., I have no opinion on this at all and any possible outcome is an
+> acceptable outcome on this patch. I'm ready to help but I'm also ready
+> to give space (N/R/M is I guess the tristate here).
 
-This is a technicality; not a goal - as Claude likes to phrase arguments
-at social media.
+And if the patch set won't fly, I'll discard it without second thought.
 
-I.e., I have no opinion on this at all and any possible outcome is an
-acceptable outcome on this patch. I'm ready to help but I'm also ready
-to give space (N/R/M is I guess the tristate here).
+I can measure this and if the quantitative facts fight against what I've
+been doing, then I can at least fail with a peaceful mind :-) I also
+proactively want to prove myself wrong, and there are odds that of that
+being a legit outcome. That'd be totally fine by me.
 
-Br,i Jarkko
+The topic is complex enough that I rather trust in measurement than
+arguments (including my own ones).
+
+Br, Jarkko
