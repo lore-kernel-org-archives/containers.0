@@ -1,44 +1,44 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796094746;
-	b=L37H5IO1TS3yz4bkuX4o9ZeEgtkrtPUZ36bYOV693mNDMo/pXB/BSqauADa/EnE3LkMg
-	 IecOmfXWATsfnIIfkYkuto7Q3wq4aAVgqrCxNqWbDNSKguyl75Y4JrpvkGxW6o+XQx74p
-	 c+7JrZbXAPiUQHYd6gWPz7JhfA6GeHYxEmierU4nP7Ny7VVPpIEpyTS4xphqVnzuLG/ZR
-	 CUXFKRnsDOF6bOloYrnyu5DdFUc6mGu9cOAP3wJnYFfBiUA39Da0yZCLazJ9iAm8OJ+19
-	 +vclF3+oXPx6Agn6ooaYOLfojqKisd9p5IKKW2cuFahpRhwCu+cM5zs7G1TFEkuBVqg==
+	t=1796094754;
+	b=FOTuUHIa1z9REti76p913znHfOdjdkhc7jyWDRUFnyTP0sDZXKQ4dcfCJ8eUPnkSUIsy
+	 V7Lh94O0OLAKalJnxmlhQ5BRTy+wr/40d8sbBI9455LlbZ9OuQO/JIRoE32DkjUclgDy0
+	 Myi+L7qOXni6mMygpc6n3bG5F1gFDPKmY0Xx/qv/By+k1Zg+b06Gf1NpA6AKtcEFWnwMy
+	 oE4bGYRMRkMDcvFxi5lVDw2w5AomAK4FIZOQa1WWlhmA+txw8NPlrjUg3nVKIp40x6mb0
+	 r3ojtlm/6vmpYEPmN7leQZOQbT6kwJjCy/9T8oOaZO3L1UZgArPTD3DcMa0UQJu7WHQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796094746;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796094754;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=JgUKaNEbuGsSKn0PcWO71B7EAgS6UvSNEjDt/aDZxo8=;
-	b=H8yaGubtQ1c7/DOaizMD35WHnwjiCdRwSAf2g8e4q7vf6JyVRya31yK6NLD2ARpfapFH
-	 K6cEFxZe3zRW/ryeWxTjDcpb/+J3ZAEdv1LrXqNAv9eoO6VDud/kLdl6tGZU7YqTw4nsT
-	 ZP91vULt5jU5hJ7yOaAw/g9UPrGnsDttjiYj7nxIv/8QQtJhLNHaxlJqNJRVAiJVPm1ha
-	 4A6IgG8k2Nqb1Uq9ke+Ihl5j6KKBtJH+Bu4V7eZ5x8tYlEI0tSb6HlYnNzDlz/gPUGWpM
-	 kwXAwKCxWvH4UAiiykxYHCyheCdq0Uoh2VcD4nHV1Db70OyVlRW8hthLPH+vP1i1ucQ==
+	bh=nbcMXYM/F/M6nbn7I5hxoxTNIhkT2lz0KbbNX71fUiM=;
+	b=CUGeVRHb5su+pXYs1UUIecH8b9/PFESDFSA6gluvzMgXygIQMhiEyutuN/KhsdbYRwXw
+	 yVkKUEa7yl0dgSIWrbElinB3+FLVqtDxzq30cG/axhPyK4RtnasD0q3LyR4wgTb2UQXD4
+	 3yFGxWDMHsvoKqP0jXfUre/JVNHBP9/TZe7EuPeJSbxp4i/zl6prl076Y1ufJ5d1w/Y1i
+	 O933bxkzCpvlJsEZF5TC86u4vA8CoIJPsx7h/w23KuaNsfKwr7LDr+128mNbEeW2Cfo21
+	 cxR+nYeTkWisotC6sfEk1Hmf9Xv3O7xy0ZkgFfsl1IEH1iaFp5ZL7XuO3FbLxftwxFg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KRaSFRO9;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FAyiewPR;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 5E489606A6B2;
-	Tue,  1 Dec 2026 03:12:25 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 3EE26606A692;
+	Tue,  1 Dec 2026 03:12:34 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KRaSFRO9
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id F0CB81F00A17;
-	Tue,  1 Dec 2026 03:12:23 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FAyiewPR
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 1E53D1F00A17;
+	Tue,  1 Dec 2026 03:12:33 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796094744;
-	bh=JgUKaNEbuGsSKn0PcWO71B7EAgS6UvSNEjDt/aDZxo8=;
+	s=k20260515; t=1796094753;
+	bh=nbcMXYM/F/M6nbn7I5hxoxTNIhkT2lz0KbbNX71fUiM=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=KRaSFRO9gQBlDn4OeRgd71g1pN6unhSaHH0boi2cWBsN14/dF8GSHTza2JuBNu2I4
-	 LtUTKxsSHQkgWqDpoGioYGzHFkJ2KjlH1Pbo6wNWTfu1uqIqlyetNT5E2/R1DoheXW
-	 L5ELqadaveiSfGo55+uKSlLSDJkgiZafxmjUbVYI1phOIydgysIDSa1lFSXYtZQYWR
-	 uU2byUg/NuPeaB8m86ChBNgv08R0HvHtB3CFWpZKUZK9Q/DS1BXtSpLYmrf37x3Nfd
-	 o9xuodMYIICguUzIW7kkNsX3zMEi3yIr385d9YJt3Q5nXzacKvzA8X4MKqgnJuH/Lx
-	 hEzavjjqKyGJg==
+	b=FAyiewPRGaW0Se9mWo7RdeTgTQtH/Qc5ngX5wjSuJvxr9ELEs7ZKkwlWbc6sF4D76
+	 QgzRMPDLXsC0Isep/LCXfuaEaX/6Vp267l9iiJQUosHr5DMcCxAyENBF7Xex7lanDC
+	 3TUuKC4L+MIEhqHGV12MLdJMKl27Q4l0R1sp6u2nrLuoEP1mx/TOd9LSBtW8MFh4lZ
+	 KFv/DjAnNILaNF7O74ycmw7UaDKYUtk4mAu+xcXng7idAU9sF7xxYXW6Y5quPKNrcy
+	 i1A8ghDwWyluzus3zB6/LgS2vAKamlm2CH/cZOYrw0QsAY5YCY3BUvN5Hd1VuPklz5
+	 fAAm1i++9A4iQ==
 From: Jarkko Sakkinen <jarkko@kernel.org>
 To: fsdevel@vger.kernel.org
 Cc: Jarkko Sakkinen <jarkko@kernel.org>,
@@ -117,9 +117,9 @@ Cc: Jarkko Sakkinen <jarkko@kernel.org>,
 	Vincent Guittot <vincent.guittot@linaro.org>,
 	Yonghong Song <yonghong.song@linux.dev>,
 	Zygmunt Krynicki <zygmunt.krynicki@canonical.com>
-Subject: [RFC PATCH v9 27/29] docs: Document nsexec uAPI
-Date: Tue,  1 Dec 2026 05:09:59 +0200
-Message-ID: <20261201031002.593830-28-jarkko@kernel.org>
+Subject: [RFC PATCH v9 29/29] MAINTAINERS: Add entry for NSEXEC
+Date: Tue,  1 Dec 2026 05:10:01 +0200
+Message-ID: <20261201031002.593830-30-jarkko@kernel.org>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <20261201031002.593830-1-jarkko@kernel.org>
 References: <20261201031002.593830-1-jarkko@kernel.org>
@@ -134,134 +134,36 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Userspace orchestrators need a clear specification of what an nsexec
-is, its build and live state transitions, NSEXEC_GET_NSFD,
-NSEXEC_SHARE_NSFD, waitid(P_NSEXEC), pidfd_send_signal(), mount-tree
-construction, user namespace ID mapping, credential rules, and process
-creation semantics.
-
-Add Documentation/userspace-api/nsexec.rst including the kernel-doc
-sections, type definitions, ioctl descriptions, and system call
-reference from include/linux/nsexec.h, include/uapi/linux/nsexec.h,
-include/uapi/linux/nsfs.h, kernel/nsexec.c, kernel/user_namespace.c,
-fs/fsopen.c, and fs/namespace.c, and register the nsexec ioctl magic
-in ioctl-number.rst.
+Record maintainership and mailing list routing for nsexecs across
+their uAPI headers, core implementation, documentation, and selftests.
 
 Signed-off-by: Jarkko Sakkinen <jarkko@kernel.org>
 ---
- Documentation/userspace-api/index.rst         |  1 +
- .../userspace-api/ioctl/ioctl-number.rst      |  1 +
- Documentation/userspace-api/nsexec.rst        | 77 +++++++++++++++++++
- 3 files changed, 79 insertions(+)
- create mode 100644 Documentation/userspace-api/nsexec.rst
+ MAINTAINERS | 11 +++++++++++
+ 1 file changed, 11 insertions(+)
 
-diff --git a/Documentation/userspace-api/index.rst b/Documentation/userspace-api/index.rst
-index a68b1bea57a8..e48d5081bbc2 100644
---- a/Documentation/userspace-api/index.rst
-+++ b/Documentation/userspace-api/index.rst
-@@ -17,6 +17,7 @@ System calls
-    :maxdepth: 1
+diff --git a/MAINTAINERS b/MAINTAINERS
+index c72a281a8167..9a856e611796 100644
+--- a/MAINTAINERS
++++ b/MAINTAINERS
+@@ -19976,6 +19976,17 @@ S:	Maintained
+ F:	Documentation/core-api/symbol-namespaces.rst
+ F:	scripts/nsdeps
  
-    unshare
-+   nsexec
-    futex2
-    ebpf/index
-    ioctl/index
-diff --git a/Documentation/userspace-api/ioctl/ioctl-number.rst b/Documentation/userspace-api/ioctl/ioctl-number.rst
-index dbe462040999..441e4925c9ac 100644
---- a/Documentation/userspace-api/ioctl/ioctl-number.rst
-+++ b/Documentation/userspace-api/ioctl/ioctl-number.rst
-@@ -385,6 +385,7 @@ Code  Seq#    Include File                                             Comments
- 0xB8  01-02  uapi/misc/mrvl_cn10k_dpi.h                                Marvell CN10K DPI driver
- 0xB8  all    uapi/linux/mshv.h                                         Microsoft Hyper-V /dev/mshv driver
-                                                                        <mailto:linux-hyperv@vger.kernel.org>
-+0xB9  00-0F  uapi/linux/nsexec.h                                       nsexec uAPI
- 0xBA  00-0F  uapi/linux/liveupdate.h                                   Pasha Tatashin
-                                                                        <mailto:pasha.tatashin@soleen.com>
- 0xC0  00-0F  linux/usb/iowarrior.h
-diff --git a/Documentation/userspace-api/nsexec.rst b/Documentation/userspace-api/nsexec.rst
-new file mode 100644
-index 000000000000..81d4352a01a5
---- /dev/null
-+++ b/Documentation/userspace-api/nsexec.rst
-@@ -0,0 +1,77 @@
-+.. SPDX-License-Identifier: GPL-2.0
++NSEXEC
++M:	David Howells <dhowells@redhat.com>
++M:	Jarkko Sakkinen <jarkko@kernel.org>
++L:	linux-fsdevel@vger.kernel.org
++S:	Maintained
++F:	Documentation/userspace-api/nsexec.rst
++F:	include/linux/nsexec.h
++F:	include/uapi/linux/nsexec.h
++F:	kernel/nsexec.c
++F:	tools/testing/selftests/nsexec/
 +
-+===========
-+nsexec uAPI
-+===========
-+
-+Overview
-+========
-+
-+.. kernel-doc:: kernel/nsexec.c
-+   :doc: Overview
-+
-+Lifecycle
-+=========
-+
-+.. kernel-doc:: include/linux/nsexec.h
-+   :identifiers: nsexec_state
-+
-+Flags
-+=====
-+
-+.. kernel-doc:: include/uapi/linux/nsexec.h
-+   :identifiers: nsexec_flags
-+
-+Ioctls
-+======
-+
-+.. kernel-doc:: include/uapi/linux/nsexec.h
-+   :doc: NSEXEC_GET_NSFD
-+
-+.. kernel-doc:: include/uapi/linux/nsexec.h
-+   :doc: NSEXEC_SHARE_NSFD
-+
-+System calls
-+============
-+
-+.. kernel-doc:: kernel/nsexec.c
-+   :identifiers: sys_nsexec_open
-+
-+Process creation
-+================
-+
-+.. kernel-doc:: kernel/nsexec.c
-+   :doc: CLONE_INTO_NSEXEC
-+
-+Process waiting
-+===============
-+
-+.. kernel-doc:: kernel/nsexec.c
-+   :doc: P_NSEXEC
-+
-+Signal delivery
-+===============
-+
-+.. kernel-doc:: kernel/nsexec.c
-+   :doc: pidfd_send_signal
-+
-+Filesystem configuration
-+========================
-+
-+.. kernel-doc:: fs/fsopen.c
-+   :doc: FSCONFIG_SET_NSEXEC
-+
-+Mount tree installation
-+=======================
-+
-+.. kernel-doc:: fs/namespace.c
-+   :doc: MOVE_MOUNT_T_MNTNS
-+
-+User namespace ID mapping
-+=========================
-+
-+.. kernel-doc:: include/uapi/linux/nsfs.h
-+   :identifiers: userns_idmap_extent userns_flags userns_idmap
-+
-+.. kernel-doc:: kernel/user_namespace.c
-+   :identifiers: sys_userns_set_idmap
+ NTB AMD DRIVER
+ M:	Basavaraj Natikar <Basavaraj.Natikar@amd.com>
+ M:	Shyam Sundar S K <Shyam-sundar.S-k@amd.com>
 -- 
 2.47.3
 
