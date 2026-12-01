@@ -1,44 +1,44 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796094704;
-	b=DNgpedcPR+GrTQtNHtZAkMzFWqJMEVCATjIWBcyoxlLQsEs5+ae3rE1fdI4uR0yxw39+
-	 Wg0Y84braBh8S+PJentBl3VrseqWiMpeLlHnmvb8AyPxmcnNSyr0XnZZwfYxDIC5nxOxr
-	 9wvGxm2efNkPIr1N1QyX8k7tfq6+qU2OWjLSxa8WxxD8SvNphSiPeXll6kMzS0PowZyrO
-	 2QNTogm1nCvIBfyF57vP5U0WBcLXgcJFh8uhPb5tjqWkV75dPb0yPhdwvF5OAH8qX6/YY
-	 3CpYsiDDTzbysRyc1myDWPaJcjMBp2603upipRgPpPgH2VnssxGf2zy7Eu8nG4mnvYQ==
+	t=1796094699;
+	b=Vew7XR3GgkQVVtdkTfhbyt5MJbessMkKlNe0x6VcbcynARO0ggPotZe0AipBumFLjpHJ
+	 A64xsqL+HoqU3vh8w7OYdlwSr0ms9SrpmQI1YvOWp9Scgvi1ZfYI5P/8xfG8RW+4bGTro
+	 qS5simlMYlOupGWTprUFYUt+61c2kydd13VnLMmZTVkE1o6ptqnTRQ/VzG3Xq2J3QeXJa
+	 lxVyHt5IlrrVSNvd4FUgODOY8q/327XJYJsoVywTXqDPvWrM/xy8em3xsjKi2L4+ReIBG
+	 gSfSwVo5ynrRmaJ9KOD/8cYIHGrkmKXe739dctMLrmFo2nOTOKdDGQgiGGcJQjnCxfg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796094704;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796094699;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=UGc3BH9f0cYtD19NY3UL10ARHL4wMnFIlPYkhavKkRo=;
-	b=nAuBs7RuFJqYYtkriNUhFvE1agAAXZaacBVQo5PRY8dLC/iY8SXHpX7JqTQR9MhoVrrB
-	 rHZ+8/gTw88EPKqgDbZxVw0JORg82NpEbNQkUiKEvEraBmcXNpaGGfdDf/giSRRTl1i6s
-	 tLOBwh+hbjRt8x7uWLgih23EgidSFKzAPBjoIYkGs8heabYPT87dmFta0fhH9VdEp8Xl2
-	 X8B97UQTHis34+J5lZybYWq6V194A4n9Q2A8/1OkLMMJawzIC35JMnzv+et7jm+jEyDjZ
-	 ais7P4EsL1MFRCaZqa+2rAPzEan+juJj25D3SC7rlRxVYB1OiuKgdjgxrVyxO+/LbzQ==
+	bh=wJnqg5ovulVP8pJ/uYKd8suixzl4eViczA/r+W0sC6U=;
+	b=tFUs/8F/YuO0n/6e886+MBa7gtzZ196c9eTOhTnzswRThve3hc6wYRWUra9dIgmKrGV/
+	 3mHQWwgsFzspEH7lj9Yheu/FwiRdIO4q6DJ0QPQS/FxI3Hnmc7BOg+o27Ms1QerBJUz2s
+	 HVtm3i2GedaO4Xzdt8x8Og8cFUFAIktSf+OEjpVEM8zhiQiFO1mW6NEOQU6a2/y89QTQb
+	 rfS+chahFsKpPoRyUd2wmfDCCBMtMNzsqnDe7F6qOcS1rkDKaZapNMnY0Y5CfkotFPZ4m
+	 11GYRRuVmRHCCsKU++1rVxK99H91sJ6pobQQVaxyc2+4WMWAgVG1MI8P/JX2ATJNKZw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=brDc6tkz;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SPHaLzJk;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 0CA7D606A327;
-	Tue,  1 Dec 2026 03:11:44 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 5E337606A695;
+	Tue,  1 Dec 2026 03:11:39 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=brDc6tkz
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 341571F00A18;
-	Tue,  1 Dec 2026 03:11:43 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SPHaLzJk
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 71F751F00930;
+	Tue,  1 Dec 2026 03:11:38 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796094703;
-	bh=UGc3BH9f0cYtD19NY3UL10ARHL4wMnFIlPYkhavKkRo=;
+	s=k20260515; t=1796094699;
+	bh=wJnqg5ovulVP8pJ/uYKd8suixzl4eViczA/r+W0sC6U=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=brDc6tkzmFsmRbKB2baKnDJClYNgguZ/qemdORCiVObcQU55x7CDo102C89VgEc5i
-	 cqzaHvlxnFri+2YBZ1ZrXEOt4j7Q9+8EQW/kcL5TbZ9MA+AHWWz/w7yvCxtbg/UTDA
-	 bJTZOEVgeoc5TkwNO6oLlSDsw9cRCQPqaKK1BIge2APdxzgMDMt7sYwZHbGt8B4hG4
-	 NXDkJ8/7LiStEEMsqOf7AO1Jk6DH2hnH0Co9mTgJOgLh14/T3UmpFIa0KlGlU8eD5N
-	 87qLOO3ybf+Osg++5mgBogqtiWRuNInstjXNNmizUGyxB9OSNlM0J8xnGn5RIAW5Dx
-	 hSDImfunS/zeg==
+	b=SPHaLzJkT10z74iwheVxxsfpqq4kjEDcCZqUoUjNbeV1TFLlOe6k960JUsp0ixav4
+	 098myv1KEb4t4py8Fz3If1JKX0XfwIi+WWtqwgR4KlFooiBJNCPxO9b8NJbAJbBbqd
+	 bu2K/e8ZNBbbFYO8tkoE15RfeGGJvSjhZn7d2a9hKB6Ludz4RLgqDUblgny4fGio5N
+	 Y7Z52vDY3vsCDTrBd0y5C6e7nyHhI0AfrMPV2OXOK7nBGVB2lZEVi8ONYF675pZtG6
+	 W3IXl1X5ks/kP0Kk+mWKiHFQz5f7vW3UV0hfg7ZCm5ghyU43mGg6xU0bi9/C0KdmC4
+	 uW4OWFOUR+b3A==
 From: Jarkko Sakkinen <jarkko@kernel.org>
 To: fsdevel@vger.kernel.org
 Cc: Jarkko Sakkinen <jarkko@kernel.org>,
@@ -117,9 +117,9 @@ Cc: Jarkko Sakkinen <jarkko@kernel.org>,
 	Vincent Guittot <vincent.guittot@linaro.org>,
 	Yonghong Song <yonghong.song@linux.dev>,
 	Zygmunt Krynicki <zygmunt.krynicki@canonical.com>
-Subject: [RFC PATCH v9 18/29] signal: Support nsexec fds in pidfd_send_signal()
-Date: Tue,  1 Dec 2026 05:09:50 +0200
-Message-ID: <20261201031002.593830-19-jarkko@kernel.org>
+Subject: [RFC PATCH v9 17/29] exit: Support P_NSEXEC in waitid()
+Date: Tue,  1 Dec 2026 05:09:49 +0200
+Message-ID: <20261201031002.593830-18-jarkko@kernel.org>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <20261201031002.593830-1-jarkko@kernel.org>
 References: <20261201031002.593830-1-jarkko@kernel.org>
@@ -134,150 +134,205 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Signaling every process inside an nsexec from userspace via /proc is
-racy against concurrent fork() calls.
+wait4() and waitid() only allow a parent or subreaper to collect exit
+status, so an external manager holding an nsexec file descriptor cannot
+wait on an nsexec init process forked by another process or observe
+exit status multiple times across observers.
 
-Teach pidfd_send_signal() to dispatch nsexec file descriptors to
-nsexec_send_signal() when info is NULL and flags is 0. Require an
-ancestor active PID namespace, walk the nsexec's PID namespace IDR
-under tasklist_lock, and deliver a validated signal once to each thread
-group including in-flight forks by member processes, aggregating
-per-process delivery results.
+Add P_NSEXEC to waitid() and wire kernel_waitid() to nsexec_waitid()
+to wait freezably and interruptibly on an nsexec file descriptor until
+the nsexec reaches NSEXEC_DEAD and populate siginfo_t with init's
+caller-visible TGID, munged UID, and exit status without consuming it.
 
+Co-developed-by: David Howells <dhowells@redhat.com>
+Signed-off-by: David Howells <dhowells@redhat.com>
 Signed-off-by: Jarkko Sakkinen <jarkko@kernel.org>
 ---
- include/linux/nsexec.h | 10 +++++++
- kernel/nsexec.c        | 59 ++++++++++++++++++++++++++++++++++++++++++
- kernel/signal.c        |  4 +++
- 3 files changed, 73 insertions(+)
+ include/linux/nsexec.h    | 10 +++++
+ include/uapi/linux/wait.h |  1 +
+ kernel/exit.c             |  4 ++
+ kernel/nsexec.c           | 83 +++++++++++++++++++++++++++++++++++++++
+ 4 files changed, 98 insertions(+)
 
 diff --git a/include/linux/nsexec.h b/include/linux/nsexec.h
-index e6d772482d1f..6eee61c30f3c 100644
+index 443561072578..e6d772482d1f 100644
 --- a/include/linux/nsexec.h
 +++ b/include/linux/nsexec.h
-@@ -20,6 +20,7 @@ struct nsproxy;
+@@ -19,8 +19,10 @@ struct file;
+ struct nsproxy;
  struct pid;
  struct pid_namespace;
- struct rusage;
-+struct siginfo;
++struct rusage;
  struct task_struct;
  struct user_namespace;
- struct waitid_info;
-@@ -79,6 +80,8 @@ void nsexec_copy(struct pid *pid, struct nsexec *nsexec);
++struct waitid_info;
+ 
+ /**
+  * enum nsexec_state - nsexec lifecycle states
+@@ -75,6 +77,8 @@ void nsexec_put(struct nsexec *c);
+ bool nsexec_is_file(struct file *file);
+ void nsexec_copy(struct pid *pid, struct nsexec *nsexec);
  void nsexec_exit(struct pid_namespace *pid_ns, struct task_struct *tsk);
- long nsexec_waitid(int upid, struct waitid_info *infop, int options,
- 		    struct rusage *ru);
-+int nsexec_send_signal(struct file *file, int sig,
-+			struct siginfo __user *info, unsigned int flags);
++long nsexec_waitid(int upid, struct waitid_info *infop, int options,
++		    struct rusage *ru);
  #else
  static inline void nsexec_put(struct nsexec *c)
  {
-@@ -103,6 +106,13 @@ static inline long nsexec_waitid(int upid, struct waitid_info *infop,
+@@ -93,6 +97,12 @@ static inline void nsexec_exit(struct pid_namespace *pid_ns,
+ 				struct task_struct *tsk)
  {
- 	return -EINVAL;
  }
 +
-+static inline int nsexec_send_signal(struct file *file, int sig,
-+				      struct siginfo __user *info,
-+				      unsigned int flags)
++static inline long nsexec_waitid(int upid, struct waitid_info *infop,
++				  int options, struct rusage *ru)
 +{
-+	return -EBADF;
++	return -EINVAL;
 +}
  #endif /* CONFIG_NSEXEC */
  
  #endif /* _LINUX_NSEXEC_H */
+diff --git a/include/uapi/linux/wait.h b/include/uapi/linux/wait.h
+index 85b809fc9f11..0841fb44ed10 100644
+--- a/include/uapi/linux/wait.h
++++ b/include/uapi/linux/wait.h
+@@ -18,6 +18,7 @@
+ #define P_PID		1
+ #define P_PGID		2
+ #define P_PIDFD		3
++#define P_NSEXEC	4
+ 
+ 
+ #endif /* _UAPI_LINUX_WAIT_H */
+diff --git a/kernel/exit.c b/kernel/exit.c
+index d5e7bc2af804..798aad3d59c2 100644
+--- a/kernel/exit.c
++++ b/kernel/exit.c
+@@ -71,6 +71,7 @@
+ #include <linux/unwind_deferred.h>
+ #include <linux/uaccess.h>
+ #include <linux/pidfs.h>
++#include <linux/nsexec.h>
+ 
+ #include <uapi/linux/wait.h>
+ 
+@@ -1803,6 +1804,9 @@ static long kernel_waitid(int which, pid_t upid, struct waitid_info *infop,
+ 	struct wait_opts wo;
+ 	long ret;
+ 
++	if (which == P_NSEXEC)
++		return nsexec_waitid(upid, infop, options, ru);
++
+ 	ret = kernel_waitid_prepare(&wo, which, upid, infop, options, ru);
+ 	if (ret)
+ 		return ret;
 diff --git a/kernel/nsexec.c b/kernel/nsexec.c
-index 1df16f70b456..895cc8c3429d 100644
+index 8c3726b05d55..1df16f70b456 100644
 --- a/kernel/nsexec.c
 +++ b/kernel/nsexec.c
-@@ -297,6 +297,65 @@ long nsexec_waitid(int upid, struct waitid_info *infop, int options,
- 	return ret;
+@@ -16,6 +16,7 @@
+ #include <linux/wait.h>
+ #include <uapi/linux/wait.h>
+ #include <linux/file.h>
++#include <linux/freezer.h>
+ #include <linux/fs.h>
+ #include <linux/anon_inodes.h>
+ #include <linux/nsexec.h>
+@@ -41,6 +42,8 @@
+ #include <linux/idr.h>
+ #include <uapi/linux/nsexec.h>
+ 
++#include "exit.h"
++
+ void nsexec_put(struct nsexec *c)
+ {
+ 	if (!c || !refcount_dec_and_test(&c->usage))
+@@ -214,6 +217,86 @@ static long nsexec_share_nsfd(struct nsexec *c, unsigned long arg)
+ 	return 0;
  }
  
 +/**
-+ * DOC: pidfd_send_signal
++ * DOC: P_NSEXEC
 + *
-+ * ``pidfd_send_signal(nsexec_fd, sig, NULL, 0)`` delivers ``sig`` (or ``0`` for
-+ * a permission and existence probe) once to each member thread group in a
-+ * running nsexec. ``info`` must be ``NULL``, ``flags`` must be ``0``, and the
-+ * caller must run in an ancestor active PID namespace.
++ * ``waitid(P_NSEXEC, nsexec_fd, infop, options, NULL)`` waits freezably until
++ * ``nsexec_fd`` reaches ``NSEXEC_DEAD`` (unless ``WNOHANG`` or ``O_NONBLOCK`` is
++ * set) and writes init's exit information into ``infop`` without consuming it.
++ * ``options`` must include ``WEXITED`` and may include ``WNOHANG`` and
++ * ``WNOWAIT``; ``rusage`` must be ``NULL``, and the caller must run in an
++ * ancestor active PID namespace.
 + */
-+int nsexec_send_signal(struct file *file, int sig,
-+			struct siginfo __user *info, unsigned int flags)
++long nsexec_waitid(int upid, struct waitid_info *infop, int options,
++		    struct rusage *ru)
 +{
-+	struct nsexec *nsexec = file->private_data;
-+	struct pid_namespace *pid_ns = nsexec->ns->pid_ns_for_children;
-+	bool any_success = false;
-+	bool any_other = false;
-+	bool any_perm = false;
-+	int other_err = 0;
-+	struct pid *pid;
-+	int nr;
++	struct pid_namespace *pid_ns;
++	unsigned int f_flags;
++	struct nsexec *nsexec;
++	bool nonblock;
++	int status;
++	kuid_t uid;
++	long ret;
 +
-+	if (info || flags || sig < 0 || !valid_signal(sig))
++	if (upid < 0 || ru)
 +		return -EINVAL;
-+	if (!pidns_is_ancestor(pid_ns, task_active_pid_ns(current)))
-+		return -EXDEV;
-+	if (READ_ONCE(nsexec->state) != NSEXEC_RUNNING)
-+		return -ESRCH;
++	if (options & ~(WEXITED | WNOHANG | WNOWAIT))
++		return -EINVAL;
++	if (!(options & WEXITED))
++		return -EINVAL;
 +
-+	scoped_guard(rcu) {
-+		read_lock(&tasklist_lock);
-+		idr_for_each_entry(&pid_ns->idr, pid, nr) {
-+			struct task_struct *task = pid_task(pid, PIDTYPE_TGID);
-+			int err;
++	CLASS(fd, f)(upid);
++	if (fd_empty(f) || !nsexec_is_file(fd_file(f)))
++		return -EBADF;
 +
-+			if (!task)
-+				continue;
++	f_flags = READ_ONCE(fd_file(f)->f_flags);
++	nonblock = (options & WNOHANG) || (f_flags & O_NONBLOCK);
++	nsexec = fd_file(f)->private_data;
++	pid_ns = task_active_pid_ns(current);
 +
-+			err = group_send_sig_info(sig, SEND_SIG_NOINFO, task,
-+						  PIDTYPE_MAX);
-+			if (!err) {
-+				any_success = true;
-+			} else if (err == -EPERM) {
-+				any_perm = true;
-+			} else if (err != -ESRCH && !any_other) {
-+				any_other = true;
-+				other_err = err;
++	if (!pidns_is_ancestor(nsexec->ns->pid_ns_for_children, pid_ns))
++		return -ECHILD;
++	for (;;) {
++		enum nsexec_state state;
++
++		scoped_guard(spinlock, &nsexec->lock) {
++			state = nsexec->state;
++			if (state == NSEXEC_INIT)
++				return -ECHILD;
++			if (state == NSEXEC_DEAD) {
++				ret = pid_nr_ns(nsexec->init_pid, pid_ns);
++				if (ret <= 0)
++					return -ECHILD;
++				status = nsexec->exit_code;
++				uid = nsexec->init_uid;
 +			}
 +		}
-+		read_unlock(&tasklist_lock);
++		if (state == NSEXEC_DEAD)
++			break;
++		if (nonblock)
++			return (options & WNOHANG) ? 0 : -EAGAIN;
++
++		ret = wait_event_freezable(nsexec->waitq,
++					   READ_ONCE(nsexec->state) ==
++					   NSEXEC_DEAD ||
++					   READ_ONCE(nsexec->state) ==
++					   NSEXEC_INIT);
++		if (ret)
++			return ret;
 +	}
 +
-+	if (any_success)
-+		return 0;
-+	if (any_other)
-+		return other_err;
-+	if (any_perm)
-+		return -EPERM;
-+	return -ESRCH;
++	if ((status & 0x7f) == 0) {
++		infop->cause = CLD_EXITED;
++		infop->status = status >> 8;
++	} else {
++		infop->cause = (status & 0x80) ? CLD_DUMPED : CLD_KILLED;
++		infop->status = status & 0x7f;
++	}
++	infop->pid = ret;
++	infop->uid = from_kuid_munged(current_user_ns(), uid);
++	return ret;
 +}
 +
  static long nsexec_ioctl(struct file *file, unsigned int cmd, unsigned long arg)
  {
  	struct nsexec *nsexec = file->private_data;
-diff --git a/kernel/signal.c b/kernel/signal.c
-index dd770e68faee..217e99c6ac63 100644
---- a/kernel/signal.c
-+++ b/kernel/signal.c
-@@ -37,6 +37,7 @@
- #include <linux/capability.h>
- #include <linux/freezer.h>
- #include <linux/pid_namespace.h>
-+#include <linux/nsexec.h>
- #include <linux/nsproxy.h>
- #include <linux/user_namespace.h>
- #include <linux/uprobes.h>
-@@ -4181,6 +4182,9 @@ SYSCALL_DEFINE4(pidfd_send_signal, int, pidfd, int, sig,
- 		if (fd_empty(f))
- 			return -EBADF;
- 
-+		if (nsexec_is_file(fd_file(f)))
-+			return nsexec_send_signal(fd_file(f), sig, info, flags);
-+
- 		/* Is this a pidfd? */
- 		pid = pidfd_to_pid(fd_file(f));
- 		if (IS_ERR(pid))
 -- 
 2.47.3
 
