@@ -1,44 +1,44 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796094686;
-	b=xLHBydFmt88rLmeq7mABxKKR78w5feoZubH0sQW1iWzp6QXyriHZpwv4mac2ITkQGGvp
-	 57xAXAAghYlBQGF3LH7bKFawoQkFLiNxO3GjpvwKVpfTnLqoYIVY+diP338yDUD4BPYaj
-	 YtaFNjERoo7LBgyqEY3Bz/Qu+MDLFzvtDjHh8DsczXlKikwguOfBIza8CGZL2JRYLTaOz
-	 ptVAQrONBEYU8jIiciFCOXycFuE99qXsUzj/TIpZbygdeGLxVpwRURzwrC0/SSERPD/82
-	 jH5o74/XeDui6O//gHzdOaWeykgT5LnrNhIasZd+6jy2d5F4jbFLonsXPTSLUZLohHA==
+	t=1796094691;
+	b=siHEdNL7Y5uSRH/pzZ5SNxm2MSEho5+Hm8+EkRx1+E3nnPyb1HaOpK0k6RkF/F20x6LJ
+	 Au3skf2u0faJoVKnuUwIZ4ad6w33nAb/wzFdASheCLGSdr6BLDIUI0jOFJzNGS5YnUfmC
+	 7Fo+opsnjxNCrN171mVd0PVx5FX1+HVysD3w4IENGUxpQ3L4ClU5xcuc/v5kRwupq19Xf
+	 UQT8DiT6rL+H3c5Fm8L1YjjYwqo3eSWH6pLJdCBSJCKRlaHrMw5UWVzrd+armlrE/mLyA
+	 dwVtTDuTBCVv/wjq8hMWNEzFSIDI/5LE2/JOeQQOQfmITa2TuVBDbg7kIBY1ElWz8DQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796094686;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796094691;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=GhgKwUbmV+bph0sStabPmcEf9Rd/3DhDvPH7vtbZ5g0=;
-	b=DPzEa/8ENAHXwz0OW6h5gpiqeYfGzJvsEezSV8OPpqccEMAoJtq4BSdIyzOe8DyP2Oxr
-	 Q+0uds9PJSJfTk2vkXMrtdtkaAJD5kG2KXb5K0JRw//Vku/IrrQK0ETDdriE8AKoJmAqU
-	 ExU1N1bUN8VWXldrVs2QFvnxtM3QCZ3i4a1txMGSX1KEqs838Sa2/UgUfE9wEVFxJFs/w
-	 HNlQaM8jb6bgz15oEQVP3wk35wylUYax2NgKZ942dlvgnqrVC+w3CW9PDerEWwVgj5ekk
-	 tPJrAhMMebckTPXNvGPAsNP1hT1qckL/9GrMvhhRo3VWRqbfz6lZL0oVYaAex+rBOnA==
+	bh=wPla872AF6CTwh/F7vWcrR1xA9JS0SEB5lFdw5djXTM=;
+	b=NNPzXEaF5TcSF1t5wOYxQhP5y0AiG3+dt21ajGoHeVQ8HvHRe6P6YVCFg6jSAd2ZVfb8
+	 J94jyjk12nFqKo1gBvhgVVk7DQEMkyQ5VyhZ8IPbsEu8UqQry2yVdLvkZ/uAcz8eXqBzr
+	 JGDeLbBDLCjZnE7Hp0cJJZuJ4HQC053IkDJtxEFruSYrFe9I/JPFwIDuLOb3putymfYQ2
+	 BjVpdZ2uEAQ/X8NwBF+0m75AjcCLhbV3mw+NUJ2w4+8R12kNRJi/evOPjnFfZX+RtYl5d
+	 2ME3LB/ar6Xx9mLbEkixKHUAIi/h7GeYGRn+drNqCiV4SAI+OUdIMukMYQ1tV6qhMZQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eWs9pmfl;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="Q/rXNxRK";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 0BF1C606A33C;
-	Tue,  1 Dec 2026 03:11:25 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 88921606A325;
+	Tue,  1 Dec 2026 03:11:30 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eWs9pmfl
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id E603C1F00919;
-	Tue,  1 Dec 2026 03:11:24 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Q/rXNxRK
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 42D491F000C1;
+	Tue,  1 Dec 2026 03:11:29 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796094685;
-	bh=GhgKwUbmV+bph0sStabPmcEf9Rd/3DhDvPH7vtbZ5g0=;
+	s=k20260515; t=1796094690;
+	bh=wPla872AF6CTwh/F7vWcrR1xA9JS0SEB5lFdw5djXTM=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=eWs9pmflfPAdMBz4FtTKOd7Zj+UVXHRlcqdxtLHLzrrhH65/Uz4rh+7PpbrMbXDlU
-	 nBeIzdmlxdyIBNw3Wm/fHi7xja81AaOvCizCrHDAjXpkJ09qymZugeV8PFC0mdJgNU
-	 doGLEMjyP2NqHOFy6fdYrQ9yCjG23SKpggLd3kc0u1pdkxy5T+XFVSHc4B8gcXFYtq
-	 8T6d/ZMeThHt76sWMVkce/yastfBkp6EVFRCcCKolIShQ9q5oBEE2eD2bAKKpcZMDD
-	 hz/YevuMwtOWtyBWhsXlve/ywaW9skJlpZCJH0OJ/CunhQliLrHF09cd+QRMI7Bqky
-	 kdEKto2ST9Lig==
+	b=Q/rXNxRKlFoH0zgmpbDRvKLfwzs3Voa8BgxiiILI1Ty2w0UxqpVdcDM8KgMxp0xFN
+	 cyXHlLGXR/4EfJmNbvuHzbbwYof1gMQ6HS81d0I1w7drQjBJ6187cmgV9D578WZaf5
+	 suM1ABeOVxRVuhGpdoomixSPusEM0+7oXmn3QVqW9Wn9/HmuWZ0IcnHrgyLQh8yskx
+	 BDZqsWL0S3YHlYpYf7svPwT/ZEGUt8fp5QWt3x51v9V+OT+h9ZOJqanqOhmLFfjqsJ
+	 bcRnDdVoTe8RHdUc/f0cGNzhY6ZwaJP9TnVtIy3FblKYdyF1WBW1PFUEAkUvOoByAu
+	 L3cMH1618CrHw==
 From: Jarkko Sakkinen <jarkko@kernel.org>
 To: fsdevel@vger.kernel.org
 Cc: Jarkko Sakkinen <jarkko@kernel.org>,
@@ -117,9 +117,9 @@ Cc: Jarkko Sakkinen <jarkko@kernel.org>,
 	Vincent Guittot <vincent.guittot@linaro.org>,
 	Yonghong Song <yonghong.song@linux.dev>,
 	Zygmunt Krynicki <zygmunt.krynicki@canonical.com>
-Subject: [RFC PATCH v9 14/29] nsexec: Add nsexec_open() system call
-Date: Tue,  1 Dec 2026 05:09:46 +0200
-Message-ID: <20261201031002.593830-15-jarkko@kernel.org>
+Subject: [RFC PATCH v9 15/29] nsexec: Add NSEXEC_GET_NSFD ioctl
+Date: Tue,  1 Dec 2026 05:09:47 +0200
+Message-ID: <20261201031002.593830-16-jarkko@kernel.org>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <20261201031002.593830-1-jarkko@kernel.org>
 References: <20261201031002.593830-1-jarkko@kernel.org>
@@ -134,166 +134,192 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Setting up an isolated namespace environment from a multithreaded
-manager process currently requires helper processes to call unshare()
-and pass file descriptors back over sockets.
+Standalone namespace operations such as userns_set_idmap() and
+move_mount(..., MOVE_MOUNT_T_MNTNS) operate on nsfs file descriptors,
+requiring a way to obtain member namespace fds from an nsexec file
+descriptor before any process has entered it.
 
-Add the nsexec_open() system call to allocate an nsexec owning a
-fresh user namespace alongside dedicated empty mount
-(CLONE_EMPTY_MNTNS), PID, UTS, IPC, network, cgroup, and time
-namespaces, and return its anonymous-inode file descriptor. Because a
-nsexec encapsulates process lifecycle and mount delegation rather than
-an nsfs namespace entity, keep it separate from namespace creation APIs.
-Finalize the nsproxy time namespace and pin active references for the
-lifetime of the nsexec.
+Add the NSEXEC_GET_NSFD ioctl to open an O_CLOEXEC nsfs file
+descriptor for a requested member namespace when the caller holds
+CAP_SYS_ADMIN in the nsexec's user namespace, additionally requiring
+an ancestor active PID namespace and a running init process for
+CLONE_NEWPID.
 
-Co-developed-by: David Howells <dhowells@redhat.com>
-Signed-off-by: David Howells <dhowells@redhat.com>
 Signed-off-by: Jarkko Sakkinen <jarkko@kernel.org>
 ---
- include/linux/syscalls.h |   1 +
- kernel/nsexec.c          | 107 +++++++++++++++++++++++++++++++++++++++
- kernel/sys_ni.c          |   3 ++
- 3 files changed, 111 insertions(+)
+ fs/internal.h               |  1 -
+ include/linux/nsfs.h        |  1 +
+ include/uapi/linux/nsexec.h | 19 ++++++++++
+ kernel/nsexec.c             | 76 +++++++++++++++++++++++++++++++++++++
+ 4 files changed, 96 insertions(+), 1 deletion(-)
 
-diff --git a/include/linux/syscalls.h b/include/linux/syscalls.h
-index 72308cc11908..7dc55fb0857e 100644
---- a/include/linux/syscalls.h
-+++ b/include/linux/syscalls.h
-@@ -1010,6 +1010,7 @@ asmlinkage long sys_lsm_get_self_attr(unsigned int attr, struct lsm_ctx __user *
- asmlinkage long sys_lsm_set_self_attr(unsigned int attr, struct lsm_ctx __user *ctx,
- 				      u32 size, u32 flags);
- asmlinkage long sys_lsm_list_modules(u64 __user *ids, u32 __user *size, u32 flags);
-+asmlinkage long sys_nsexec_open(unsigned int flags);
+diff --git a/fs/internal.h b/fs/internal.h
+index 3f2fbac40f8e..ee3f796241ac 100644
+--- a/fs/internal.h
++++ b/fs/internal.h
+@@ -250,7 +250,6 @@ extern void mnt_pin_kill(struct mount *m);
+  * fs/nsfs.c
+  */
+ extern const struct dentry_operations ns_dentry_operations;
+-int open_namespace(struct ns_common *ns);
+ struct file *open_namespace_file(struct ns_common *ns);
  
  /*
-  * Architecture-specific system calls
-diff --git a/kernel/nsexec.c b/kernel/nsexec.c
-index b9fc8fdf9b5c..3277822386f6 100644
---- a/kernel/nsexec.c
-+++ b/kernel/nsexec.c
-@@ -134,3 +134,110 @@ void nsexec_exit(struct pid_namespace *pid_ns, struct task_struct *tsk)
- 	__wake_up(&c->waitq, TASK_NORMAL, 0, poll_to_key(EPOLLHUP));
- 	nsexec_put(c);
- }
+diff --git a/include/linux/nsfs.h b/include/linux/nsfs.h
+index 731b67fc2fec..40912c1eb5ff 100644
+--- a/include/linux/nsfs.h
++++ b/include/linux/nsfs.h
+@@ -23,6 +23,7 @@ bool ns_match(const struct ns_common *ns, dev_t dev, ino_t ino);
+ int ns_get_name(char *buf, size_t size, struct task_struct *task,
+ 			const struct proc_ns_operations *ns_ops);
+ void nsfs_init(void);
++int open_namespace(struct ns_common *ns);
+ 
+ #define __current_namespace_from_type(__ns)				\
+ 	_Generic((__ns),						\
+diff --git a/include/uapi/linux/nsexec.h b/include/uapi/linux/nsexec.h
+index 704eb206de7e..af8e287c229d 100644
+--- a/include/uapi/linux/nsexec.h
++++ b/include/uapi/linux/nsexec.h
+@@ -7,6 +7,8 @@
+ #ifndef _UAPI_LINUX_NSEXEC_H
+ #define _UAPI_LINUX_NSEXEC_H
+ 
++#include <linux/ioctl.h>
 +
-+static struct user_namespace *nsexec_create_user_ns(void)
-+{
-+	struct user_namespace *user_ns;
-+	struct cred *new;
-+	int ret;
-+
-+	new = prepare_creds();
-+	if (!new)
-+		return ERR_PTR(-ENOMEM);
-+
-+	ret = create_user_ns(new);
-+	if (ret < 0) {
-+		abort_creds(new);
-+		return ERR_PTR(ret);
-+	}
-+
-+	user_ns = get_user_ns(new->user_ns);
-+	abort_creds(new);
-+	return user_ns;
-+}
-+
-+static struct nsexec *nsexec_create(unsigned int flags)
-+{
-+	u64 clone_flags = CLONE_NEWNS | CLONE_EMPTY_MNTNS | CLONE_NEWPID |
-+			  CLONE_NEWCGROUP | CLONE_NEWUTS | CLONE_NEWIPC |
-+			  CLONE_NEWNET |
-+			  (IS_ENABLED(CONFIG_TIME_NS) ? CLONE_NEWTIME : 0);
-+	struct user_namespace *user_ns;
-+	struct nsproxy *ns;
-+	struct nsexec *c;
-+	int ret;
-+
-+	c = kzalloc_obj(*c, GFP_KERNEL);
-+	if (!c)
-+		return ERR_PTR(-ENOMEM);
-+
-+	init_waitqueue_head(&c->waitq);
-+	spin_lock_init(&c->lock);
-+	refcount_set(&c->usage, 1);
-+	c->flags = flags;
-+
-+	user_ns = nsexec_create_user_ns();
-+	if (IS_ERR(user_ns)) {
-+		ret = PTR_ERR(user_ns);
-+		goto err_put;
-+	}
-+	c->user_ns = user_ns;
-+	ns_ref_active_get(user_ns);
-+
-+	if (!ns_capable(user_ns, CAP_SYS_ADMIN)) {
-+		ret = -EPERM;
-+		goto err_put;
-+	}
-+
-+	ns = create_new_namespaces(clone_flags, current, user_ns, NULL);
-+	if (IS_ERR(ns)) {
-+		ret = PTR_ERR(ns);
-+		goto err_put;
-+	}
-+
-+	if (ns->time_ns != ns->time_ns_for_children) {
-+		get_time_ns(ns->time_ns_for_children);
-+		put_time_ns(ns->time_ns);
-+		ns->time_ns = ns->time_ns_for_children;
-+	}
-+	c->ns = ns;
-+	nsproxy_ns_active_get(ns);
-+
-+	return c;
-+
-+err_put:
-+	nsexec_put(c);
-+	return ERR_PTR(ret);
-+}
+ /**
+  * enum nsexec_flags - Flags for nsexec_open()
+  * @NSEXEC_AUTOKILL:	Send %SIGKILL to nsexec init on final fd release.
+@@ -19,4 +21,21 @@ enum nsexec_flags {
+ 	NSEXEC_AUTOKILL	= 0x00000001,
+ };
+ 
++#define NSEXEC_IOCTL_MAGIC	0xB9
 +
 +/**
-+ * sys_nsexec_open - Open a new nsexec
-+ * @flags: Combination of &enum nsexec_flags values
++ * DOC: NSEXEC_GET_NSFD
 + *
-+ * Allocate an nsexec owning a fresh child user namespace (with the caller's
-+ * effective UID and GID as owner and initially empty ID mappings) and dedicated
-+ * empty mount, PID, UTS, IPC, network, cgroup, and time namespaces. Control
-+ * operations authorize against capabilities in the nsexec's owning user
-+ * namespace.
++ * ``ioctl(nsexec_fd, NSEXEC_GET_NSFD, nstype)`` opens an ``nsfs`` file
++ * descriptor (with ``O_CLOEXEC``) for the member namespace identified by
++ * ``nstype`` (one of ``CLONE_NEWNS``, ``CLONE_NEWCGROUP``,
++ * ``CLONE_NEWUTS``, ``CLONE_NEWIPC``, ``CLONE_NEWUSER``, ``CLONE_NEWPID``,
++ * ``CLONE_NEWNET``, or ``CLONE_NEWTIME``).
 + *
-+ * Return: Close-on-exec nsexec file descriptor on success, negative error code
-+ *         on failure.
++ * Requires ``CAP_SYS_ADMIN`` in the nsexec's user namespace.
++ * Opening ``CLONE_NEWPID`` additionally requires running in an ancestor
++ * active PID namespace and that nsexec init is running.
 + */
-+SYSCALL_DEFINE1(nsexec_open, unsigned int, flags)
-+{
-+	struct nsexec *c;
-+	int fd;
++#define NSEXEC_GET_NSFD	_IO(NSEXEC_IOCTL_MAGIC, 0x01)
 +
-+	if (flags & ~NSEXEC_ALL_FLAGS)
-+		return -EINVAL;
-+
-+	c = nsexec_create(flags);
-+	if (IS_ERR(c))
-+		return PTR_ERR(c);
-+
-+	fd = anon_inode_getfd("nsexec", &nsexec_fops, c, O_RDWR | O_CLOEXEC);
-+	if (fd < 0)
-+		nsexec_put(c);
-+
-+	return fd;
-+}
-diff --git a/kernel/sys_ni.c b/kernel/sys_ni.c
-index e3202e7cc2a1..760724d57a0d 100644
---- a/kernel/sys_ni.c
-+++ b/kernel/sys_ni.c
-@@ -399,3 +399,6 @@ COND_SYSCALL(rseq_slice_yield);
+ #endif /* _UAPI_LINUX_NSEXEC_H */
+diff --git a/kernel/nsexec.c b/kernel/nsexec.c
+index 3277822386f6..383fcc7112d4 100644
+--- a/kernel/nsexec.c
++++ b/kernel/nsexec.c
+@@ -24,6 +24,8 @@
+ #include <linux/slab.h>
+ #include <linux/syscalls.h>
+ #include <linux/uaccess.h>
++#include <linux/cgroup_namespace.h>
++#include <linux/ipc_namespace.h>
+ #include <linux/mnt_namespace.h>
+ #include <linux/nsproxy.h>
+ #include <linux/ns_common.h>
+@@ -32,6 +34,8 @@
+ #include <linux/pid_namespace.h>
+ #include <linux/time_namespace.h>
+ #include <linux/user_namespace.h>
++#include <linux/uts_namespace.h>
++#include <net/net_namespace.h>
+ #include <linux/idr.h>
+ #include <uapi/linux/nsexec.h>
  
- COND_SYSCALL(uretprobe);
- COND_SYSCALL(uprobe);
+@@ -64,6 +68,76 @@ static __poll_t nsexec_poll(struct file *file, poll_table *wait)
+ 	return mask;
+ }
+ 
++static long nsexec_get_nsfd(struct nsexec *nsexec, unsigned long nstype)
++{
++	struct ns_common *ns = NULL;
 +
-+/* kernel/nsexec.c */
-+COND_SYSCALL(nsexec_open);
++	if (nstype > UINT_MAX)
++		return -EINVAL;
++	if (!ns_capable(nsexec->user_ns, CAP_SYS_ADMIN))
++		return -EPERM;
++
++	if (nstype == CLONE_NEWPID) {
++		if (!pidns_is_ancestor(nsexec->ns->pid_ns_for_children,
++				       task_active_pid_ns(current)))
++			return -EXDEV;
++		if (READ_ONCE(nsexec->state) != NSEXEC_RUNNING)
++			return -ESRCH;
++	}
++
++	scoped_guard(spinlock, &nsexec->lock) {
++		switch (nstype) {
++		case CLONE_NEWNS:
++			ns = from_mnt_ns(nsexec->ns->mnt_ns);
++			break;
++		case CLONE_NEWCGROUP:
++			ns = to_ns_common(nsexec->ns->cgroup_ns);
++			break;
++		case CLONE_NEWUTS:
++			ns = to_ns_common(nsexec->ns->uts_ns);
++			break;
++		case CLONE_NEWIPC:
++			ns = to_ns_common(nsexec->ns->ipc_ns);
++			break;
++		case CLONE_NEWUSER:
++			ns = to_ns_common(nsexec->user_ns);
++			break;
++		case CLONE_NEWPID:
++			ns = to_ns_common(nsexec->ns->pid_ns_for_children);
++			break;
++		case CLONE_NEWNET:
++			ns = to_ns_common(nsexec->ns->net_ns);
++			break;
++		case CLONE_NEWTIME:
++#ifdef CONFIG_TIME_NS
++			ns = to_ns_common(nsexec->ns->time_ns);
++			break;
++#else
++			return -EOPNOTSUPP;
++#endif
++		default:
++			return -EINVAL;
++		}
++
++		if (!__ns_ref_get(ns))
++			return -ESRCH;
++	}
++
++	return open_namespace(ns);
++}
++
++static long nsexec_ioctl(struct file *file, unsigned int cmd, unsigned long arg)
++{
++	struct nsexec *nsexec = file->private_data;
++
++	switch (cmd) {
++	case NSEXEC_GET_NSFD:
++		return nsexec_get_nsfd(nsexec, arg);
++	default:
++		return -ENOIOCTLCMD;
++	}
++}
++
+ static int nsexec_release(struct inode *inode, struct file *file)
+ {
+ 	struct nsexec *nsexec = file->private_data;
+@@ -86,6 +160,8 @@ static int nsexec_release(struct inode *inode, struct file *file)
+ 
+ static const struct file_operations nsexec_fops = {
+ 	.poll		= nsexec_poll,
++	.unlocked_ioctl	= nsexec_ioctl,
++	.compat_ioctl	= nsexec_ioctl,
+ 	.release	= nsexec_release,
+ };
+ 
 -- 
 2.47.3
 
