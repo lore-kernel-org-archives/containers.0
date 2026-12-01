@@ -1,44 +1,44 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796094709;
-	b=ijaLWS80AyZRmX0Q4LuWm94bPvKYrARbjSrr58AGGKNL8L4pw+gjbryidzw+z1H0WPxR
-	 r/2ytB5PBwqejJRq3ZJVWReRHIHV40B57NcLqkQ7vrcWGM7HGColRzP5xj3LpS4HVUZml
-	 UNkjO9aQLkQhONHeLyoVD+uLS5q51hN1xWw7uz5vGIk2tSI7Lpw2WHl6X6F6KHtm/Xyuf
-	 q+ljOo5ytKxfsomDZCL7igEkkBIvRdbWKXwQKShVA7xNgb2AZWLDx0yZL/7fqYyQtrrdg
-	 vVWb11T57igHuuWCZX2r9WX0jNYhO5aJKC52C3kSFJrik47HPwjKyNw3RlHvlJai9PA==
+	t=1796094714;
+	b=hxQe3aILHMhgnJTc0HjK11sj7RsRgFQmDRDfHATc5AVnAkJWG7LDsY6153TpDGlXIqTV
+	 frK/78hDifLYMoYyikKCMwNoTPsk3vKBp9JWTOmQK/1Ded8wtxf1ZYA7sXjiMXFWCBKye
+	 nKkHrRSMBd1Gb96g7hoWVwaQt+pnrYRbJWKPA9gb/4k6tkkW4XthatYucvn4ERGRGHVO3
+	 6HJ3Zom7eFnpk1xW0E5iUFzaYZgHe2Ra95aJyQj90rrnl7sDLgQjt/y/9UouO1ueAyaU2
+	 OsjS8l9yaGvaPnfC5l3FKSLom064jHW/OOUd0THmsWkqJYF5i+2Ur139dwg/SUjcYoA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796094709;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796094714;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=RWJ+m1jQzmBx71pjfV/TryM4Lw9YhH7KtOBwZrMi4G8=;
-	b=u254V4SqinDdDn6CDORbU1POcDmGlyESkwHoiLpY6sYVSTYh6eJ4Glql5qglJjyo91kN
-	 gCp/cV5pOTXo0hZrxTXhHT4a7qxj8RW1jjX85N/7s68KhAbgoAk4MDmtn6NXy2qieF+qw
-	 gwVobtuDmCP2UksQkfQiU9wpbTk2hQLIal6yZTvcVqyqStttTl0FWNLsZn3NcjFQlouJe
-	 2Rm1k1Rye/3pJ3V6+VjvgV5jQ7Az1y54WMHsIyaTMHSXbk1I/d+M1btqWw+5VU3uJtHZJ
-	 YqwdNFfx5M1SveZ09voRyJ37MTqmeEZmPKCbk2kNDw3UtxS9tRIe/DjXoOi23VQMUqg==
+	bh=+SnXpGH866sJFYm7uqmfMM95zOSjb0Yp1zcu4P8HHXM=;
+	b=soFppWkT7SjayJHUY7HsbYxuXkqwuYRz6YALfrj5Cwe0Y03IubgwUPsmMXuT96nPkBl5
+	 eU5rgQib+x+JF01DXjZscTDinXeURbzYxcmC2xXOS2HAgyXh2HM7rwG10XhkyekauW+iz
+	 Xv4Swi5V1hzu9LP1m4NJTP65vDHXYc91DJM0iH/ubvf0QecfcTqI8wK84j8gTnTUYjCh6
+	 arAKCJGL8zMKUHY5k+v+p3UFeiZyJTTjk8zwF2nt3FFKk/MUWexBpdkVnH8/oxyzGaMvG
+	 tSapXYdu79laAEJeP1KjSFlY8qPciKdtR3yfzdIpWBbDv627VTZNJEcdRd3PYYKvpDQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Iwb5hx2b;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VE+xb3Jg;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id D12A6606A693;
-	Tue,  1 Dec 2026 03:11:48 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 07C0C606A339;
+	Tue,  1 Dec 2026 03:11:53 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Iwb5hx2b
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id D6AA81F0089F;
-	Tue,  1 Dec 2026 03:11:47 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VE+xb3Jg
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 92CBC1F00925;
+	Tue,  1 Dec 2026 03:11:52 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796094708;
-	bh=RWJ+m1jQzmBx71pjfV/TryM4Lw9YhH7KtOBwZrMi4G8=;
+	s=k20260515; t=1796094713;
+	bh=+SnXpGH866sJFYm7uqmfMM95zOSjb0Yp1zcu4P8HHXM=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Iwb5hx2b/sEil81/FmeJXEq+XBjVGzcHNTOUb71G3dpiVKsrVohHF5ZfZi7LBFQG4
-	 XhmWWqdNWN39rkiOHSYge0JbJrmHpgS+ZYvpT3d9IJ5i/er4Ix8Bzl6H2HZj/aV28K
-	 WwzLZyHhLNi7thaLviOExEBEwMDoE+9rrH8iOyvx4K6nxFLikQTqKDSDodj19Hs88Q
-	 O/adR4uz9H3Kh7xbUOJCKDcx/3KDbhQtKdLomSeVO3JZDn+79Exp61+cKzTD4rd4iD
-	 9WGeBC4/n9xhIR/Z/LqM0JKfGFn/vtXFi1d1IarooU4SKCmfMcyc6NVEKHipyKHOix
-	 1Z0KVahAsvdzQ==
+	b=VE+xb3Jg6Ls4XP832bINEFIKr2xod6IVyu1LtdwWbOejtVHa3yIlXqZ20TLB9D++e
+	 Bof4oXkkfqVzdZDdiNbhyZOZTxnKyd1EQy298r199l0X237A/sJwz9h3quLFTMemKm
+	 yms3gJWfdudSMgwRjbEpJhol8ldwc7DU1gRpg90IDs2+9hL51aEEV9bwPtqCwUDssW
+	 oh6LY2Dtf8178XJC1KIqR/ZXoU47KXlCh04LjDi6sLgOeRjg0+6lP6Li6nh+H0GwnG
+	 K0ApB/US7ziG31FdnUPxb7GRJzIHoWUDlq/FQwD8t72hAT8f7kAxM1LhYWs+yYjqFk
+	 3ArxBFl2oYziA==
 From: Jarkko Sakkinen <jarkko@kernel.org>
 To: fsdevel@vger.kernel.org
 Cc: Jarkko Sakkinen <jarkko@kernel.org>,
@@ -117,9 +117,9 @@ Cc: Jarkko Sakkinen <jarkko@kernel.org>,
 	Vincent Guittot <vincent.guittot@linaro.org>,
 	Yonghong Song <yonghong.song@linux.dev>,
 	Zygmunt Krynicki <zygmunt.krynicki@canonical.com>
-Subject: [RFC PATCH v9 19/29] fork: Support CLONE_INTO_NSEXEC in clone3()
-Date: Tue,  1 Dec 2026 05:09:51 +0200
-Message-ID: <20261201031002.593830-20-jarkko@kernel.org>
+Subject: [RFC PATCH v9 20/29] fs: Support FSCONFIG_SET_NSEXEC in fsconfig()
+Date: Tue,  1 Dec 2026 05:09:52 +0200
+Message-ID: <20261201031002.593830-21-jarkko@kernel.org>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <20261201031002.593830-1-jarkko@kernel.org>
 References: <20261201031002.593830-1-jarkko@kernel.org>
@@ -134,715 +134,643 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Multithreaded userspace daemons cannot call setns(CLONE_NEWUSER) or
-safely mutate process-wide filesystem state in place before spawning a
-child into a target namespace set.
+fsopen() and fsmount() gate on CAP_SYS_ADMIN in the caller's current
+mount namespace and initialize filesystem contexts from current's user
+and network namespaces, preventing an unprivileged external manager from
+creating superblocks and detached mounts for an unentered nsexec.
 
-Add CLONE_INTO_NSEXEC and struct clone_args.nsexec
-(CLONE_ARGS_SIZE_VER3) to spawn a child process directly into an nsexec
-whose root mount has been installed. Transition the nsexec from
-NSEXEC_INIT through NSEXEC_FORKING to NSEXEC_RUNNING for the first
-process so it becomes PID 1, serialize concurrent entrants on waitq
-until bootstrap resolves, and admit subsequent callers into the running
-PID namespace until teardown begins.
-
-Derive child credentials from current, require CAP_SYS_ADMIN and
-CAP_SYS_CHROOT in the target user namespace and an ancestor active PID
-namespace, preserve caller umask, reset dumpability when exec_state
-originates outside the target user namespace, commit time namespace vvar
-mappings after copy_process() succeeds, and look up the live mount
-namespace root. Restrict companion flags to CLONE_VFORK, CLONE_PIDFD,
-CLONE_PIDFD_AUTOKILL, CLONE_AUTOREAP, CLONE_CLEAR_SIGHAND,
-CLONE_INTO_CGROUP, and CLONE_NNP.
+Add FSCONFIG_SET_NSEXEC and the ->set_nsexec() fs_context operation
+so callers holding CAP_SYS_ADMIN in the target nsexec's user namespace
+can bind a newly opened fs_context to that nsexec once before offering
+parameters. Gate nsexec context binding on explicit FS_NSEXEC_MOUNT
+opt-in (or FS_USERNS_DELEGATABLE), mark tmpfs, ramfs, and devpts with
+FS_NSEXEC_MOUNT, refresh fc->cred when FSCONFIG_SET_NSEXEC
+authorizes and initializes the context, and keep devpts pty_reserve
+restricted to host mounts.
 
 Co-developed-by: David Howells <dhowells@redhat.com>
 Signed-off-by: David Howells <dhowells@redhat.com>
 Signed-off-by: Jarkko Sakkinen <jarkko@kernel.org>
 ---
- include/linux/cred.h       |   4 +-
- include/linux/nsexec.h     |  15 +++
- include/linux/nsproxy.h    |   4 +-
- include/linux/sched/task.h |   6 ++
- include/uapi/linux/sched.h |   5 +
- kernel/cred.c              |  20 +++-
- kernel/fork.c              |  83 ++++++++++++++--
- kernel/nsexec.c            | 188 ++++++++++++++++++++++++++++++++++++-
- kernel/nsproxy.c           |   9 +-
- 9 files changed, 318 insertions(+), 16 deletions(-)
+ Documentation/filesystems/mount_api.rst |  35 ++++++-
+ fs/devpts/inode.c                       |   8 +-
+ fs/filesystems.c                        |  15 +++
+ fs/fs_context.c                         |  21 +++-
+ fs/fsopen.c                             | 131 ++++++++++++++++++++++--
+ fs/internal.h                           |   6 ++
+ fs/namespace.c                          |  18 +++-
+ fs/ramfs/inode.c                        |   2 +-
+ include/linux/fs.h                      |   1 +
+ include/linux/fs_context.h              |   6 ++
+ include/uapi/linux/mount.h              |   1 +
+ mm/shmem.c                              |   5 +-
+ 12 files changed, 230 insertions(+), 19 deletions(-)
 
-diff --git a/include/linux/cred.h b/include/linux/cred.h
-index 49c26af37349..f7e2f6f25a94 100644
---- a/include/linux/cred.h
-+++ b/include/linux/cred.h
-@@ -19,6 +19,7 @@
- 
- struct cred;
- struct inode;
-+struct nsexec;
- 
- extern struct task_struct init_task;
- 
-@@ -152,7 +153,8 @@ struct cred {
- 
- extern void __put_cred(struct cred *);
- extern void exit_creds(struct task_struct *);
--extern int copy_creds(struct task_struct *, u64);
-+int copy_creds(struct task_struct *tsk, u64 clone_flags,
-+	       struct nsexec *nsexec);
- extern const struct cred *get_task_cred(struct task_struct *);
- extern struct cred *cred_alloc_blank(void);
- extern struct cred *prepare_creds(void);
-diff --git a/include/linux/nsexec.h b/include/linux/nsexec.h
-index 6eee61c30f3c..5e1d40e51205 100644
---- a/include/linux/nsexec.h
-+++ b/include/linux/nsexec.h
-@@ -16,6 +16,7 @@
- #define NSEXEC_ALL_FLAGS	NSEXEC_AUTOKILL
- 
- struct file;
-+struct kernel_clone_args;
- struct nsproxy;
- struct pid;
- struct pid_namespace;
-@@ -82,6 +83,9 @@ long nsexec_waitid(int upid, struct waitid_info *infop, int options,
- 		    struct rusage *ru);
- int nsexec_send_signal(struct file *file, int sig,
- 			struct siginfo __user *info, unsigned int flags);
-+int nsexec_prepare_fork(struct kernel_clone_args *args);
-+int nsexec_finish_fork(struct kernel_clone_args *args,
-+			struct task_struct *p);
- #else
- static inline void nsexec_put(struct nsexec *c)
- {
-@@ -113,6 +117,17 @@ static inline int nsexec_send_signal(struct file *file, int sig,
- {
- 	return -EBADF;
- }
-+
-+static inline int nsexec_prepare_fork(struct kernel_clone_args *args)
-+{
-+	return -EINVAL;
-+}
-+
-+static inline int nsexec_finish_fork(struct kernel_clone_args *args,
-+				      struct task_struct *p)
-+{
-+	return 0;
-+}
- #endif /* CONFIG_NSEXEC */
- 
- #endif /* _LINUX_NSEXEC_H */
-diff --git a/include/linux/nsproxy.h b/include/linux/nsproxy.h
-index d611c40cb4ce..46c83d2d5deb 100644
---- a/include/linux/nsproxy.h
-+++ b/include/linux/nsproxy.h
-@@ -12,6 +12,7 @@ struct ipc_namespace;
- struct pid_namespace;
- struct cgroup_namespace;
- struct fs_struct;
-+struct nsexec;
- struct user_namespace;
- 
- /*
-@@ -96,7 +97,8 @@ static inline struct cred *nsset_cred(struct nsset *set)
- struct nsproxy *create_new_namespaces(u64 flags, struct task_struct *tsk,
- 				      struct user_namespace *user_ns,
- 				      struct fs_struct *new_fs);
--int copy_namespaces(u64 flags, struct task_struct *tsk);
-+int copy_namespaces(u64 flags, struct task_struct *tsk,
-+		    struct nsexec *nsexec);
- void switch_cred_namespaces(const struct cred *old, const struct cred *new);
- void exit_nsproxy_namespaces(struct task_struct *tsk);
- void get_cred_namespaces(struct task_struct *tsk);
-diff --git a/include/linux/sched/task.h b/include/linux/sched/task.h
-index 90ed5bc3c7af..2053ceb91fa6 100644
---- a/include/linux/sched/task.h
-+++ b/include/linux/sched/task.h
-@@ -16,6 +16,8 @@ struct task_struct;
- struct rusage;
- union thread_union;
- struct css_set;
-+struct file;
-+struct nsexec;
- 
- /* All the bits taken by the old clone syscall. */
- #define CLONE_LEGACY_FLAGS 0xffffffffULL
-@@ -39,11 +41,15 @@ struct kernel_clone_args {
- 	/* Number of elements in *set_tid */
- 	size_t set_tid_size;
- 	int cgroup;
-+	int nsexec_fd;
- 	int idle;
- 	int (*fn)(void *);
- 	void *fn_arg;
- 	struct cgroup *cgrp;
- 	struct css_set *cset;
-+	struct file *nsexec_file;
-+	struct nsexec *nsexec;
-+	bool nsexec_bootstrapping;
- 	unsigned int kill_seq;
- };
- 
-diff --git a/include/uapi/linux/sched.h b/include/uapi/linux/sched.h
-index 19ffeba89428..2703c53fbdc0 100644
---- a/include/uapi/linux/sched.h
-+++ b/include/uapi/linux/sched.h
-@@ -40,6 +40,7 @@
- #define CLONE_NNP		(1ULL << 35) /* Set no_new_privs on child. */
- #define CLONE_PIDFD_AUTOKILL	(1ULL << 36) /* Kill child when clone pidfd closes. */
- #define CLONE_EMPTY_MNTNS	(1ULL << 37) /* Create an empty mount namespace. */
-+#define CLONE_INTO_NSEXEC	(1ULL << 38) /* Clone into an nsexec. */
- 
- /*
-  * cloning flags intersect with CSIGNAL so can be used with unshare and clone3
-@@ -94,6 +95,8 @@
-  *                kernel's limit of nested PID namespaces.
-  * @cgroup:       If CLONE_INTO_CGROUP is specified set this to
-  *                a file descriptor for the cgroup.
-+ * @nsexec:       If CLONE_INTO_NSEXEC is specified set this to
-+ *                a file descriptor for the nsexec.
-  *
-  * The structure is versioned by size and thus extensible.
-  * New struct members must go at the end of the struct and
-@@ -111,12 +114,14 @@ struct clone_args {
- 	__aligned_u64 set_tid;
- 	__aligned_u64 set_tid_size;
- 	__aligned_u64 cgroup;
-+	__aligned_u64 nsexec;
- };
- #endif
- 
- #define CLONE_ARGS_SIZE_VER0 64 /* sizeof first published struct */
- #define CLONE_ARGS_SIZE_VER1 80 /* sizeof second published struct */
- #define CLONE_ARGS_SIZE_VER2 88 /* sizeof third published struct */
-+#define CLONE_ARGS_SIZE_VER3 96 /* sizeof fourth published struct */
- 
- /*
-  * Scheduling policies
-diff --git a/kernel/cred.c b/kernel/cred.c
-index d01df40a9a38..09128a4846df 100644
---- a/kernel/cred.c
-+++ b/kernel/cred.c
-@@ -12,13 +12,16 @@
- #include <linux/slab.h>
- #include <linux/sched.h>
- #include <linux/sched/coredump.h>
-+#include <linux/sched/exec_state.h>
- #include <linux/key.h>
- #include <linux/keyctl.h>
- #include <linux/init_task.h>
-+#include <linux/nsexec.h>
- #include <linux/security.h>
- #include <linux/binfmts.h>
- #include <linux/cn_proc.h>
- #include <linux/uidgid.h>
-+#include <linux/user_namespace.h>
- 
- #if 0
- #define kdebug(FMT, ...)						\
-@@ -260,7 +263,8 @@ struct cred *prepare_exec_creds(void)
-  * The new process gets the current process's subjective credentials as its
-  * objective and subjective credentials
-  */
--int copy_creds(struct task_struct *p, u64 clone_flags)
-+int copy_creds(struct task_struct *p, u64 clone_flags,
-+	       struct nsexec *nsexec)
- {
- 	struct cred *new;
- 	int ret;
-@@ -287,6 +291,20 @@ int copy_creds(struct task_struct *p, u64 clone_flags)
- 	if (!new)
- 		return -ENOMEM;
- 
-+	if (nsexec) {
-+		struct task_exec_state *exec_state;
-+
-+		if (new->user_ns != nsexec->user_ns) {
-+			ret = install_user_ns_cred(new, nsexec->user_ns);
-+			if (ret < 0)
-+				goto error_put;
-+		}
-+		exec_state = rcu_dereference_protected(p->exec_state, true);
-+		if (exec_state->user_ns != nsexec->user_ns)
-+			WRITE_ONCE(exec_state->dumpable,
-+				   READ_ONCE(suid_dumpable));
-+	}
-+
- 	if (clone_flags & CLONE_NEWUSER) {
- 		ret = create_user_ns(new);
- 		if (ret < 0)
-diff --git a/kernel/fork.c b/kernel/fork.c
-index 83c2f87aaf75..01e55d094ff6 100644
---- a/kernel/fork.c
-+++ b/kernel/fork.c
-@@ -65,6 +65,7 @@
- #include <linux/rcupdate.h>
- #include <linux/ptrace.h>
- #include <linux/mount.h>
-+#include <linux/mnt_namespace.h>
- #include <linux/audit.h>
- #include <linux/memcontrol.h>
- #include <linux/ftrace.h>
-@@ -1616,7 +1617,7 @@ static int copy_exec_state(u64 clone_flags, struct task_struct *tsk)
- 	struct task_exec_state *exec_state;
- 
- 	/* CLONE_VM siblings refcount-share the parent's exec_state. */
--	if (clone_flags & CLONE_VM) {
-+	if ((clone_flags & (CLONE_VM | CLONE_INTO_NSEXEC)) == CLONE_VM) {
- 		exec_state = rcu_dereference_protected(current->exec_state, true);
- 		refcount_inc(&exec_state->count);
- 		rcu_assign_pointer(tsk->exec_state, exec_state);
-@@ -1633,7 +1634,7 @@ enum copy_fs_flags_t {
- };
- 
- static int copy_fs(u64 clone_flags, struct task_struct *tsk,
--		   enum copy_fs_flags_t flags)
-+		   enum copy_fs_flags_t flags, struct nsexec *nsexec)
- {
- 	struct fs_struct *fs;
- 
-@@ -1649,7 +1650,7 @@ static int copy_fs(u64 clone_flags, struct task_struct *tsk,
- 		if (current->nsproxy->mnt_ns != &init_mnt_ns)
- 			return -EINVAL;
- 		fs = userspace_init_fs;
--	} else if (flags & COPY_FS_IDLE) {
-+	} else if (flags & COPY_FS_IDLE || nsexec) {
- 		fs = &init_fs;
- 	} else {
- 		fs = current->fs;
-@@ -1671,6 +1672,21 @@ static int copy_fs(u64 clone_flags, struct task_struct *tsk,
- 	tsk->real_fs = tsk->fs = copy_fs_struct(fs);
- 	if (!tsk->fs)
- 		return -ENOMEM;
-+	if (nsexec) {
-+		struct path root __free(path_put) = {};
-+		int err;
-+
-+		err = mnt_ns_get_root(nsexec->ns->mnt_ns, &root);
-+		if (err) {
-+			free_fs_struct(tsk->fs);
-+			tsk->real_fs = NULL;
-+			tsk->fs = NULL;
-+			return err;
-+		}
-+		tsk->fs->umask = READ_ONCE(current->fs->umask);
-+		set_fs_root(tsk->fs, &root);
-+		set_fs_pwd(tsk->fs, &root);
-+	}
- 	return 0;
- }
- 
-@@ -2019,6 +2035,17 @@ static bool need_futex_hash_allocate_default(u64 clone_flags)
- 	return clone_flags & CLONE_VM;
- }
- 
-+static bool pid_ns_is_adding(const struct pid *pid)
-+{
-+	int i;
-+
-+	for (i = pid->level; i >= 0; i--) {
-+		if (unlikely(!(pid->numbers[i].ns->pid_allocated & PIDNS_ADDING)))
-+			return false;
-+	}
-+	return true;
-+}
-+
- /*
-  * This creates a new process as a copy of the old one,
-  * but does not actually start it yet.
-@@ -2186,7 +2213,7 @@ __latent_entropy struct task_struct *copy_process(
- #ifdef CONFIG_PROVE_LOCKING
- 	DEBUG_LOCKS_WARN_ON(!p->softirqs_enabled);
- #endif
--	retval = copy_creds(p, clone_flags);
-+	retval = copy_creds(p, clone_flags, args->nsexec);
- 	if (retval < 0)
- 		goto bad_fork_free;
- 
-@@ -2317,7 +2344,7 @@ __latent_entropy struct task_struct *copy_process(
- 		goto bad_fork_cleanup_semundo;
- 	retval = copy_fs(clone_flags, p,
- 			 (args->umh ? COPY_FS_UMH : 0) |
--			 (args->idle ? COPY_FS_IDLE : 0));
-+			 (args->idle ? COPY_FS_IDLE : 0), args->nsexec);
- 	if (retval)
- 		goto bad_fork_cleanup_semundo;
- 	retval = copy_sighand(clone_flags, p);
-@@ -2329,7 +2356,7 @@ __latent_entropy struct task_struct *copy_process(
- 	retval = copy_mm(clone_flags, p);
- 	if (retval)
- 		goto bad_fork_cleanup_signal;
--	retval = copy_namespaces(clone_flags, p);
-+	retval = copy_namespaces(clone_flags, p, args->nsexec);
- 	if (retval)
- 		goto bad_fork_cleanup_mm;
- 	retval = copy_io(clone_flags, p);
-@@ -2505,11 +2532,16 @@ __latent_entropy struct task_struct *copy_process(
- 	 * child missed SIGKILL.  If current is not in the same namespace,
- 	 * we can't rely on fatal_signal_pending() below.
- 	 */
--	if (unlikely(!(ns_of_pid(pid)->pid_allocated & PIDNS_ADDING))) {
-+	if (unlikely(!pid_ns_is_adding(pid))) {
- 		retval = -ENOMEM;
- 		goto bad_fork_core_free;
- 	}
- 
-+	if (unlikely(args->nsexec_bootstrapping && !is_child_reaper(pid))) {
-+		retval = -EBUSY;
-+		goto bad_fork_core_free;
-+	}
-+
- 	/* Let kill terminate clone/fork in the middle */
- 	if (fatal_signal_pending(current)) {
- 		retval = -EINTR;
-@@ -2586,7 +2618,7 @@ __latent_entropy struct task_struct *copy_process(
- 	write_unlock_irq(&tasklist_lock);
- 
- 	if (likely(p->pid) && thread_group_leader(p))
--		nsexec_copy(pid, NULL);
-+		nsexec_copy(pid, args->nsexec);
- 
- 	if (pidfile)
- 		fd_install(pidfd, pidfile);
-@@ -2792,6 +2824,13 @@ pid_t kernel_clone(struct kernel_clone_args *args)
- 	if (!valid_signal(args->exit_signal))
- 		return -EINVAL;
- 
-+	if (unlikely(clone_flags & CLONE_INTO_NSEXEC)) {
-+		int err = nsexec_prepare_fork(args);
-+
-+		if (err)
-+			return err;
-+	}
-+
- 	/*
- 	 * Determine whether and which event to report to ptracer.  When
- 	 * called from kernel_thread or CLONE_UNTRACED is explicitly
-@@ -2813,6 +2852,13 @@ pid_t kernel_clone(struct kernel_clone_args *args)
- 	p = copy_process(NULL, trace, NUMA_NO_NODE, args);
- 	add_latent_entropy();
- 
-+	if (unlikely(clone_flags & CLONE_INTO_NSEXEC)) {
-+		int err = nsexec_finish_fork(args, p);
-+
-+		if (err)
-+			return err;
-+	}
-+
- 	if (IS_ERR(p))
- 		return PTR_ERR(p);
- 
-@@ -2970,7 +3016,9 @@ static noinline int copy_clone_args_from_user(struct kernel_clone_args *kargs,
- 		     CLONE_ARGS_SIZE_VER1);
- 	BUILD_BUG_ON(offsetofend(struct clone_args, cgroup) !=
- 		     CLONE_ARGS_SIZE_VER2);
--	BUILD_BUG_ON(sizeof(struct clone_args) != CLONE_ARGS_SIZE_VER2);
-+	BUILD_BUG_ON(offsetofend(struct clone_args, nsexec) !=
-+		     CLONE_ARGS_SIZE_VER3);
-+	BUILD_BUG_ON(sizeof(struct clone_args) != CLONE_ARGS_SIZE_VER3);
- 
- 	if (unlikely(usize > PAGE_SIZE))
- 		return -E2BIG;
-@@ -3000,6 +3048,10 @@ static noinline int copy_clone_args_from_user(struct kernel_clone_args *kargs,
- 	    (args.cgroup > INT_MAX || usize < CLONE_ARGS_SIZE_VER2))
- 		return -EINVAL;
- 
-+	if ((args.flags & CLONE_INTO_NSEXEC) &&
-+	    (args.nsexec > INT_MAX || usize < CLONE_ARGS_SIZE_VER3))
-+		return -EINVAL;
-+
- 	*kargs = (struct kernel_clone_args){
- 		.flags		= args.flags,
- 		.pidfd		= u64_to_user_ptr(args.pidfd),
-@@ -3011,6 +3063,7 @@ static noinline int copy_clone_args_from_user(struct kernel_clone_args *kargs,
- 		.tls		= args.tls,
- 		.set_tid_size	= args.set_tid_size,
- 		.cgroup		= args.cgroup,
-+		.nsexec_fd	= args.nsexec,
+diff --git a/Documentation/filesystems/mount_api.rst b/Documentation/filesystems/mount_api.rst
+index e8b94357b4df..a4e9cfd13955 100644
+--- a/Documentation/filesystems/mount_api.rst
++++ b/Documentation/filesystems/mount_api.rst
+@@ -80,6 +80,7 @@ context.  This is represented by the fs_context structure::
+ 		unsigned int		sb_flags_mask;
+ 		unsigned int		s_iflags;
+ 		enum fs_context_purpose	purpose:8;
++		bool			nsexec_bound:1;
+ 		...
  	};
  
- 	if (args.set_tid &&
-@@ -3051,13 +3104,19 @@ static inline bool clone3_stack_valid(struct kernel_clone_args *kargs)
- 	return true;
- }
+@@ -123,7 +124,8 @@ The fs_context fields are as follows:
+      There are a subset of the namespaces in use by the invoking process.  They
+      retain references on each namespace.  The subscribed namespaces may be
+      replaced by the filesystem to reflect other sources, such as the parent
+-     mount superblock on an automount.
++     mount superblock on an automount, or to the target nsexec's
++     namespaces when bound via FSCONFIG_SET_NSEXEC.
  
-+#define CLONE_INTO_NSEXEC_FLAGS \
-+	(CLONE_INTO_NSEXEC | CLONE_VFORK | CLONE_PIDFD | \
-+	 CLONE_CLEAR_SIGHAND | CLONE_INTO_CGROUP | CLONE_AUTOREAP | \
-+	 CLONE_NNP | CLONE_PIDFD_AUTOKILL)
+    * ::
+ 
+@@ -186,6 +188,15 @@ The fs_context fields are as follows:
+ 	FS_CONTEXT_FOR_RECONFIGURE	Change an existing mount
+ 	==========================	======================================
+ 
++   * ::
 +
- static bool clone3_args_valid(struct kernel_clone_args *kargs)
- {
- 	/* Verify that no unknown flags are passed along. */
- 	if (kargs->flags &
- 	    ~(CLONE_LEGACY_FLAGS | CLONE_CLEAR_SIGHAND |
- 	      CLONE_INTO_CGROUP | CLONE_AUTOREAP | CLONE_NNP |
--	      CLONE_PIDFD_AUTOKILL | CLONE_EMPTY_MNTNS))
-+	      CLONE_PIDFD_AUTOKILL | CLONE_EMPTY_MNTNS |
-+	      CLONE_INTO_NSEXEC))
- 		return false;
- 
- 	/*
-@@ -3075,6 +3134,10 @@ static bool clone3_args_valid(struct kernel_clone_args *kargs)
- 	    kargs->exit_signal)
- 		return false;
- 
-+	if ((kargs->flags & CLONE_INTO_NSEXEC) &&
-+	    (kargs->flags & ~CLONE_INTO_NSEXEC_FLAGS))
-+		return false;
++       bool nsexec_bound:1
 +
- 	if (!clone3_stack_valid(kargs))
- 		return false;
++     Set when the filesystem context has been bound to a target nsexec via
++     FSCONFIG_SET_NSEXEC.  Filesystems may inspect this flag (for example in
++     ->init_fs_context() or ->parse_param()) to distinguish nsexec-delegated
++     mounts from host mounts.
++
+ The mount context is created by calling vfs_new_fs_context() or
+ vfs_dup_fs_context() and is destroyed with put_fs_context().  Note that the
+ structure is not refcounted.
+@@ -214,6 +225,8 @@ The filesystem context points to a table of operations::
+ 		int (*parse_param)(struct fs_context *fc,
+ 				   struct fs_parameter *param);
+ 		int (*parse_monolithic)(struct fs_context *fc, void *data);
++		int (*set_nsexec)(struct fs_context *fc,
++				   struct nsexec *nsexec);
+ 		int (*get_tree)(struct fs_context *fc);
+ 		int (*reconfigure)(struct fs_context *fc);
+ 	};
+@@ -272,6 +285,26 @@ manage the filesystem context.  They are as follows:
+      finds it's the standard key-val list then it may pass it off to
+      generic_parse_monolithic().
  
-diff --git a/kernel/nsexec.c b/kernel/nsexec.c
-index 895cc8c3429d..761f994977c1 100644
---- a/kernel/nsexec.c
-+++ b/kernel/nsexec.c
++   * ::
++
++	int (*set_nsexec)(struct fs_context *fc,
++			   struct nsexec *nsexec);
++
++     Called by FSCONFIG_SET_NSEXEC after updating fc->user_ns, fc->net_ns,
++     and fc->cred, setting fc->nsexec_bound, and re-running
++     ->init_fs_context().  Filesystems opting into FS_NSEXEC_MOUNT (or
++     FS_USERNS_DELEGATABLE) that capture additional namespaces from current in
++     ->init_fs_context() (such as PID or IPC namespaces) can implement this
++     operation to rebind their private context to the target nsexec's
++     namespaces.  It may update fc->user_ns (for example to a shared
++     namespace's owning user namespace), in which case the caller must hold
++     CAP_SYS_ADMIN in fc->user_ns or the bind fails with -EPERM.  When
++     ->set_nsexec is NULL, fc->user_ns must equal nsexec->user_ns after
++     ->init_fs_context() or the bind fails with -EOPNOTSUPP.
++
++     On success it should return 0.  In the case of an error, it should return
++     a negative error code and the context transitions to FS_CONTEXT_FAILED.
++
+    * ::
+ 
+ 	int (*get_tree)(struct fs_context *fc);
+diff --git a/fs/devpts/inode.c b/fs/devpts/inode.c
+index bd1e8eb26edb..aa3c454ee2bf 100644
+--- a/fs/devpts/inode.c
++++ b/fs/devpts/inode.c
+@@ -231,10 +231,14 @@ static int devpts_parse_param(struct fs_context *fc, struct fs_parameter *param)
+ 
+ 	switch (opt) {
+ 	case Opt_uid:
++		if (!kuid_has_mapping(fc->user_ns, result.uid))
++			return invalf(fc, "Invalid uid");
+ 		opts->uid = result.uid;
+ 		opts->setuid = 1;
+ 		break;
+ 	case Opt_gid:
++		if (!kgid_has_mapping(fc->user_ns, result.gid))
++			return invalf(fc, "Invalid gid");
+ 		opts->gid = result.gid;
+ 		opts->setgid = 1;
+ 		break;
+@@ -434,6 +438,8 @@ static int devpts_init_fs_context(struct fs_context *fc)
+ 	fsi->mount_opts.max     = NR_UNIX98_PTY_MAX;
+ 
+ 	if (fc->purpose == FS_CONTEXT_FOR_MOUNT &&
++	    !fc->nsexec_bound &&
++	    fc->user_ns == &init_user_ns &&
+ 	    current->nsproxy->mnt_ns == init_task.nsproxy->mnt_ns)
+ 		fsi->mount_opts.reserve = true;
+ 
+@@ -457,7 +463,7 @@ static struct file_system_type devpts_fs_type = {
+ 	.init_fs_context = devpts_init_fs_context,
+ 	.parameters	= devpts_param_specs,
+ 	.kill_sb	= devpts_kill_sb,
+-	.fs_flags	= FS_USERNS_MOUNT,
++	.fs_flags	= FS_USERNS_MOUNT | FS_NSEXEC_MOUNT,
+ };
+ 
+ /*
+diff --git a/fs/filesystems.c b/fs/filesystems.c
+index 3083d904df9b..9429844bf6bf 100644
+--- a/fs/filesystems.c
++++ b/fs/filesystems.c
 @@ -18,6 +18,7 @@
- #include <linux/file.h>
- #include <linux/freezer.h>
- #include <linux/fs.h>
-+#include <linux/fs_struct.h>
- #include <linux/anon_inodes.h>
- #include <linux/nsexec.h>
- #include <linux/sched/signal.h>
-@@ -131,6 +132,12 @@ static long nsexec_get_nsfd(struct nsexec *nsexec, unsigned long nstype)
- 	return open_namespace(ns);
+ #include <linux/uaccess.h>
+ #include <linux/fs_parser.h>
+ #include <linux/rculist.h>
++#include "internal.h"
+ 
+ /*
+  * Read-mostly filesystem drivers list.
+@@ -390,6 +391,20 @@ static struct file_system_type *__get_fs_type(const char *name, int len)
+ 	return fs;
  }
  
-+static bool nsexec_may_use_ns(struct ns_common *ns)
++struct file_system_type *get_fs_type_noload(const char *name)
 +{
-+	return is_current_namespace(ns) ||
-+	       ns_capable(ns->ops->owner(ns), CAP_SYS_ADMIN);
-+}
++	struct file_system_type *fs;
++	const char *dot = strchr(name, '.');
++	int len = dot ? dot - name : strlen(name);
 +
- static long nsexec_share_nsfd(struct nsexec *c, unsigned long arg)
- {
- 	struct ns_common *old_time_children = NULL;
-@@ -163,8 +170,7 @@ static long nsexec_share_nsfd(struct nsexec *c, unsigned long arg)
- 
- 	if (!ns_capable(c->user_ns, CAP_SYS_ADMIN))
- 		return -EPERM;
--	if (!is_current_namespace(ns) &&
--	    !ns_capable(ns->ops->owner(ns), CAP_SYS_ADMIN))
-+	if (!nsexec_may_use_ns(ns))
- 		return -EPERM;
- 
- 	scoped_guard(spinlock, &c->lock) {
-@@ -549,3 +555,181 @@ SYSCALL_DEFINE1(nsexec_open, unsigned int, flags)
- 
- 	return fd;
- }
-+
-+/**
-+ * DOC: CLONE_INTO_NSEXEC
-+ *
-+ * Passing ``CLONE_INTO_NSEXEC`` in ``struct clone_args.flags`` (with
-+ * ``size >= CLONE_ARGS_SIZE_VER3``) spawns the child into the nsexec identified
-+ * by ``struct clone_args.nsexec`` once ``"/"`` is mounted in its mount
-+ * namespace. The first caller bootstraps PID 1 while concurrent bootstrap
-+ * callers wait killably; subsequent callers join the running PID namespace
-+ * until teardown begins.
-+ *
-+ * Requires ``CAP_SYS_ADMIN`` and ``CAP_SYS_CHROOT`` in the target user
-+ * namespace (plus ``CAP_SYS_CHROOT`` in the caller's user namespace when
-+ * chrooted), membership or ``CAP_SYS_ADMIN`` in the owning user namespace of
-+ * any shared namespaces, and an ancestor active PID namespace. May be combined
-+ * with ``CLONE_VFORK``, ``CLONE_PIDFD``, ``CLONE_PIDFD_AUTOKILL``,
-+ * ``CLONE_AUTOREAP``, ``CLONE_CLEAR_SIGHAND``, ``CLONE_INTO_CGROUP``, and
-+ * ``CLONE_NNP``.
-+ *
-+ * When ``current`` is outside the nsexec's user namespace, the child's
-+ * credentials are copied from ``current`` and installed into the nsexec's
-+ * user namespace with capabilities recomputed as in ``setns(CLONE_NEWUSER)``,
-+ * retaining ``current``'s kernel UID, GID, and supplementary groups as mapped
-+ * there.
-+ *
-+ * ``CLONE_VM``, ``CLONE_FILES``, ``CLONE_FS``, and ``CLONE_SIGHAND`` are
-+ * rejected so the child never shares mutable task state with the caller.
-+ * Whenever the caller's ``exec_state`` originates outside the nsexec's user
-+ * namespace, the child keeps ``exec_state->user_ns`` in that outer user
-+ * namespace and resets dumpability to ``suid_dumpable``; until ``execve()``,
-+ * ``ptrace_may_access()`` checks ``CAP_SYS_PTRACE`` against the outer user
-+ * namespace, preventing processes already running inside the nsexec from
-+ * tracing the child or accessing ``/proc/<pid>/{exe,mem,fd}``.
-+ */
-+static bool nsexec_pidns_alive(struct pid_namespace *pid_ns)
-+{
-+	for (; pid_ns != &init_pid_ns; pid_ns = pid_ns->parent) {
-+		if (!(READ_ONCE(pid_ns->pid_allocated) & PIDNS_ADDING))
-+			return false;
++	fs = __get_fs_type(name, len);
++	if (dot && fs && !(fs->fs_flags & FS_HAS_SUBTYPE)) {
++		put_filesystem(fs);
++		fs = NULL;
 +	}
-+	return true;
++	return fs;
 +}
 +
-+static int nsexec_check_namespaces(struct nsexec *nsexec)
-+{
-+	struct nsproxy *ns = nsexec->ns;
+ struct file_system_type *get_fs_type(const char *name)
+ {
+ 	struct file_system_type *fs;
+diff --git a/fs/fs_context.c b/fs/fs_context.c
+index a50584df97be..cd004750b99c 100644
+--- a/fs/fs_context.c
++++ b/fs/fs_context.c
+@@ -249,6 +249,7 @@ EXPORT_SYMBOL(generic_parse_monolithic);
+  * @sb_flags: Filesystem/superblock flags (SB_*)
+  * @sb_flags_mask: Applicable members of @sb_flags
+  * @purpose: The purpose that this configuration shall be used for.
++ * @init: Whether to initialise the filesystem context immediately.
+  *
+  * Open a filesystem and create a mount context.  The mount context is
+  * initialised with the supplied flags and, if a submount/automount from
+@@ -259,7 +260,8 @@ static struct fs_context *alloc_fs_context(struct file_system_type *fs_type,
+ 				      struct dentry *reference,
+ 				      unsigned int sb_flags,
+ 				      unsigned int sb_flags_mask,
+-				      enum fs_context_purpose purpose)
++				      enum fs_context_purpose purpose,
++				      bool init)
+ {
+ 	struct fs_context *fc;
+ 	int ret = -ENOMEM;
+@@ -292,6 +294,9 @@ static struct fs_context *alloc_fs_context(struct file_system_type *fs_type,
+ 		break;
+ 	}
+ 
++	if (!init)
++		return fc;
 +
-+	if (!nsexec_may_use_ns(to_ns_common(ns->cgroup_ns)) ||
-+	    !nsexec_may_use_ns(to_ns_common(ns->ipc_ns)) ||
-+	    !nsexec_may_use_ns(to_ns_common(ns->uts_ns)) ||
-+	    !nsexec_may_use_ns(to_ns_common(ns->net_ns)))
-+		return -EPERM;
-+#ifdef CONFIG_TIME_NS
-+	if (!nsexec_may_use_ns(to_ns_common(ns->time_ns)))
-+		return -EPERM;
-+#endif
-+	return 0;
+ 	ret = fc->fs_type->init_fs_context(fc);
+ 	if (ret < 0)
+ 		goto err_fc;
+@@ -307,10 +312,16 @@ struct fs_context *fs_context_for_mount(struct file_system_type *fs_type,
+ 					unsigned int sb_flags)
+ {
+ 	return alloc_fs_context(fs_type, NULL, sb_flags, 0,
+-					FS_CONTEXT_FOR_MOUNT);
++				FS_CONTEXT_FOR_MOUNT, true);
+ }
+ EXPORT_SYMBOL(fs_context_for_mount);
+ 
++struct fs_context *fs_context_for_unpriv_mount(struct file_system_type *fs_type)
++{
++	return alloc_fs_context(fs_type, NULL, 0, 0,
++				FS_CONTEXT_FOR_MOUNT, false);
 +}
 +
-+int nsexec_prepare_fork(struct kernel_clone_args *args)
+ struct fs_context *fs_context_for_reconfigure(struct dentry *dentry,
+ 					unsigned int sb_flags,
+ 					unsigned int sb_flags_mask)
+@@ -320,7 +331,8 @@ struct fs_context *fs_context_for_reconfigure(struct dentry *dentry,
+ 		return ERR_PTR(-EINVAL);
+ 
+ 	return alloc_fs_context(dentry->d_sb->s_type, dentry, sb_flags,
+-				sb_flags_mask, FS_CONTEXT_FOR_RECONFIGURE);
++				sb_flags_mask, FS_CONTEXT_FOR_RECONFIGURE,
++				true);
+ }
+ 
+ /**
+@@ -337,7 +349,8 @@ struct fs_context *fs_context_for_submount(struct file_system_type *type,
+ 	struct fs_context *fc;
+ 	int ret;
+ 
+-	fc = alloc_fs_context(type, reference, 0, 0, FS_CONTEXT_FOR_SUBMOUNT);
++	fc = alloc_fs_context(type, reference, 0, 0, FS_CONTEXT_FOR_SUBMOUNT,
++			      true);
+ 	if (IS_ERR(fc))
+ 		return fc;
+ 
+diff --git a/fs/fsopen.c b/fs/fsopen.c
+index 70024870fefa..04c3f16079ae 100644
+--- a/fs/fsopen.c
++++ b/fs/fsopen.c
+@@ -13,9 +13,14 @@
+ #include <linux/security.h>
+ #include <linux/anon_inodes.h>
+ #include <linux/namei.h>
++#include <linux/capability.h>
++#include <linux/nsexec.h>
++#include <linux/nsproxy.h>
++#include <linux/user_namespace.h>
+ #include <linux/file.h>
+ #include <uapi/linux/mount.h>
+ #include <linux/audit.h>
++#include <net/net_namespace.h>
+ #include "internal.h"
+ #include "mount.h"
+ 
+@@ -41,6 +46,84 @@ static inline const char *fetch_message_locked(struct fc_log *log, size_t len,
+ 	return p;
+ }
+ 
++/**
++ * DOC: FSCONFIG_SET_NSEXEC
++ *
++ * ``fsconfig(fsfd, FSCONFIG_SET_NSEXEC, NULL, NULL, nsexec_fd)`` binds a newly
++ * opened ``FS_NSEXEC_MOUNT`` or ``FS_USERNS_DELEGATABLE`` filesystem context
++ * to ``nsexec_fd`` once before parameters are supplied. Requires
++ * ``CAP_SYS_ADMIN`` in the nsexec's user namespace and binds the context to the
++ * nsexec's user, network, PID (``proc``), and IPC (``mqueue``) namespaces.
++ */
++static int fsconfig_set_nsexec(struct fs_context *fc, struct fs_parameter *param)
 +{
-+	struct file *file __free(fput) = fget(args->nsexec_fd);
-+	struct path root __free(path_put) = {};
-+	struct pid_namespace *pid_ns;
-+	bool bootstrapping = false;
-+	struct nsexec *nsexec;
++	struct user_namespace *user_ns;
++	struct net *net;
++	struct nsexec *c;
 +	int ret;
 +
-+	if (!file)
-+		return -EBADF;
-+	if (!nsexec_is_file(file))
++	if (!nsexec_is_file(param->file))
 +		return -EINVAL;
 +
-+	nsexec = file->private_data;
-+	if (!ns_capable(nsexec->user_ns, CAP_SYS_ADMIN) ||
-+	    !ns_capable(nsexec->user_ns, CAP_SYS_CHROOT))
++	c = param->file->private_data;
++	user_ns = c->user_ns;
++	if (!ns_capable(user_ns, CAP_SYS_ADMIN))
 +		return -EPERM;
-+	if (current_chrooted() && !ns_capable(current_user_ns(), CAP_SYS_CHROOT))
-+		return -EPERM;
++	if (!(fc->fs_type->fs_flags &
++	      (FS_NSEXEC_MOUNT | FS_USERNS_DELEGATABLE)))
++		return -EOPNOTSUPP;
 +
-+	pid_ns = nsexec->ns->pid_ns_for_children;
-+	if (!pidns_is_ancestor(pid_ns, task_active_pid_ns(current)))
-+		return -EXDEV;
++	if (fc->need_free && fc->ops && fc->ops->free)
++		fc->ops->free(fc);
++	fc->need_free = false;
++	fc->fs_private = NULL;
++	fc->s_fs_info = NULL;
++	fc->ops = NULL;
++	fc->sb_flags = 0;
++	fc->global = false;
++	security_free_mnt_opts(&fc->security);
 +
-+	ret = mnt_ns_get_root(nsexec->ns->mnt_ns, &root);
-+	if (ret)
++	scoped_guard(spinlock, &c->lock)
++		net = get_net(c->ns->net_ns);
++	put_cred(fc->cred);
++	fc->cred = get_current_cred();
++	put_net(fc->net_ns);
++	fc->net_ns = net;
++	put_user_ns(fc->user_ns);
++	fc->user_ns = get_user_ns(user_ns);
++
++	fc->nsexec_bound = true;
++	fc->nsexec_mnt_id = c->ns->mnt_ns->ns.ns_id;
++
++	ret = fc->fs_type->init_fs_context(fc);
++	if (ret < 0) {
++		fc->nsexec_bound = false;
++		fc->phase = FS_CONTEXT_FAILED;
 +		return ret;
++	}
++	fc->need_free = true;
 +
-+	for (;;) {
-+		bool wait = false;
-+
-+		scoped_guard(spinlock, &nsexec->lock) {
-+			switch (nsexec->state) {
-+			case NSEXEC_INIT:
-+				if (!nsexec_pidns_alive(pid_ns))
-+					return -ESRCH;
-+				if (READ_ONCE(pid_ns->child_reaper))
-+					return -EBUSY;
-+				WRITE_ONCE(nsexec->state, NSEXEC_FORKING);
-+				bootstrapping = true;
-+				break;
-+			case NSEXEC_FORKING:
-+				wait = true;
-+				break;
-+			case NSEXEC_RUNNING:
-+				if (!nsexec_pidns_alive(pid_ns))
-+					return -ESRCH;
-+				break;
-+			case NSEXEC_DEAD:
-+				return -ESRCH;
-+			}
-+		}
-+		if (!wait)
-+			break;
-+
-+		ret = wait_event_killable(nsexec->waitq,
-+					  READ_ONCE(nsexec->state) !=
-+					  NSEXEC_FORKING);
-+		if (ret)
++	if (fc->ops->set_nsexec) {
++		ret = fc->ops->set_nsexec(fc, c);
++		if (ret < 0) {
++			fc->nsexec_bound = false;
++			fc->phase = FS_CONTEXT_FAILED;
 +			return ret;
++		}
++		if (!ns_capable(fc->user_ns, CAP_SYS_ADMIN)) {
++			fc->nsexec_bound = false;
++			fc->phase = FS_CONTEXT_FAILED;
++			return -EPERM;
++		}
++	} else if (fc->user_ns != user_ns) {
++		fc->nsexec_bound = false;
++		fc->phase = FS_CONTEXT_FAILED;
++		return -EOPNOTSUPP;
 +	}
-+
-+	ret = nsexec_check_namespaces(nsexec);
-+	if (ret)
-+		goto err_forking;
-+
-+	args->nsexec_file = no_free_ptr(file);
-+	args->nsexec = nsexec;
-+	args->nsexec_bootstrapping = bootstrapping;
++	fc->phase = FS_CONTEXT_CREATE_PARAMS;
 +	return 0;
-+
-+err_forking:
-+	if (bootstrapping) {
-+		scoped_guard(spinlock, &nsexec->lock) {
-+			if (nsexec->state == NSEXEC_FORKING)
-+				WRITE_ONCE(nsexec->state, NSEXEC_INIT);
-+		}
-+		wake_up_all(&nsexec->waitq);
-+	}
-+	return ret;
 +}
 +
-+int nsexec_finish_fork(struct kernel_clone_args *args,
-+			struct task_struct *p)
-+{
-+	struct file *file __free(fput) = args->nsexec_file;
-+	struct nsexec *nsexec = args->nsexec;
-+	struct pid_namespace *pid_ns = nsexec->ns->pid_ns_for_children;
-+	int ret;
-+
-+	args->nsexec_file = NULL;
-+	args->nsexec = NULL;
-+	if (!IS_ERR(p)) {
-+		if (args->nsexec_bootstrapping)
-+			wake_up_all(&nsexec->waitq);
-+		if (current->nsproxy->time_ns != nsexec->ns->time_ns)
-+			timens_commit(p, nsexec->ns->time_ns);
-+		return 0;
-+	}
-+
-+	ret = PTR_ERR(p);
-+	if (args->nsexec_bootstrapping) {
-+		scoped_guard(spinlock, &nsexec->lock) {
-+			if (nsexec->state == NSEXEC_FORKING)
-+				WRITE_ONCE(nsexec->state, NSEXEC_INIT);
-+		}
-+		wake_up_all(&nsexec->waitq);
-+		if (ret == -EINVAL && !args->set_tid_size &&
-+		    (READ_ONCE(pid_ns->child_reaper) ||
-+		     (READ_ONCE(pid_ns->pid_allocated) & ~PIDNS_ADDING)))
-+			ret = -EBUSY;
-+	}
-+	if ((ret == -ENOMEM || ret == -EBUSY) &&
-+	    !nsexec_pidns_alive(pid_ns))
-+		return -ESRCH;
-+
-+	return ret;
-+}
-diff --git a/kernel/nsproxy.c b/kernel/nsproxy.c
-index 3c4161515c3c..83471e420b2a 100644
---- a/kernel/nsproxy.c
-+++ b/kernel/nsproxy.c
-@@ -11,6 +11,7 @@
+ /*
+  * Allow the user to read back any error, warning or informational messages.
+  * Only one message is returned for each read(2) call.
+@@ -123,9 +206,11 @@ SYSCALL_DEFINE2(fsopen, const char __user *, _fs_name, unsigned int, flags)
+ 	struct file_system_type *fs_type;
+ 	struct fs_context *fc;
+ 	const char *fs_name;
++	bool priv;
+ 	int ret;
  
- #include <linux/slab.h>
- #include <linux/export.h>
-+#include <linux/nsexec.h>
- #include <linux/nsproxy.h>
- #include <linux/ns/ns_common_types.h>
- #include <linux/init_task.h>
-@@ -166,12 +167,18 @@ struct nsproxy *create_new_namespaces(u64 flags, struct task_struct *tsk,
-  * called from clone.  This now handles copy for nsproxy and all
-  * namespaces therein.
+-	if (!may_mount())
++	priv = may_mount();
++	if (!priv && !IS_ENABLED(CONFIG_NSEXEC))
+ 		return -EPERM;
+ 
+ 	if (flags & ~FSOPEN_CLOEXEC)
+@@ -137,17 +222,23 @@ SYSCALL_DEFINE2(fsopen, const char __user *, _fs_name, unsigned int, flags)
+ 
+ 	audit_log_fsopen(fs_name);
+ 
+-	fs_type = get_fs_type(fs_name);
++	fs_type = priv ? get_fs_type(fs_name) : get_fs_type_noload(fs_name);
+ 	kfree(fs_name);
+ 	if (!fs_type)
+-		return -ENODEV;
++		return priv ? -ENODEV : -EPERM;
+ 
+-	fc = fs_context_for_mount(fs_type, 0);
++	if (!priv && !(fs_type->fs_flags & FS_NSEXEC_MOUNT)) {
++		put_filesystem(fs_type);
++		return -EPERM;
++	}
++
++	fc = priv ? fs_context_for_mount(fs_type, 0) :
++		    fs_context_for_unpriv_mount(fs_type);
+ 	put_filesystem(fs_type);
+ 	if (IS_ERR(fc))
+ 		return PTR_ERR(fc);
+ 
+-	fc->phase = FS_CONTEXT_CREATE_PARAMS;
++	fc->phase = priv ? FS_CONTEXT_CREATE_NS : FS_CONTEXT_AWAITING_NS;
+ 
+ 	ret = fscontext_alloc_log(fc);
+ 	if (ret < 0)
+@@ -222,7 +313,8 @@ static int vfs_cmd_create(struct fs_context *fc, bool exclusive)
+ 	struct super_block *sb;
+ 	int ret;
+ 
+-	if (fc->phase != FS_CONTEXT_CREATE_PARAMS)
++	if (fc->phase != FS_CONTEXT_CREATE_NS &&
++	    fc->phase != FS_CONTEXT_CREATE_PARAMS)
+ 		return -EBUSY;
+ 
+ 	if (!mount_capable(fc))
+@@ -291,6 +383,8 @@ static int vfs_fsconfig_locked(struct fs_context *fc, int cmd,
+ 	ret = finish_clean_context(fc);
+ 	if (ret)
+ 		return ret;
++	if (fc->phase == FS_CONTEXT_AWAITING_NS && cmd != FSCONFIG_SET_NSEXEC)
++		return -EPERM;
+ 	switch (cmd) {
+ 	case FSCONFIG_CMD_CREATE:
+ 		return vfs_cmd_create(fc, false);
+@@ -298,9 +392,17 @@ static int vfs_fsconfig_locked(struct fs_context *fc, int cmd,
+ 		return vfs_cmd_create(fc, true);
+ 	case FSCONFIG_CMD_RECONFIGURE:
+ 		return vfs_cmd_reconfigure(fc);
++	case FSCONFIG_SET_NSEXEC:
++		if (fc->phase != FS_CONTEXT_AWAITING_NS &&
++		    fc->phase != FS_CONTEXT_CREATE_NS)
++			return -EBUSY;
++		return fsconfig_set_nsexec(fc, param);
++
+ 	default:
+-		if (fc->phase != FS_CONTEXT_CREATE_PARAMS &&
+-		    fc->phase != FS_CONTEXT_RECONF_PARAMS)
++		if (fc->phase == FS_CONTEXT_CREATE_NS)
++			fc->phase = FS_CONTEXT_CREATE_PARAMS;
++		else if (fc->phase != FS_CONTEXT_CREATE_PARAMS &&
++			 fc->phase != FS_CONTEXT_RECONF_PARAMS)
+ 			return -EBUSY;
+ 
+ 		return vfs_parse_fs_param(fc, param);
+@@ -390,6 +492,12 @@ SYSCALL_DEFINE5(fsconfig,
+ 		if (!_key || _value || aux < 0)
+ 			return -EINVAL;
+ 		break;
++	case FSCONFIG_SET_NSEXEC:
++		if (!IS_ENABLED(CONFIG_NSEXEC))
++			return -EOPNOTSUPP;
++		if (_key || _value || aux < 0)
++			return -EINVAL;
++		break;
+ 	case FSCONFIG_CMD_CREATE:
+ 	case FSCONFIG_CMD_CREATE_EXCL:
+ 	case FSCONFIG_CMD_RECONFIGURE:
+@@ -457,6 +565,12 @@ SYSCALL_DEFINE5(fsconfig,
+ 			goto out_key;
+ 		param.dirfd = aux;
+ 		break;
++	case FSCONFIG_SET_NSEXEC:
++		ret = -EBADF;
++		param.file = fget(aux);
++		if (!param.file)
++			goto out_key;
++		break;
+ 	default:
+ 		break;
+ 	}
+@@ -482,6 +596,7 @@ SYSCALL_DEFINE5(fsconfig,
+ 			putname(param.name);
+ 		break;
+ 	case FSCONFIG_SET_FD:
++	case FSCONFIG_SET_NSEXEC:
+ 		if (param.file)
+ 			fput(param.file);
+ 		break;
+diff --git a/fs/internal.h b/fs/internal.h
+index ee3f796241ac..c7b57263ac83 100644
+--- a/fs/internal.h
++++ b/fs/internal.h
+@@ -40,12 +40,18 @@ int __block_write_begin_int(struct folio *folio, loff_t pos, unsigned len,
   */
--int copy_namespaces(u64 flags, struct task_struct *tsk)
-+int copy_namespaces(u64 flags, struct task_struct *tsk,
-+		    struct nsexec *nsexec)
- {
- 	struct nsproxy *old_ns = tsk->nsproxy;
- 	struct user_namespace *user_ns = task_cred_xxx(tsk, user_ns);
- 	struct nsproxy *new_ns;
+ extern void __init chrdev_init(void);
  
-+	if (nsexec) {
-+		get_nsproxy(nsexec->ns);
-+		tsk->nsproxy = nsexec->ns;
-+		return 0;
++/*
++ * filesystems.c
++ */
++struct file_system_type *get_fs_type_noload(const char *name);
++
+ /*
+  * fs_context.c
+  */
+ extern int parse_monolithic_mount_data(struct fs_context *, void *);
+ extern void vfs_clean_context(struct fs_context *fc);
+ extern int finish_clean_context(struct fs_context *fc);
++struct fs_context *fs_context_for_unpriv_mount(struct file_system_type *fs_type);
+ 
+ /*
+  * namei.c
+diff --git a/fs/namespace.c b/fs/namespace.c
+index 535a22f59e73..020585171e41 100644
+--- a/fs/namespace.c
++++ b/fs/namespace.c
+@@ -4723,7 +4723,8 @@ SYSCALL_DEFINE3(fsmount, int, fs_fd, unsigned int, flags,
+ 	    !ns_capable(current_user_ns(), CAP_SYS_ADMIN))
+ 		return -EPERM;
+ 
+-	if (!(flags & FSMOUNT_NAMESPACE) && !may_mount())
++	if (!(flags & FSMOUNT_NAMESPACE) && !IS_ENABLED(CONFIG_NSEXEC) &&
++	    !may_mount())
+ 		return -EPERM;
+ 
+ 	if (attr_flags & ~FSMOUNT_VALID_FLAGS)
+@@ -4758,6 +4759,16 @@ SYSCALL_DEFINE3(fsmount, int, fs_fd, unsigned int, flags,
+ 	if (ret)
+ 		return ret;
+ 
++	if (fc->nsexec_bound) {
++		if (flags & FSMOUNT_NAMESPACE)
++			return -EINVAL;
++		if (!ns_capable(fc->user_ns, CAP_SYS_ADMIN))
++			return -EPERM;
++	} else if (!(flags & FSMOUNT_NAMESPACE) &&
++		   IS_ENABLED(CONFIG_NSEXEC) && !may_mount()) {
++		return -EPERM;
 +	}
- 	if (likely(!(flags & (CLONE_NS_ALL & ~CLONE_NEWUSER)))) {
- 		if ((flags & CLONE_VM) ||
- 		    likely(old_ns->time_ns_for_children == old_ns->time_ns)) {
++
+ 	/* There must be a valid superblock or we can't mount it */
+ 	ret = -EINVAL;
+ 	if (!fc->root)
+@@ -4799,9 +4810,12 @@ SYSCALL_DEFINE3(fsmount, int, fs_fd, unsigned int, flags,
+ 		return FD_ADD((flags & FSMOUNT_CLOEXEC) ? O_CLOEXEC : 0,
+ 			      open_new_namespace(&new_path, MOUNT_COPY_NEW));
+ 
+-	ns = alloc_mnt_ns(current->nsproxy->mnt_ns->user_ns, true);
++	ns = alloc_mnt_ns(fc->nsexec_bound ? fc->user_ns :
++			  current->nsproxy->mnt_ns->user_ns, true);
+ 	if (IS_ERR(ns))
+ 		return PTR_ERR(ns);
++	if (fc->nsexec_bound)
++		ns->seq_origin = fc->nsexec_mnt_id;
+ 	mnt = real_mount(new_path.mnt);
+ 	ns->root = mnt;
+ 	ns->nr_mounts = 1;
+diff --git a/fs/ramfs/inode.c b/fs/ramfs/inode.c
+index ef91b933d4e6..f46df1d5b852 100644
+--- a/fs/ramfs/inode.c
++++ b/fs/ramfs/inode.c
+@@ -319,7 +319,7 @@ static struct file_system_type ramfs_fs_type = {
+ 	.init_fs_context = ramfs_init_fs_context,
+ 	.parameters	= ramfs_fs_parameters,
+ 	.kill_sb	= ramfs_kill_sb,
+-	.fs_flags	= FS_USERNS_MOUNT,
++	.fs_flags	= FS_USERNS_MOUNT | FS_NSEXEC_MOUNT,
+ };
+ 
+ static int __init init_ramfs_fs(void)
+diff --git a/include/linux/fs.h b/include/linux/fs.h
+index 5b3a100aba77..7069cc13a848 100644
+--- a/include/linux/fs.h
++++ b/include/linux/fs.h
+@@ -2306,6 +2306,7 @@ struct file_system_type {
+ #define FS_USERNS_MOUNT_RESTRICTED 512	/* Restrict mount in userns if not already visible */
+ #define FS_USERNS_DELEGATABLE	1024	/* Can be mounted inside userns from outside */
+ #define FS_DISALLOW_NOTIFY	2048	/* No fsnotify marks on its objects */
++#define FS_NSEXEC_MOUNT	4096	/* Supports FSCONFIG_SET_NSEXEC */
+ #define FS_RENAME_DOES_D_MOVE	32768	/* FS will handle d_move() during rename() internally. */
+ 	int (*init_fs_context)(struct fs_context *);
+ 	const struct fs_parameter_spec *parameters;
+diff --git a/include/linux/fs_context.h b/include/linux/fs_context.h
+index d1727dffecc5..69be2527da41 100644
+--- a/include/linux/fs_context.h
++++ b/include/linux/fs_context.h
+@@ -23,6 +23,7 @@ struct net;
+ struct pid_namespace;
+ struct super_block;
+ struct user_namespace;
++struct nsexec;
+ struct vfsmount;
+ struct path;
+ 
+@@ -36,6 +37,8 @@ enum fs_context_purpose {
+  * Userspace usage phase for fsopen/fspick.
+  */
+ enum fs_context_phase {
++	FS_CONTEXT_AWAITING_NS,		/* Unprivileged context awaiting target ns */
++	FS_CONTEXT_CREATE_NS,		/* Set namespaces for sb creation */
+ 	FS_CONTEXT_CREATE_PARAMS,	/* Loading params for sb creation */
+ 	FS_CONTEXT_CREATING,		/* A superblock is being created */
+ 	FS_CONTEXT_AWAITING_MOUNT,	/* Superblock created, awaiting fsmount() */
+@@ -101,6 +104,7 @@ struct fs_context {
+ 	const char		*source;	/* The source name (eg. dev path) */
+ 	void			*security;	/* LSM options */
+ 	void			*s_fs_info;	/* Proposed s_fs_info */
++	u64			nsexec_mnt_id;	/* Target nsexec mnt_ns ID */
+ 	unsigned int		sb_flags;	/* Proposed superblock flags (SB_*) */
+ 	unsigned int		sb_flags_mask;	/* Superblock flags that were changed */
+ 	unsigned int		s_iflags;	/* OR'd with sb->s_iflags */
+@@ -110,6 +114,7 @@ struct fs_context {
+ 	bool			global:1;	/* Goes into &init_user_ns */
+ 	bool			oldapi:1;	/* Coming from mount(2) */
+ 	bool			exclusive:1;    /* create new superblock, reject existing one */
++	bool			nsexec_bound:1;	/* Bound via FSCONFIG_SET_NSEXEC */
+ };
+ 
+ struct fs_context_operations {
+@@ -117,6 +122,7 @@ struct fs_context_operations {
+ 	int (*dup)(struct fs_context *fc, struct fs_context *src_fc);
+ 	int (*parse_param)(struct fs_context *fc, struct fs_parameter *param);
+ 	int (*parse_monolithic)(struct fs_context *fc, void *data);
++	int (*set_nsexec)(struct fs_context *fc, struct nsexec *nsexec);
+ 	int (*get_tree)(struct fs_context *fc);
+ 	int (*reconfigure)(struct fs_context *fc);
+ };
+diff --git a/include/uapi/linux/mount.h b/include/uapi/linux/mount.h
+index cb4f7175db02..9308b382477b 100644
+--- a/include/uapi/linux/mount.h
++++ b/include/uapi/linux/mount.h
+@@ -107,6 +107,7 @@ enum fsconfig_command {
+ 	FSCONFIG_CMD_CREATE	= 6,	/* Create new or reuse existing superblock */
+ 	FSCONFIG_CMD_RECONFIGURE = 7,	/* Invoke superblock reconfiguration */
+ 	FSCONFIG_CMD_CREATE_EXCL = 8,	/* Create new superblock, fail if reusing existing superblock */
++	FSCONFIG_SET_NSEXEC	= 9,	/* Set target nsexec, supplied by fd */
+ };
+ 
+ /*
+diff --git a/mm/shmem.c b/mm/shmem.c
+index a5713109c843..06ac4434a8d8 100644
+--- a/mm/shmem.c
++++ b/mm/shmem.c
+@@ -5632,7 +5632,8 @@ static struct file_system_type shmem_fs_type = {
+ 	.parameters	= shmem_fs_parameters,
+ #endif
+ 	.kill_sb	= kill_anon_super,
+-	.fs_flags	= FS_USERNS_MOUNT | FS_ALLOW_IDMAP | FS_MGTIME,
++	.fs_flags	= FS_USERNS_MOUNT | FS_NSEXEC_MOUNT |
++			  FS_ALLOW_IDMAP | FS_MGTIME,
+ };
+ 
+ #if defined(CONFIG_SYSFS) && defined(CONFIG_TMPFS)
+@@ -6061,7 +6062,7 @@ static struct file_system_type shmem_fs_type = {
+ 	.init_fs_context = ramfs_init_fs_context,
+ 	.parameters	= ramfs_fs_parameters,
+ 	.kill_sb	= ramfs_kill_sb,
+-	.fs_flags	= FS_USERNS_MOUNT,
++	.fs_flags	= FS_USERNS_MOUNT | FS_NSEXEC_MOUNT,
+ };
+ 
+ void __init shmem_init(void)
 -- 
 2.47.3
 
