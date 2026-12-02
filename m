@@ -1,45 +1,45 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796207932;
-	b=SiuMKcT5TibTUHWU2DeD4QP5RoxbWc8cz4QOVkQBeetCT12z2w1qTqKd49d409jIwrnT
-	 fU/WvpSZrKvonBqQRcPje4OjBClOdtxLdipMp+/9R/WaBjQ+gQWMMkglFkP99XuTrD2Zy
-	 TURWCkh88cqEYy5tXxnev+i4vxYK7R2/aJj9ETJoZFCeCY/JNQYixdpNQ5xeYtuJ9k7XV
-	 gmCu82L7XeiTn6tFVeHJsoyh1jTcxJjN2fwy3AITSkWKQaG46jBKUmqkGsQoSJcjNfg/a
-	 hl6gXD+yRPxF3xqBCOH+cUPoOc4YCMgEO+8gt802BdDAGvPDBkhKnwMkfFEpFxTfL2Q==
+	t=1796211101;
+	b=Yd2Fa82O+hXGjaeeQdy1YCm4snXwOKbkR6XTXnZln5jsrta8CRoAGm2SOYAtcg5KUV/e
+	 TBzIgR/QXsiKQsam8zyk/NR1VCEnv3UNwHQhb63zD+LwFAKkkQBZCAfuLvzXBIu2BTWzo
+	 d30zkh4y4jbqQPWDEadqXP3H2EAjq7KWpS7yYfoCnH/8oWk15ok3uayXyR/v6DxytC67n
+	 7yQjC7q4JrL7AiGaqrmSe4hPAge87r5wSFhY9NTXzBF1Wbh/bPb1M/PRQST8j6Z6CoqZf
+	 Z8uT+csigGAKxDEbtcwUtt9q7Oe8WxImxKCFJsI0HwTCtA7IX2kEvSUbMagvMseqzJg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796207932;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796211101;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=1OkOjupRMcnJWAPJ8/8wxNv4cnwIeYNhTR3Ca23FHcs=;
-	b=HRI3kk8CiKVgcDh+R7EGEMUQisrztTs9J+oJBcP7Ghlyr16MSD+9RZyykTmn0p/fGBxP
-	 PhG2WUcjQCiwNCoRJ4GP2qZJOe8ycb1IeVlu4w09JvswSGP5I+gYnKZsPWroas7yO6NI2
-	 262XY+5AASOXoU58oueD3Iekk7wvlSFm8p5QYyaphbbNxe3vXeWzXWHsn1xD02IcEmIda
-	 oShFODgEZkrGW4666gJ6f8mUeSqi1nmxiNvwdmU/Yi18aD2rj5JNaP7eXJbNZrDuwvCOl
-	 48F+/fad/2RMphy0Pnwm5LSNwmE6JTdi5CXkHrNINWIg8atMYA68VmbaKnUz7a2MHdQ==
+	bh=p+oB5g9546NBogNNj0oesjx5XKlCNYxh0qgqwzl0a5U=;
+	b=cT4U93JWOvV+/7/iazofCXftEABRNHSUTlvWf/v4eXiNEPc4VkzLf3n0FSNK6smmD4Me
+	 lRShJm1ggqufEa8lf3H1SqU/eUvv7SVZJxUL99bSA92ovbvUokJmfCeQwcNUN1mYoAwrT
+	 1a3flWKLZ0+Pxf6R99QCPV2eB31LhrVevDR79iIjr9THb2qQLbnah3NUZSkqEtxQZqXuW
+	 P3mQwTU00WGc3kQJrS86yPiDRWQjtHzoz2DhkE0Tj6UM12N8LK4OYju3XvT4noQi35xju
+	 egyWpzgDZOeOx++B9orNCw62oHMh99apDJjgKDcsqJ4voLJWkI8u+GetFFZIQttWggQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="SV3R+Li/";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=n6bCNQ0C;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 53E9D606A331;
-	Wed,  2 Dec 2026 10:38:52 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 44ABE606A325;
+	Wed,  2 Dec 2026 11:31:41 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SV3R+Li/
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 10D371F00893;
-	Wed,  2 Dec 2026 10:38:51 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=n6bCNQ0C
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 50D911F000C1;
+	Wed,  2 Dec 2026 11:31:40 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796207931;
-	bh=1OkOjupRMcnJWAPJ8/8wxNv4cnwIeYNhTR3Ca23FHcs=;
+	s=k20260515; t=1796211101;
+	bh=p+oB5g9546NBogNNj0oesjx5XKlCNYxh0qgqwzl0a5U=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=SV3R+Li/nfhAglnRmaIED0BXIIQgG4lCOQ4qU2xICb1cT9AakFp+U8lgSXol4ju2q
-	 TA2E9QJT0bKrvWTqnjUVlWMqJADv8kDlnfgEeUhMfsdsHLWRUt0QWnYtAx1e9ieJuX
-	 Z54UGTV9uDZEMmCyznxt9k+4xWQXGhq91iECgjSvj8qGD8i1ujCfOhuahmSf8vUvPV
-	 jzeq6+8NMLRtz0ASUFxduZN7MzjdX0uJpJ3uCgtM8dlh0QH4Vd9TcV50RKdK+YAn5p
-	 TlO/XDd4EHdzQ3Gg149b2JdGAI1Srj8j46xNlkUVmLjvUqR3bsUAvg3iAuEp/zd+dA
-	 xNvJ47VZJBCvQ==
-Date: Wed, 2 Dec 2026 12:38:47 +0200
+	b=n6bCNQ0Clkh7M3LLXH6Gm8A2XGXrdYTxya7s+7xXTsO7P//Bt68J0rM08u8ecOVpL
+	 skkXNyXVZmiD5G9/J/O9iPDyaF782DthN9oA1KB15wIzLn3NifgAldyQ7y5VtVvM3z
+	 qbNSdKfMjxk55awz4IV0A+YP4y1gT7tBDaYf0NCGfiJB7WNTL3qNmPOC0NtyELPTdf
+	 qMFJAs82CAY6HY8FE2glK1+bfdXhBUnojEOVt/AGk9QhKQ2DC1IsSY2+grqcMRresd
+	 eRROuQ+0H69CV5KOAs8lwWIAZ957P8jOPLADVVt6KiC0GMalT7gT8wCY/0X/ehRGko
+	 k3bo9gwV4Bsrw==
+Date: Wed, 2 Dec 2026 13:31:36 +0200
 From: Jarkko Sakkinen <jarkko@kernel.org>
 To: fsdevel@vger.kernel.org
 Cc: bpf@vger.kernel.org, containers@lists.linux.dev,
@@ -105,13 +105,14 @@ Cc: bpf@vger.kernel.org, containers@lists.linux.dev,
 	Yonghong Song <yonghong.song@linux.dev>,
 	Zygmunt Krynicki <zygmunt.krynicki@canonical.com>
 Subject: Re: [RFC PATCH v9 29/29] MAINTAINERS: Add entry for NSEXEC
-Message-ID: <aw_1N_zn85YSjjRK@kernel.org>
+Message-ID: <axABmMUfM7FNPbUY@kernel.org>
 References: <20261201031002.593830-1-jarkko@kernel.org>
  <20261201031002.593830-30-jarkko@kernel.org>
  <aw86AMDZZdPft3m3@kernel.org>
  <aw89-6Z7cNQXs_zr@kernel.org>
  <aw_uHbrZwtRzu1s5@kernel.org>
  <aw_vr8pSdPtBupK9@kernel.org>
+ <aw_1N_zn85YSjjRK@kernel.org>
 X-Mailing-List: containers@lists.linux.dev
 List-Id: <containers.lists.linux.dev>
 List-Post: <mailto:containers@lists.linux.dev>
@@ -123,63 +124,75 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <aw_vr8pSdPtBupK9@kernel.org>
+In-Reply-To: <aw_1N_zn85YSjjRK@kernel.org>
 
-On Wed, Dec 02, 2026 at 12:15:16PM +0200, Jarkko Sakkinen wrote:
-> On Wed, Dec 02, 2026 at 12:08:45PM +0200, Jarkko Sakkinen wrote:
-> > On Tue, Dec 01, 2026 at 11:37:04PM +0200, Jarkko Sakkinen wrote:
-> > > And if the patch set won't fly, I'll discard it without second thought.
+On Wed, Dec 02, 2026 at 12:38:52PM +0200, Jarkko Sakkinen wrote:
+> On Wed, Dec 02, 2026 at 12:15:16PM +0200, Jarkko Sakkinen wrote:
+> > On Wed, Dec 02, 2026 at 12:08:45PM +0200, Jarkko Sakkinen wrote:
+> > > On Tue, Dec 01, 2026 at 11:37:04PM +0200, Jarkko Sakkinen wrote:
+> > > > And if the patch set won't fly, I'll discard it without second thought.
+> > > > 
+> > > > I can measure this and if the quantitative facts fight against what I've
+> > > > been doing, then I can at least fail with a peaceful mind :-) I also
+> > > > proactively want to prove myself wrong, and there are odds that of that
+> > > > being a legit outcome. That'd be totally fine by me.
+> > > > 
+> > > > The topic is complex enough that I rather trust in measurement than
+> > > > arguments (including my own ones).
 > > > 
-> > > I can measure this and if the quantitative facts fight against what I've
-> > > been doing, then I can at least fail with a peaceful mind :-) I also
-> > > proactively want to prove myself wrong, and there are odds that of that
-> > > being a legit outcome. That'd be totally fine by me.
+> > > I ended up doing a trivial and non-portable wrapper called nsexec-cells,
+> > > and instead of deleting kselftest, I ported it to use Cells uAPI via
+> > > in-kernel syscalls. The commit was renamed as
 > > > 
-> > > The topic is complex enough that I rather trust in measurement than
-> > > arguments (including my own ones).
+> > > 	"selftests/cells: Add Cells test suite"
+> > > 
+> > > The code for kselftest shrunk to about quarter of its old size.
+> > > 
+> > > I can run it either with Cells-enabled kernel or, with nsexec-enabled
+> > > kernel by issuing:
+> > > 
+> > > 	nsexec-cells tools/testing/selftests/nsexec/test_smoke.sh
+> > > 
+> > > nsexcel-cells traps Cells syscalls and sysfs using SECCOMP, and
+> > > executes syscalls I introduced and pre-existing syscalls, such as BPF
+> > > LSM shenanigans, which is a sweet spot complement to what I've created.
+> > > 
+> > > I've now peaked the source code of Cells a bit but it is not comparable
+> > > to my code.
+> > > 
+> > > My code is not specially awesome kernel code but I mean... Cells is just
+> > > across the board quite bad stuff. There's no other way to put it.
+> > > 
+> > > It's now so that I finished the job; and Mythos finished the slop.
+> > > 
+> > > So we'll wait for it so that we can let it win this artificially mounted
+> > > context :-) Love this reality.
+> >   ~~~~~~~
+> >   contest
 > > 
-> > I ended up doing a trivial and non-portable wrapper called nsexec-cells,
-> > and instead of deleting kselftest, I ported it to use Cells uAPI via
-> > in-kernel syscalls. The commit was renamed as
-> > 
-> > 	"selftests/cells: Add Cells test suite"
-> > 
-> > The code for kselftest shrunk to about quarter of its old size.
-> > 
-> > I can run it either with Cells-enabled kernel or, with nsexec-enabled
-> > kernel by issuing:
-> > 
-> > 	nsexec-cells tools/testing/selftests/nsexec/test_smoke.sh
-> > 
-> > nsexcel-cells traps Cells syscalls and sysfs using SECCOMP, and
-> > executes syscalls I introduced and pre-existing syscalls, such as BPF
-> > LSM shenanigans, which is a sweet spot complement to what I've created.
-> > 
-> > I've now peaked the source code of Cells a bit but it is not comparable
-> > to my code.
-> > 
-> > My code is not specially awesome kernel code but I mean... Cells is just
-> > across the board quite bad stuff. There's no other way to put it.
-> > 
-> > It's now so that I finished the job; and Mythos finished the slop.
-> > 
-> > So we'll wait for it so that we can let it win this artificially mounted
-> > context :-) Love this reality.
->   ~~~~~~~
->   contest
+> > Freudian slip ;-)
 > 
-> Freudian slip ;-)
+> If someone claims that it was done with tears and sweat, it is fine by
+> me, and I believe that.
+> 
+> If someone claims that the quality is actually great and it all makes
+> sense, I'd think again about tokenmaxxing, start going to gym and do
+> something to recover the cognitive abilities on top of that :-)
+> 
+> I'm also poet of Claude alike Haikus, so let's put the previous
+> paragraph into nutshell:
+> 
+> 	AI is like a car; but for brains.
 
-If someone claims that it was done with tears and sweat, it is fine by
-me, and I believe that.
+My hyperfocus disorder, which makes me "overclock" from time to time, is
+something that I retain normally under control but this really just put
+me into alert mode i.e., I felt that I need to fix this situation before
+anything actually bad happens. Mind the spam but I fixed the thing and
+told my non-political engineering opinion about the topic.
 
-If someone claims that the quality is actually great and it all makes
-sense, I'd think again about tokenmaxxing, start going to gym and do
-something to recover the cognitive abilities on top of that :-)
-
-I'm also poet of Claude alike Haikus, so let's put the previous
-paragraph into nutshell:
-
-	AI is like a car; but for brains.
+I don't feel anything if my patches radiate because of this; as I still
+executed the job properly. And I stop my gym break exactly now so that I
+can stand better code like this (i.e. taking responsibility of my
+hyperfocus disorder, and addressing the issue).
 
 Br, Jarkko
