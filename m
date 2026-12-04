@@ -1,118 +1,80 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=124.126.103.232
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796211101;
-	b=Yd2Fa82O+hXGjaeeQdy1YCm4snXwOKbkR6XTXnZln5jsrta8CRoAGm2SOYAtcg5KUV/e
-	 TBzIgR/QXsiKQsam8zyk/NR1VCEnv3UNwHQhb63zD+LwFAKkkQBZCAfuLvzXBIu2BTWzo
-	 d30zkh4y4jbqQPWDEadqXP3H2EAjq7KWpS7yYfoCnH/8oWk15ok3uayXyR/v6DxytC67n
-	 7yQjC7q4JrL7AiGaqrmSe4hPAge87r5wSFhY9NTXzBF1Wbh/bPb1M/PRQST8j6Z6CoqZf
-	 Z8uT+csigGAKxDEbtcwUtt9q7Oe8WxImxKCFJsI0HwTCtA7IX2kEvSUbMagvMseqzJg==
+	t=1796366910;
+	b=JF7S3D7uJnX5pGaOBaRoexrjWaOFw4W0/w5SMCvuchUhGRhN2fz9hOgTgs2wZZyhAN6A
+	 yBOHStj6oD3N/KuUZPWdVhmphwlyo7VZgODZjvY59eUt3VSgFZpPofp0Z1U6XXqbLC7SV
+	 A5qZiyd0ZhqrnRYgAdL+z+1kmLOAww3d3dcSmg+2yVsgEX/NjC5oI2rOxziE25/nUawNS
+	 LPqAVaDQsJWx2eVci3TqXUJcPlIt6pqip+qRKJx01SXO2no9e1IYA2K/FnmnNGuQIDHKB
+	 6lO3JgKA3lUf9d3sPWQZpASy2BAExlBagi5lSZutsMcPa/1o8Gypjs2knJR9oARoryw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796211101;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=p+oB5g9546NBogNNj0oesjx5XKlCNYxh0qgqwzl0a5U=;
-	b=cT4U93JWOvV+/7/iazofCXftEABRNHSUTlvWf/v4eXiNEPc4VkzLf3n0FSNK6smmD4Me
-	 lRShJm1ggqufEa8lf3H1SqU/eUvv7SVZJxUL99bSA92ovbvUokJmfCeQwcNUN1mYoAwrT
-	 1a3flWKLZ0+Pxf6R99QCPV2eB31LhrVevDR79iIjr9THb2qQLbnah3NUZSkqEtxQZqXuW
-	 P3mQwTU00WGc3kQJrS86yPiDRWQjtHzoz2DhkE0Tj6UM12N8LK4OYju3XvT4noQi35xju
-	 egyWpzgDZOeOx++B9orNCw62oHMh99apDJjgKDcsqJ4voLJWkI8u+GetFFZIQttWggQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796366910;
+	h=DMARC-Filter:X-UUID:X-CTIC-Tags:X-CID-P-RULE:X-CID-O-INFO:X-CID-INFO:
+	 X-CID-META:X-CID-BVR:X-CID-BAS:X-CID-FACTOR:X-CID-RHF:X-UUID:X-User:
+	 Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=BRycKtwZMWJ8AsJCuDxWa5qohmibVdmGcrFqwkVzC7U=;
+	b=u4ADqdWADooCJzNprnNORTAgZueibv4ZtYdtgeNSIDgfbN3BTLKtdBUs8zicsJrmB9Nw
+	 A+XHqwsMs5iz7Ld6x2e82EAoC2M+d3xiVFrKWBFhHV44OJ2A/n+lAI1W79fQuYAy0emBd
+	 XuX18/jUAlfGpGWPJvpF1/ImyKNO23vmxi0LYTLduvS3iH+ZHL6IKlGsh/KFtDBFVzTdD
+	 SefPICE6HFjGH5JuUjbDqrGWaRlwV4PsoxK7MWgsnkiq07QUr7fPxJtEgvDXxEAy6JQW2
+	 Xb6GGVrDpJLy/PUmoEws2+/gKtNl0mOVI4CsspDPePIf+qvlkuiRL5PIABywWUVEHkA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=n6bCNQ0C;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=none header.from=kylinos.cn;
+	spf=pass smtp.mailfrom=kylinos.cn;
+	arc=none smtp.remote-ip=124.126.103.232
+Received: from mailgw.kylinos.cn (mailgw.kylinos.cn [124.126.103.232])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 44ABE606A325;
-	Wed,  2 Dec 2026 11:31:41 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=n6bCNQ0C
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 50D911F000C1;
-	Wed,  2 Dec 2026 11:31:40 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796211101;
-	bh=p+oB5g9546NBogNNj0oesjx5XKlCNYxh0qgqwzl0a5U=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=n6bCNQ0Clkh7M3LLXH6Gm8A2XGXrdYTxya7s+7xXTsO7P//Bt68J0rM08u8ecOVpL
-	 skkXNyXVZmiD5G9/J/O9iPDyaF782DthN9oA1KB15wIzLn3NifgAldyQ7y5VtVvM3z
-	 qbNSdKfMjxk55awz4IV0A+YP4y1gT7tBDaYf0NCGfiJB7WNTL3qNmPOC0NtyELPTdf
-	 qMFJAs82CAY6HY8FE2glK1+bfdXhBUnojEOVt/AGk9QhKQ2DC1IsSY2+grqcMRresd
-	 eRROuQ+0H69CV5KOAs8lwWIAZ957P8jOPLADVVt6KiC0GMalT7gT8wCY/0X/ehRGko
-	 k3bo9gwV4Bsrw==
-Date: Wed, 2 Dec 2026 13:31:36 +0200
-From: Jarkko Sakkinen <jarkko@kernel.org>
-To: fsdevel@vger.kernel.org
-Cc: bpf@vger.kernel.org, containers@lists.linux.dev,
-	linux-api@vger.kernel.org, linux-arch@vger.kernel.org,
-	linux-doc@vger.kernel.org, linux-fsdevel@vger.kernel.org,
-	linux-integrity@vger.kernel.org, linux-kernel@vger.kernel.org,
-	linux-kselftest@vger.kernel.org, linux-mm@kvack.org,
-	linux-security-module@vger.kernel.org,
-	Aleksa Sarai <aleksa@amutable.com>,
-	Alexander Mikhalitsyn <alex@amutable.com>,
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C43E3606A322
+	for <containers@lists.linux.dev>; Fri,  4 Dec 2026 06:48:28 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C43E3606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=kylinos.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kylinos.cn
+X-UUID: ad784b48efae11f19a56ed5b684f684d-20261204
+X-CTIC-Tags:
+	HR_CC_COUNT, HR_CC_DOMAIN_COUNT, HR_CC_NAME, HR_CC_NO_NAME, HR_CTE_8B
+	HR_CTT_MISS, HR_DATE_H, HR_DATE_WKD, HR_DATE_ZONE, HR_FROM_DIGIT_LEN
+	HR_FROM_NAME, HR_SJ_LANG, HR_SJ_LEN, HR_SJ_LETTER, HR_SJ_NOR_SYM
+	HR_SJ_PHRASE, HR_SJ_PHRASE_LEN, HR_SJ_WS, HR_TO_COUNT, HR_TO_DOMAIN_COUNT
+	HR_TO_NAME, IP_TRUSTED, SRC_TRUSTED, SA_TRUSTED, SA_EXISTED
+	SN_TRUSTED, SN_EXISTED, SPF_NOPASS, DKIM_NOPASS, DMARC_NOPASS
+	CIE_BAD, CIE_GOOD_SPF, GTI_FG_BS, GTI_RG_INFO, GTI_C_BU
+	AMN_GOOD, ABX_MISS_RDNS
+X-CID-P-RULE: Release_Ham
+X-CID-O-INFO: VERSION:1.3.19,REQID:53616cd1-d1ba-4b24-bb3e-086e8ca3e918,IP:10,
+	URL:0,TC:0,Content:0,EDM:25,RT:0,SF:0,FILE:0,BULK:0,RULE:Release_Ham,ACTIO
+	N:release,TS:35
+X-CID-INFO: VERSION:1.3.19,REQID:53616cd1-d1ba-4b24-bb3e-086e8ca3e918,IP:10,UR
+	L:0,TC:0,Content:0,EDM:25,RT:0,SF:0,FILE:0,BULK:0,RULE:Release_Ham,ACTION:
+	release,TS:35
+X-CID-META: VersionHash:7db8b62,CLOUDID:1a835b0f1dcdc322086e5307dfa432bf,BulkI
+	D:2612041448212TZS2EZT,BulkQuantity:0,SF:10|66|78|102|127|153|865|898,TC:n
+	il,Content:0|15|50|99,EDM:5,IP:-2|1,URL:0,File:nil,RT:nil,Bulk:nil,QS:nil,
+	BEC:nil,COL:0,OSI:0,OSA:0,AV:0,LES:1,SPR:NO,DKR:0,DKP:0,BRR:0,BRE:0,ARC:0
+X-CID-BVR: 2,SSN|SDN
+X-CID-BAS: 2,SSN|SDN,0,_
+X-CID-FACTOR: TF_CID_SPAM_SNR,TF_CID_SPAM_IBB
+X-CID-RHF: D41D8CD98F00B204E9800998ECF8427E
+X-UUID: ad784b48efae11f19a56ed5b684f684d-20261204
+X-User: liqiang01@kylinos.cn
+Received: from cvdaxia.localdomain [(116.128.244.169)] by mailgw.kylinos.cn
+	(envelope-from <liqiang01@kylinos.cn>)
+	(Generic MTA with TLSv1.3 TLS_AES_256_GCM_SHA384 256/256)
+	with ESMTP id 1007661074; Fri, 04 Dec 2026 14:48:13 +0800
+From: Li Qiang <liqiang01@kylinos.cn>
+To: Christian Brauner <brauner@kernel.org>
+Cc: Jan Kara <jack@suse.cz>,
+	Seth Forshee <sforshee@kernel.org>,
 	Alexander Viro <viro@zeniv.linux.org.uk>,
-	Alexei Starovoitov <ast@kernel.org>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	Andrii Nakryiko <andrii@kernel.org>,
-	Andy Lutomirski <luto@amacapital.net>,
-	Arnd Bergmann <arnd@arndb.de>,
-	Baolin Wang <baolin.wang@linux.alibaba.com>,
-	Ben Segall <bsegall@google.com>,
-	Christian Brauner <brauner@kernel.org>,
-	Daniel Borkmann <daniel@iogearbox.net>,
-	David Hildenbrand <david@kernel.org>,
-	David Howells <dhowells@redhat.com>,
-	David Woodhouse <dwmw2@infradead.org>,
-	Davidlohr Bueso <dave@stgolabs.net>,
-	Dietmar Eggemann <dietmar.eggemann@arm.com>,
-	Eduard Zingerman <eddyz87@gmail.com>,
-	Emil Tsalapatis <emil@etsalapatis.com>,
-	Eric Biggers <ebiggers@kernel.org>,
-	Georgia Garcia <georgia.garcia@canonical.com>,
-	Giuseppe Scrivano <giuseppe@scrivano.org>,
-	=?iso-8859-1?Q?G=FCnther?= Noack <gnoack@google.com>,
-	Hugh Dickins <hughd@google.com>,
-	Ihor Solodrai <ihor.solodrai@linux.dev>,
-	Ingo Molnar <mingo@redhat.com>, James Morris <jmorris@namei.org>,
-	Jan Kara <jack@suse.cz>, Jason Gunthorpe <jgg@nvidia.com>,
-	Jeff Layton <jlayton@kernel.org>, Jiri Olsa <jolsa@kernel.org>,
-	John Johansen <john.johansen@canonical.com>,
-	Jonathan Corbet <corbet@lwn.net>,
-	Josef Bacik <josef@toxicpanda.com>,
-	Juri Lelli <juri.lelli@redhat.com>, Kees Cook <kees@kernel.org>,
-	K Prateek Nayak <kprateek.nayak@amd.com>,
-	KP Singh <kpsingh@kernel.org>,
-	Kumar Kartikeya Dwivedi <memxor@gmail.com>,
-	Lennart Poettering <lennart@poettering.net>,
-	"Liam R. Howlett" <liam@infradead.org>,
-	Manfred Spraul <manfred@colorfullife.com>,
-	Martin KaFai Lau <martin.lau@linux.dev>,
-	Matt Bobrowski <matt@bobrowski.net>, Mel Gorman <mgorman@suse.de>,
-	Michal Hocko <mhocko@suse.com>,
-	=?iso-8859-1?Q?Micka=EBl_Sala=FCn?= <mic@digikod.net>,
-	Mike Rapoport <rppt@kernel.org>, Neal Gompa <neal@gompa.dev>,
-	Oleg Nesterov <oleg@redhat.com>, Paul Moore <paul@paul-moore.com>,
-	Pavel Tikhomirov <ptikhomirov@virtuozzo.com>,
-	Peter Zijlstra <peterz@infradead.org>,
-	Randy Dunlap <rdunlap@infradead.org>,
-	"Serge E. Hallyn" <serge@hallyn.com>,
-	Serge Hallyn <sergeh@kernel.org>,
-	Shuah Khan <skhan@linuxfoundation.org>, Song Liu <song@kernel.org>,
-	Stephen Smalley <stephen.smalley.work@gmail.com>,
-	Steven Rostedt <rostedt@goodmis.org>,
-	Valentin Schneider <vschneid@redhat.com>,
-	Vincent Guittot <vincent.guittot@linaro.org>,
-	Yonghong Song <yonghong.song@linux.dev>,
-	Zygmunt Krynicki <zygmunt.krynicki@canonical.com>
-Subject: Re: [RFC PATCH v9 29/29] MAINTAINERS: Add entry for NSEXEC
-Message-ID: <axABmMUfM7FNPbUY@kernel.org>
-References: <20261201031002.593830-1-jarkko@kernel.org>
- <20261201031002.593830-30-jarkko@kernel.org>
- <aw86AMDZZdPft3m3@kernel.org>
- <aw89-6Z7cNQXs_zr@kernel.org>
- <aw_uHbrZwtRzu1s5@kernel.org>
- <aw_vr8pSdPtBupK9@kernel.org>
- <aw_1N_zn85YSjjRK@kernel.org>
+	linux-fsdevel@vger.kernel.org,
+	containers@lists.linux.dev,
+	linux-kernel@vger.kernel.org,
+	Li Qiang <liqiang01@kylinos.cn>
+Subject: [PATCH] userns: skip id map lookup for init_user_ns
+Date: Fri,  4 Dec 2026 14:47:59 +0800
+Message-ID: <20261204064759.49001-1-liqiang01@kylinos.cn>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: containers@lists.linux.dev
 List-Id: <containers.lists.linux.dev>
 List-Post: <mailto:containers@lists.linux.dev>
@@ -122,77 +84,119 @@ List-Unsubscribe: <mailto:containers+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:containers+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <aw_1N_zn85YSjjRK@kernel.org>
+Content-Transfer-Encoding: 8bit
 
-On Wed, Dec 02, 2026 at 12:38:52PM +0200, Jarkko Sakkinen wrote:
-> On Wed, Dec 02, 2026 at 12:15:16PM +0200, Jarkko Sakkinen wrote:
-> > On Wed, Dec 02, 2026 at 12:08:45PM +0200, Jarkko Sakkinen wrote:
-> > > On Tue, Dec 01, 2026 at 11:37:04PM +0200, Jarkko Sakkinen wrote:
-> > > > And if the patch set won't fly, I'll discard it without second thought.
-> > > > 
-> > > > I can measure this and if the quantitative facts fight against what I've
-> > > > been doing, then I can at least fail with a peaceful mind :-) I also
-> > > > proactively want to prove myself wrong, and there are odds that of that
-> > > > being a legit outcome. That'd be totally fine by me.
-> > > > 
-> > > > The topic is complex enough that I rather trust in measurement than
-> > > > arguments (including my own ones).
-> > > 
-> > > I ended up doing a trivial and non-portable wrapper called nsexec-cells,
-> > > and instead of deleting kselftest, I ported it to use Cells uAPI via
-> > > in-kernel syscalls. The commit was renamed as
-> > > 
-> > > 	"selftests/cells: Add Cells test suite"
-> > > 
-> > > The code for kselftest shrunk to about quarter of its old size.
-> > > 
-> > > I can run it either with Cells-enabled kernel or, with nsexec-enabled
-> > > kernel by issuing:
-> > > 
-> > > 	nsexec-cells tools/testing/selftests/nsexec/test_smoke.sh
-> > > 
-> > > nsexcel-cells traps Cells syscalls and sysfs using SECCOMP, and
-> > > executes syscalls I introduced and pre-existing syscalls, such as BPF
-> > > LSM shenanigans, which is a sweet spot complement to what I've created.
-> > > 
-> > > I've now peaked the source code of Cells a bit but it is not comparable
-> > > to my code.
-> > > 
-> > > My code is not specially awesome kernel code but I mean... Cells is just
-> > > across the board quite bad stuff. There's no other way to put it.
-> > > 
-> > > It's now so that I finished the job; and Mythos finished the slop.
-> > > 
-> > > So we'll wait for it so that we can let it win this artificially mounted
-> > > context :-) Love this reality.
-> >   ~~~~~~~
-> >   contest
-> > 
-> > Freudian slip ;-)
-> 
-> If someone claims that it was done with tears and sweat, it is fine by
-> me, and I believe that.
-> 
-> If someone claims that the quality is actually great and it all makes
-> sense, I'd think again about tokenmaxxing, start going to gym and do
-> something to recover the cognitive abilities on top of that :-)
-> 
-> I'm also poet of Claude alike Haikus, so let's put the previous
-> paragraph into nutshell:
-> 
-> 	AI is like a car; but for brains.
+init_user_ns has an immutable [0, (u32)-2] identity map, so every u32 id
+(including (u32)-1) maps to itself.  Return id directly when
+ns == &init_user_ns, matching initial_idmapping(), to avoid smp_rmb()
+and the map_id_down()/map_id_up() call.
 
-My hyperfocus disorder, which makes me "overclock" from time to time, is
-something that I retain normally under control but this really just put
-me into alert mode i.e., I felt that I need to fix this situation before
-anything actually bad happens. Mind the spam but I fixed the thing and
-told my non-political engineering opinion about the topic.
+Results on 256-CPU Hygon C86-4G (CONFIG_USER_NS=y,
+CONFIG_MITIGATION_RETHUNK=y):
 
-I don't feel anything if my patches radiate because of this; as I still
-executed the job properly. And I stop my gym break exactly now so that I
-can stand better code like this (i.e. taking responsibility of my
-hyperfocus disorder, and addressing the issue).
+  getuid()                141.8 -> 128.5 ns    (-9.4%)
+  getresuid()             366.1 -> 326.6 ns   (-10.8%)
+  setfsuid(-1)            167.1 -> 141.6 ns   (-15.2%)
+  fstat() (tmpfs)         437.4 -> 413.0 ns    (-5.6%)
+  fstat() (256 threads)   447.3 -> 485.3 Mop/s (+8.5%)
+  fstat() (CLONE_NEWUSER) 437.6 -> 437.6 ns    (-0.0%)
 
-Br, Jarkko
+Signed-off-by: Li Qiang <liqiang01@kylinos.cn>
+---
+ kernel/user_namespace.c | 38 ++++++++++++++++++++++++++++++++------
+ 1 file changed, 32 insertions(+), 6 deletions(-)
+
+diff --git a/kernel/user_namespace.c b/kernel/user_namespace.c
+index cd748e1..dbdf827 100644
+--- a/kernel/user_namespace.c
++++ b/kernel/user_namespace.c
+@@ -407,6 +407,31 @@ u32 map_id_up(const struct uid_gid_map *map, u32 id)
+ 	return map_id_range_up(map, id, 1);
+ }
+ 
++/*
++ * The uid, gid and projid maps of init_user_ns are statically initialized
++ * to a single identity extent covering [0, (u32)-2] and can never be
++ * written (proc_*_map_write() rejects namespaces without a parent).  A
++ * lookup in them therefore returns its input unchanged: every valid id maps
++ * to itself and (u32)-1, the only unmapped id, is returned as (u32)-1 which
++ * is exactly the lookup failure value.  As the maps never change, the
++ * smp_rmb() pairing with map_write() is not needed either.
++ */
++static inline u32 userns_map_id_down(const struct user_namespace *ns,
++				     const struct uid_gid_map *map, u32 id)
++{
++	if (ns == &init_user_ns)
++		return id;
++	return map_id_down(map, id);
++}
++
++static inline u32 userns_map_id_up(const struct user_namespace *ns,
++				   const struct uid_gid_map *map, u32 id)
++{
++	if (ns == &init_user_ns)
++		return id;
++	return map_id_up(map, id);
++}
++
+ /**
+  *	make_kuid - Map a user-namespace uid pair into a kuid.
+  *	@ns:  User namespace that the uid is in
+@@ -423,7 +448,7 @@ u32 map_id_up(const struct uid_gid_map *map, u32 id)
+ kuid_t make_kuid(struct user_namespace *ns, uid_t uid)
+ {
+ 	/* Map the uid to a global kernel uid */
+-	return KUIDT_INIT(map_id_down(&ns->uid_map, uid));
++	return KUIDT_INIT(userns_map_id_down(ns, &ns->uid_map, uid));
+ }
+ EXPORT_SYMBOL(make_kuid);
+ 
+@@ -442,7 +467,7 @@ EXPORT_SYMBOL(make_kuid);
+ uid_t from_kuid(struct user_namespace *targ, kuid_t kuid)
+ {
+ 	/* Map the uid from a global kernel uid */
+-	return map_id_up(&targ->uid_map, __kuid_val(kuid));
++	return userns_map_id_up(targ, &targ->uid_map, __kuid_val(kuid));
+ }
+ EXPORT_SYMBOL(from_kuid);
+ 
+@@ -491,7 +516,7 @@ EXPORT_SYMBOL(from_kuid_munged);
+ kgid_t make_kgid(struct user_namespace *ns, gid_t gid)
+ {
+ 	/* Map the gid to a global kernel gid */
+-	return KGIDT_INIT(map_id_down(&ns->gid_map, gid));
++	return KGIDT_INIT(userns_map_id_down(ns, &ns->gid_map, gid));
+ }
+ EXPORT_SYMBOL(make_kgid);
+ 
+@@ -510,7 +535,7 @@ EXPORT_SYMBOL(make_kgid);
+ gid_t from_kgid(struct user_namespace *targ, kgid_t kgid)
+ {
+ 	/* Map the gid from a global kernel gid */
+-	return map_id_up(&targ->gid_map, __kgid_val(kgid));
++	return userns_map_id_up(targ, &targ->gid_map, __kgid_val(kgid));
+ }
+ EXPORT_SYMBOL(from_kgid);
+ 
+@@ -558,7 +583,7 @@ EXPORT_SYMBOL(from_kgid_munged);
+ kprojid_t make_kprojid(struct user_namespace *ns, projid_t projid)
+ {
+ 	/* Map the uid to a global kernel uid */
+-	return KPROJIDT_INIT(map_id_down(&ns->projid_map, projid));
++	return KPROJIDT_INIT(userns_map_id_down(ns, &ns->projid_map, projid));
+ }
+ EXPORT_SYMBOL(make_kprojid);
+ 
+@@ -577,7 +602,8 @@ EXPORT_SYMBOL(make_kprojid);
+ projid_t from_kprojid(struct user_namespace *targ, kprojid_t kprojid)
+ {
+ 	/* Map the uid from a global kernel uid */
+-	return map_id_up(&targ->projid_map, __kprojid_val(kprojid));
++	return userns_map_id_up(targ, &targ->projid_map,
++				__kprojid_val(kprojid));
+ }
+ EXPORT_SYMBOL(from_kprojid);
+ 
+-- 
+2.43.0
+
