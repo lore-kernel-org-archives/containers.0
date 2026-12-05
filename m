@@ -1,45 +1,45 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796443350;
-	b=grJhQ2PACNlzGtSNy468mG6E8mVeKjC+Kadniz9zVJUOSfMhBDQ3Ffm6yZ/1y/Qx7f5B
-	 0QMEfJS+9OLVLfHEXwwP0B7sKyeeDfVPtSVITn17WhhbfRJi9KwoOqxfBJJRKAgWAJCO4
-	 QEbclUKe31vDz53CaDCSrfP4jFW92NiaQLMmRrmIRc5PsLs0D4xVabLEIQx7uIfdIP02q
-	 aX+kiosmHSvXgVOR7AAedjuG6RNUczEi5joEJZ6KsXTx1GNQ5awUiiUSI/VqMdcwMmgYH
-	 7Gy/Hv/6d7bkJpwVUBUbNBZ3zNnLajAlmJIqE955QqHaPGSeF2BIZ7oZsmSqqUvrmzA==
+	t=1796443358;
+	b=XEIBsUlVLfWcb0Xde+ZK+ceMFAOqNxYej4eOrmdnF/SG5ScE1Hx9Cbl67ZnG0fB0A/ng
+	 mW0Tva9ACgWw/xGBv0LwkFPo/PdkmeBfkDGj5YZ76JC/QJjxR2iPkKAjZs/4TpvAWHtIz
+	 3Q/9rlVMtHM8n8qX1P7RvDiLy545kVcU8I9sl6gxxzdeeZLYwTewBdquitVei2C64rKiq
+	 Ih0TUUC1AkoFdbRp/MOG/rZqUkAbDQNQj7ZiqLeQf1tXh6WRaK+gK5gjP0ymYGW3SriKJ
+	 jpLT1EcAxvvDnx6VAAInGGcr8f+jHmWXjGzNeJoI6dtw37K6T7eldkcQBpllfXihmWg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796443350;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796443358;
 	h=Received:DKIM-Signature:Content-Type:MIME-Version:Message-Id:
 	 In-Reply-To:References:Subject:From:To:Cc:Date;
-	bh=M08IlqyETf7rzIglDC/pDdY3CJI2WfWIQmF5F71I0SM=;
-	b=F30kQzhz5MrdtRDFjmsIjOpKU68QYV15z8gPPxi6Xw6K/sYIlP88rY2rHwxMMYitUzst
-	 FanZBBSCFoVJkYIFGdF6x8sVTnr6dO7ijvNzUV1OuzE1h6TzI1iIKNjpHLPpgEqPsP+JA
-	 8xjtbW53XoqHP0n1Ilx7ZNo7FjaxdRecOe3IQhXzlRtB8BXraGcrMyBgeqoV6mHJnmeEx
-	 P8dMOyuiLklCTu/AO4K18p2ufAJZQIr2x8Y5B4gzVIVdbSxbF2H6RLrJq2ECEY5eEwL96
-	 nLtkVDJjRRvQwQvcC3kwr07hjAqqNzw+mtNosjgrlzgWgOacx2H1DIKoVVCsh1/8Gnw==
+	bh=7pwynEt60VLm8w7Qm0kGDcrMMqFTKMqkQIqF4jRdSs0=;
+	b=dLaMaRH2TW5U6gWYU05Uovj5NqfKXZwoZnZI97UntloRdImULYFugu7fLvGZcMTayoVa
+	 oNXfk7ctI/8iucExVC2l6pdfkJpPG6nDs6QwHiL5zxru2CX7RmSQ3TkAviPKxDpqbvkfs
+	 +Afquld7XbBfJaztdD1HG6BjmOLQFgzl2tSD6OZVLcsb+HrIkXsp7r9Z3TA/VFF22vYZP
+	 PqaFc/G2VWQ+6dEiZprI0shN6iNy/TclsGqrQznSQaTB3pFwu5ygAVjGiAo9SMPdvGNYH
+	 dbUBg8xL9wLaJLF1tXm4Pxp503Lz9svVpq/B+s0hcQPxiJ7GAvfGFu68dVlPCrVjMdA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=fail reason="signature verification failed" header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=l9BdDFtH;
+	dkim=fail reason="signature verification failed" header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="LjiGm1N/";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 48DE0606A333;
-	Sat,  5 Dec 2026 04:02:30 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A9B27606A335;
+	Sat,  5 Dec 2026 04:02:38 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=l9BdDFtH
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 87CB31F00936;
-	Sat,  5 Dec 2026 04:02:23 +0000 (UTC)
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LjiGm1N/
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E06EA1F00A07;
+	Sat,  5 Dec 2026 04:02:31 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796443350;
-	bh=M08IlqyETf7rzIglDC/pDdY3CJI2WfWIQmF5F71I0SM=;
+	s=k20260515; t=1796443358;
+	bh=7pwynEt60VLm8w7Qm0kGDcrMMqFTKMqkQIqF4jRdSs0=;
 	h=In-Reply-To:References:Subject:From:To:Cc:Date;
-	b=l9BdDFtHLkha+vX8O2NzYdQUcTJ7MP+0ZsB3A+k3cbI3f6JV9BWIpIgE8CJoQAL9Z
-	 QzWGYd6/H4el9yN9FcXT065SPH0JaJ+k0HNXWFmPUFMmJwjgjIB1TDE/f106uWjHMO
-	 hRp2XWDXTo/xkgCQ6YVBJQiIFZJrP2UyKkHkfjmEtXL4RmTCBGbdvhWN9ZCUyPLgzf
-	 UODXvTg7GMvBd/lsG7VnIbZHEFJChxq1KRavz8dbze5tXRbTzg69QO/zgjLeTVwny7
-	 135PK0ZWuntVIbBP003w84k5ssydzIx7mdcqAcvbfi2zM1mR1IMCeKDCvEy5T16KFs
-	 vPPdIBl6Ka5mw==
-Content-Type: multipart/mixed; boundary="===============2596976776024200306=="
+	b=LjiGm1N/ezXS9Pp55CcCHdvFpU1n9i7vcpw4u8iGuC/xYuG4OS/G8Y+zXXoX/525f
+	 UJkP1RWnqx1G3mY1jm3u9qagUmSkRaCgLYNDlKLqg2ui6QaNPhrNsEbScweKpQ0jLc
+	 TxWI0iIchovsI4BMMlJOIHxGWLu1P/Il+6gIT5zPPOWNiua6HY/9kQaySGvohYIoVh
+	 nVhyCLzvpKNWEdGYuyHZPFzWi5mWLhCKpfQrpD/yJZ6FBJQ3RKA1i9wY+P89CNqzJm
+	 iJlP+3+2+EMB5mMu76UHH5j9OfE3VkAK6YY5yuecuiTQ5a7XdrJKMvsc0jDkbdiFjR
+	 hnHzKmNFW4XAQ==
+Content-Type: multipart/mixed; boundary="===============2719597146281391332=="
 X-Mailing-List: containers@lists.linux.dev
 List-Id: <containers.lists.linux.dev>
 List-Post: <mailto:containers@lists.linux.dev>
@@ -49,85 +49,99 @@ List-Unsubscribe: <mailto:containers+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:containers+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Message-Id: <deb3eea29fe95c62e2e3a0dc1fb12e54069adaba2ab511c0b28222a3aab9b398@mail.kernel.org>
-In-Reply-To: <20261205032633.1702772-22-jarkko@kernel.org>
-References: <20261205032633.1702772-22-jarkko@kernel.org>
-Subject: Re: [RFC PATCH v10 21/28] ipc/mqueue: Implement ->set_run() fs_context operation
+Message-Id: <69c9bd0ba7f8a4012dcfcc553ddc7dca76da11f2cf14fbb1c9d56f5273abb00c@mail.kernel.org>
+In-Reply-To: <20261205032633.1702772-21-jarkko@kernel.org>
+References: <20261205032633.1702772-21-jarkko@kernel.org>
+Subject: Re: [RFC PATCH v10 20/28] proc: Implement ->set_run() fs_context operation
 From: bot+bpf-ci@kernel.org
 To: jarkko@kernel.org,fsdevel@vger.kernel.org
 Cc: jarkko@kernel.org,bpf@vger.kernel.org,containers@lists.linux.dev,linux-api@vger.kernel.org,linux-arch@vger.kernel.org,linux-doc@vger.kernel.org,linux-fsdevel@vger.kernel.org,linux-integrity@vger.kernel.org,linux-kernel@vger.kernel.org,linux-kselftest@vger.kernel.org,linux-mm@kvack.org,linux-security-module@vger.kernel.org,aleksa@amutable.com,alex@amutable.com,viro@zeniv.linux.org.uk,ast@kernel.org,akpm@linux-foundation.org,andrii@kernel.org,luto@amacapital.net,arnd@arndb.de,baolin.wang@linux.alibaba.com,bsegall@google.com,brauner@kernel.org,daniel@iogearbox.net,david@kernel.org,dhowells@redhat.com,dwmw2@infradead.org,dave@stgolabs.net,dietmar.eggemann@arm.com,eddyz87@gmail.com,emil@etsalapatis.com,ebiggers@kernel.org,georgia.garcia@canonical.com,giuseppe@scrivano.org,gnoack@google.com,hughd@google.com,ihor.solodrai@linux.dev,mingo@redhat.com,jmorris@namei.org,jack@suse.cz,jgg@nvidia.com,jlayton@kernel.org,jolsa@kernel.org,john.johansen@canonical.com,corbet@lwn.net,josef@toxicpand
  a.com,juri.lelli@redhat.com,kees@kernel.org,kprateek.nayak@amd.com,kpsingh@kernel.org,memxor@gmail.com,lennart@poettering.net,liam@infradead.org,manfred@colorfullife.com,martin.lau@linux.dev,matt@bobrowski.net,mgorman@suse.de,mhocko@suse.com,mic@digikod.net,rppt@kernel.org,neal@gompa.dev,oleg@redhat.com,paul@paul-moore.com,ptikhomirov@virtuozzo.com,peterz@infradead.org,rdunlap@infradead.org,serge@hallyn.com,sergeh@kernel.org,skhan@linuxfoundation.org,song@kernel.org,stephen.smalley.work@gmail.com,rostedt@goodmis.org,vschneid@redhat.com,vincent.guittot@linaro.org,yonghong.song@linux.dev,zygmunt.krynicki@canonical.com,ast@kernel.org,andrii@kernel.org,daniel@iogearbox.net,martin.lau@kernel.org,eddyz87@gmail.com,yonghong.song@linux.dev,mason@kernel.org,ihor.solodrai@linux.dev
-Date: Sat,  5 Dec 2026 04:02:23 +0000 (UTC)
+Date: Sat,  5 Dec 2026 04:02:31 +0000 (UTC)
 
---===============2596976776024200306==
+--===============2719597146281391332==
 Content-Type: text/plain; charset="us-ascii"
 MIME-Version: 1.0
 Content-Transfer-Encoding: 7bit
 
-> ipc/mqueue: Implement ->set_run() fs_context operation
+> proc: Implement ->set_run() fs_context operation
 
-TL;DR: Commit message only: mqueue_init_fs_context() now skips IPC namespace
-capture on reconfigure (fspick, remount) without saying so, and the new
-comment is confusing. Not a bug.
+TL;DR: The procfs gid= change may be an unintended user-visible behaviour
+change: mounts and remounts that worked before (e.g. with pidns= or from an
+ancestor userns) may now fail with -EINVAL. Should it be a separate patch?
 
->     ipc/mqueue: Implement ->set_run() fs_context operation
->
->     mqueue_init_fs_context() captures current->nsproxy->ipc_ns and resets
->     fc->user_ns to ctx->ipc_ns->user_ns, overriding the user namespace
->     delegated by FSCONFIG_SET_RUN and leaving the context bound to the
->     caller's IPC namespace.
->     Wire up mqueue_set_run() to switch ctx->ipc_ns to the target
->     run's IPC namespace, update fc->user_ns to match, and mark mqueue
->     with FS_RUN_MOUNT.
->     Co-developed-by: David Howells <dhowells@redhat.com>
->     Signed-off-by: David Howells <dhowells@redhat.com>
->     Signed-off-by: Jarkko Sakkinen <jarkko@kernel.org>
-
-> diff --git a/ipc/mqueue.c b/ipc/mqueue.c
-> --- a/ipc/mqueue.c
-> +++ b/ipc/mqueue.c
+> diff --git a/fs/proc/root.c b/fs/proc/root.c
+> --- a/fs/proc/root.c
+> +++ b/fs/proc/root.c
 
 [ ... ]
 
-> @@ -453,9 +468,16 @@ static int mqueue_init_fs_context(struct fs_context *fc)
->  	if (!ctx)
->  		return -ENOMEM;
+> @@ -178,7 +180,9 @@ static int proc_parse_param(struct fs_context *fc, struct fs_parameter *param)
 >  
-> -	ctx->ipc_ns = get_ipc_ns(current->nsproxy->ipc_ns);
-> -	put_user_ns(fc->user_ns);
-> -	fc->user_ns = get_user_ns(ctx->ipc_ns->user_ns);
-> +	/*
-> +	 * Reconfiguration keeps the superblock's user namespace and does not
-> +	 * use ctx->ipc_ns, which put_ipc_ns() could be tearing down via
-> +	 * sb->s_fs_info.
-> +	 */
-> +	if (fc->purpose != FS_CONTEXT_FOR_RECONFIGURE) {
-> +		ctx->ipc_ns = get_ipc_ns(current->nsproxy->ipc_ns);
-> +		put_user_ns(fc->user_ns);
-> +		fc->user_ns = get_user_ns(ctx->ipc_ns->user_ns);
+>  	switch (opt) {
+>  	case Opt_gid:
+> -		ctx->gid = result.uint_32;
+> +		if (!kgid_has_mapping(fc->user_ns, result.gid))
+> +			return invalfc(fc, "Invalid gid");
+> +		ctx->gid = result.gid;
+>  		break;
+
+[ ... ]
+
+> @@ -234,8 +241,11 @@ static int proc_apply_options(struct proc_fs_info *fs_info,
+>  	    ctx->pidonly != fs_info->pidonly)
+>  		return invalf(fc, "proc: subset=pid cannot be changed\n");
+>  
+> -	if (ctx->mask & (1 << Opt_gid))
+> -		fs_info->pid_gid = make_kgid(user_ns, ctx->gid);
+> +	if (ctx->mask & (1 << Opt_gid)) {
+> +		if (!kgid_has_mapping(fc->user_ns, ctx->gid))
+> +			return invalfc(fc, "Invalid gid");
+> +		fs_info->pid_gid = ctx->gid;
 > +	}
->  	fc->fs_private = ctx;
->  	fc->ops = &mqueue_fs_context_ops;
->  	return 0;
 
-This isn't a bug, but the changelog only describes the new ->set_run()
-operation and the FS_RUN_MOUNT flag.  It doesn't mention that
-mqueue_init_fs_context() now skips capturing the IPC namespace and
-overriding fc->user_ns when fc->purpose == FS_CONTEXT_FOR_RECONFIGURE.
+Is it intended to change how gid= is handled for every procfs mount and
+remount, rather than only run-bound ones?  The changelog only describes
+->set_run().
 
-That change applies to every fspick() and remount of mqueue, and to the
-re-initialisation done after fsmount(), not only to run-bound contexts.
-For those paths ctx->ipc_ns is now NULL, and fc->user_ns stays as the
-superblock's user namespace.
+The option used to be a u32 converted with make_kgid(current_user_ns(), ...)
+when applied.  It is now converted at parse time by fs_param_is_gid(), and
+the resulting kgid must also be mapped in fc->user_ns, both in
+proc_parse_param() and in proc_apply_options().
 
-The new comment is also hard to follow.  It says ctx->ipc_ns is something
-put_ipc_ns() "could be tearing down via sb->s_fs_info", but neither the old
-nor the new code reads sb->s_fs_info here.
+Mounts that worked before can now fail with -EINVAL when the caller's user
+namespace is an ancestor of the procfs owner and the group is not mapped
+into that owner.  For example, host root runs:
 
-Could the changelog say why the FS_CONTEXT_FOR_RECONFIGURE case is now
-skipped, and could the comment be reworded to say that, unlike proc, mqueue
-does not take the superblock's IPC namespace from sb->s_fs_info?  Or would
-this hunk be better as a separate patch?
+    mount -t proc -o pidns=/proc/<ctr>/ns/pid,gid=<host gid> proc /mnt
+
+against a user-namespaced container.  proc_parse_pidns_param() sets:
+
+    fc->user_ns = get_user_ns(ctx->pid_ns->user_ns);
+
+to the container's user namespace.  If gid= comes after pidns=,
+proc_parse_param() rejects it immediately with "Invalid gid".  If gid= comes
+first, proc_fill_super() -> proc_apply_options() rejects it.  Before the
+patch both orders succeeded and pid_gid was set to the host kgid.
+
+The same happens when host root enters only the container's pid and mount
+namespaces (nsenter -p -m, without -U) and mounts or remounts proc with
+gid=.  For a remount, fc->user_ns is s_user_ns, which is now kept by the new
+FS_CONTEXT_FOR_RECONFIGURE branch in proc_init_fs_context().
+
+Also, gid=4294967295 is now refused by fs_param_is_gid()'s gid_valid()
+check, where before it was silently stored as INVALID_GID.
+
+The stricter rule matches tmpfs, devpts and bpffs and may well be intended,
+but it is a user-visible restriction on an existing mount option, and
+Documentation/filesystems/proc.rst does not mention it.  The s_fs_info move
+in proc_fill_super() and the reconfigure branch in proc_init_fs_context()
+exist only to support this new check.
+
+Should the gid change be a separate patch, with its own rationale and a note
+on the compatibility impact for pidns= and remount users?
+
+[ ... ]
 
 
 ---
@@ -135,4 +149,4 @@ AI reviewed your patch. Please fix the bug or email reply why it's not a bug.
 See: https://github.com/kernel-patches/vmtest/blob/master/ci/claude/README.md
 
 CI run summary: https://github.com/kernel-patches/bpf/actions/runs/47474652355
---===============2596976776024200306==--
+--===============2719597146281391332==--
