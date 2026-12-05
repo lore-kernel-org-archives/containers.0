@@ -1,44 +1,44 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796441288;
-	b=UIvf3Dd2Wn8aU/yJY6NPNmjeHmaXQfdqzX6jFQW4622QOWK0XqiDEn36ANcHwmisyUxh
-	 t/e3J+L6EkVjwKIcbT582MS8hS4Ic1nkAlA6LAdhfvxhXqUDh7fogsCfRvu3V5NGfKmDI
-	 zeDZEDugSqE3NaWCvMWDVC8bmQRMM0hoVKVplOcwqmWYTTLnkfsAu4wGD8g/brlMGUdwp
-	 ziEH7ofs2pDf+ijmgkIDnTg18P+W61SX0QKFnFzv2S0uQ2xORAxxrhaL+7uIOv0H99m4m
-	 XFaf49ahlIJOCoPelItDAc27AfxqxmBjiIF/QN5E6N3fz4Fi6lhFjXDjqAxKjKDTS+g==
+	t=1796441292;
+	b=1sbNA88tKFqxz9lg9zSaF4rhFWoug/InjKzZik9+YmEAIztoWNj8Hs1/6y3fD8Dk0B6l
+	 HBmqZi5pP99ADvhHtLntA4fpnfXvAx68igCv1AotJKs/59BMUCv2baDDKB8+Vs/ZqjLGN
+	 dv4f5BybLlKdyC7xHtl2zfTnrFMmka3Z8rfxJzatKiID0HXOdzQbcOcWPlJfaPO6NPcWp
+	 EGSodjkaRG5b0XZT5YlMAGXO97+WDpskM6Lr+rpTHisFJ6nnFc/1HRROVL+NG2pMFzgdI
+	 0P0neiLOKHbCVMuGer8npkbEdoZuA8R8w7iyojYEgbf1Paagt+gpCrtGk7R7ewu1Jpg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796441288;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796441292;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=7jiMvZAA58AqIxDwzO1QdJZpkwXsP7IdTfZOd7CLBoE=;
-	b=dSYTc+uWkxtD0fmyr78Y0JlthTyFHvz/AYru9cEHOpDOy8Pgr0Bh8dVMC8xwwIhJVFeN
-	 /k7VBUOi2hkwBHUqz1zDDxfJ6Pup3egf/Err4BUGMiVs1owxLl7oQKnNQEtZC6s3387uF
-	 LYsXVMB0ezRokaadE0Ocg6Qbtvm0SqSa2IiYrN2+Xr5KgY21TfiljkfEBoYMb2C6gR+qJ
-	 QqAmG5Y0eW07LNKV7aSp4+PX90lF8fHi0QjQrVhhObW73A58arshcMiEUPXvcFKOqPqoW
-	 lKN06u+wzifyjo6O/fFyc43NwqNzA0wOEFVXs4HXeTNLXwn9KzI9+E6B6R2IQ0ad4Gw==
+	bh=JLHEUOZKskSL43OPPYeORQ0s4oQmjO5EJV2qDJF/wag=;
+	b=fxnUIsvRtsdhD++CIS8oWaVL3tgYW0GBSuUnDl2VeHmFLnzSNeeb7J8hSPH7ZSnQjdl4
+	 1ys+JGf76x8knAFua9MhKnX4MXaeFKff+FRJut3KsltmPwX3nI3ad5U6mI53fFHsfylbs
+	 TfbKK/KYgNjaTnYjrWb+FsgkacUks4v9kA3C+J0+Wj1QkpR3sgO3qUHPPu6W1MehNTmbV
+	 ROELQdI3c9Uy1XJDEVAOThtSViGLyoNIUmYu6OWQCLCJq7oqRoGSrqfUVf/LLwaKGe20w
+	 BLM5zkdOJhmJX1n3QypENhDkGPo0VpM4UPohmuy9DvOZdKWHMVddZ7+tFTBMzuL6zpQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PSQfOutN;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BWVHP0f8;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 37080606A33C;
-	Sat,  5 Dec 2026 03:28:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 13E7160A6F57;
+	Sat,  5 Dec 2026 03:28:11 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PSQfOutN
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 146A51F00A07;
-	Sat,  5 Dec 2026 03:28:07 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BWVHP0f8
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id E371E1F00A17;
+	Sat,  5 Dec 2026 03:28:10 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796441287;
-	bh=7jiMvZAA58AqIxDwzO1QdJZpkwXsP7IdTfZOd7CLBoE=;
+	s=k20260515; t=1796441291;
+	bh=JLHEUOZKskSL43OPPYeORQ0s4oQmjO5EJV2qDJF/wag=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=PSQfOutNpaqJCHWHVCC1U2STGZdXL9gOLcfC2SifbAdtBGSC5JsbKNsRv9AE+1Hn0
-	 EHb0djYp0uaRQHonwqbK4PdND9LaPjseqTblygHM2q7OLPVauG0Kye6xbLfoi2s0Mu
-	 ge3UVyfkrmx0yRPjwK5EEz706kErE1V7269v8fJBCadb4qdtLG2co5WPhpdHfsJKMR
-	 QME+UkENkY8qLmjYVE6JYzWtMhNK/TutJn5uYNAAuBbZhAznhwdvFjc8ARitv7ZGiy
-	 h7TRVgEV+Yext+shSk226Dv5oP8Esy9BTBTHr6nnQBiEE/A0h5rPpdmZXeRzR0ttPP
-	 +gFCgOLzAsIbw==
+	b=BWVHP0f83DMYWTgrZxc5hm1dJIWXsC++J/QJNsJHZ8WOn70ef9Qpv2iCgfjSHRiHF
+	 RRgKrt181Kb2JfFUca+xJd6g8rsiZHoXjH3/EkxaCF2eOefQVEGr7Ow7xe/5G2aMeu
+	 2ACHQSMeT/5CYQi4wiVI21zyXoIZ+HYiYzAooBvbyK3muDGtWnjOnnuheNMHzlxcvx
+	 Cu6muLlShwjJP4IpEo8rTxYYvmN+35xT8TCiqq1pkJxcPmlP7grIoo5AuBEdyeP0R8
+	 KRDQMoBYKqvYGITHfGMNcnVR++gttOzKKmJoxHcWz8bdfapw+XagivMzhFo2d74Yux
+	 NpuDYIOl3QS6g==
 From: Jarkko Sakkinen <jarkko@kernel.org>
 To: fsdevel@vger.kernel.org
 Cc: Jarkko Sakkinen <jarkko@kernel.org>,
@@ -117,9 +117,9 @@ Cc: Jarkko Sakkinen <jarkko@kernel.org>,
 	Vincent Guittot <vincent.guittot@linaro.org>,
 	Yonghong Song <yonghong.song@linux.dev>,
 	Zygmunt Krynicki <zygmunt.krynicki@canonical.com>
-Subject: [RFC PATCH v10 20/28] proc: Implement ->set_run() fs_context operation
-Date: Sat,  5 Dec 2026 05:26:25 +0200
-Message-ID: <20261205032633.1702772-21-jarkko@kernel.org>
+Subject: [RFC PATCH v10 21/28] ipc/mqueue: Implement ->set_run() fs_context operation
+Date: Sat,  5 Dec 2026 05:26:26 +0200
+Message-ID: <20261205032633.1702772-22-jarkko@kernel.org>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <20261205032633.1702772-1-jarkko@kernel.org>
 References: <20261205032633.1702772-1-jarkko@kernel.org>
@@ -134,186 +134,92 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-proc_init_fs_context() binds ctx->pid_ns to task_active_pid_ns(current)
-and resets fc->user_ns to ctx->pid_ns->user_ns, overriding the user
-namespace delegated by FSCONFIG_SET_RUN and leaving the context
-attached to the caller's PID namespace.
+mqueue_init_fs_context() captures current->nsproxy->ipc_ns and resets
+fc->user_ns to ctx->ipc_ns->user_ns, overriding the user namespace
+delegated by FSCONFIG_SET_RUN and leaving the context bound to the
+caller's IPC namespace.
 
-Wire up proc_set_run() to verify that the target run's PID
-namespace is a descendant of the caller's active PID namespace and
-rebind ctx->pid_ns and fc->user_ns accordingly, and mark proc with
-FS_RUN_MOUNT.
+Wire up mqueue_set_run() to switch ctx->ipc_ns to the target
+run's IPC namespace, update fc->user_ns to match, and mark mqueue
+with FS_RUN_MOUNT.
 
 Co-developed-by: David Howells <dhowells@redhat.com>
 Signed-off-by: David Howells <dhowells@redhat.com>
 Signed-off-by: Jarkko Sakkinen <jarkko@kernel.org>
 ---
- fs/proc/root.c | 61 +++++++++++++++++++++++++++++++++++++-------------
- 1 file changed, 46 insertions(+), 15 deletions(-)
+ ipc/mqueue.c | 31 +++++++++++++++++++++++++++----
+ 1 file changed, 27 insertions(+), 4 deletions(-)
 
-diff --git a/fs/proc/root.c b/fs/proc/root.c
-index 7fbbe92bf73a..de14a7933ee5 100644
---- a/fs/proc/root.c
-+++ b/fs/proc/root.c
-@@ -15,6 +15,8 @@
- #include <linux/sched/stat.h>
- #include <linux/module.h>
- #include <linux/bitops.h>
+diff --git a/ipc/mqueue.c b/ipc/mqueue.c
+index 322c3dd98c44..f31df31c5053 100644
+--- a/ipc/mqueue.c
++++ b/ipc/mqueue.c
+@@ -30,6 +30,7 @@
+ #include <linux/audit.h>
+ #include <linux/signal.h>
+ #include <linux/mutex.h>
 +#include <linux/runfd.h>
-+#include <linux/nsproxy.h>
- #include <linux/user_namespace.h>
- #include <linux/fs_context.h>
- #include <linux/mount.h>
-@@ -30,7 +32,7 @@ struct proc_fs_context {
- 	struct pid_namespace	*pid_ns;
- 	unsigned int		mask;
- 	enum proc_hidepid	hidepid;
--	int			gid;
-+	kgid_t			gid;
- 	enum proc_pidonly	pidonly;
- };
- 
-@@ -42,7 +44,7 @@ enum proc_param {
- };
- 
- static const struct fs_parameter_spec proc_fs_parameters[] = {
--	fsparam_u32("gid",		Opt_gid),
-+	fsparam_gid("gid",		Opt_gid),
- 	fsparam_string("hidepid",	Opt_hidepid),
- 	fsparam_string("subset",	Opt_subset),
- 	fsparam_file_or_string("pidns",	Opt_pidns),
-@@ -178,7 +180,9 @@ static int proc_parse_param(struct fs_context *fc, struct fs_parameter *param)
- 
- 	switch (opt) {
- 	case Opt_gid:
--		ctx->gid = result.uint_32;
-+		if (!kgid_has_mapping(fc->user_ns, result.gid))
-+			return invalfc(fc, "Invalid gid");
-+		ctx->gid = result.gid;
- 		break;
- 
- 	case Opt_hidepid:
-@@ -206,6 +210,10 @@ static int proc_parse_param(struct fs_context *fc, struct fs_parameter *param)
- 			errorfc(fc, "cannot reconfigure pidns for existing procfs");
- 			return -EBUSY;
- 		}
-+		if (fc->run_bound) {
-+			errorfc(fc, "cannot override pidns on run-bound procfs");
-+			return -EBUSY;
-+		}
- 		err = proc_parse_pidns_param(fc, param, &result);
- 		if (err)
- 			return err;
-@@ -224,8 +232,7 @@ static int proc_parse_param(struct fs_context *fc, struct fs_parameter *param)
+ #include <linux/nsproxy.h>
+ #include <linux/pid.h>
+ #include <linux/ipc_namespace.h>
+@@ -400,6 +401,20 @@ static struct inode *mqueue_get_inode(struct super_block *sb,
+ 	return ERR_PTR(ret);
  }
  
- static int proc_apply_options(struct proc_fs_info *fs_info,
--			       struct fs_context *fc,
--			       struct user_namespace *user_ns)
-+			      struct fs_context *fc)
- {
- 	struct proc_fs_context *ctx = fc->fs_private;
- 
-@@ -234,8 +241,11 @@ static int proc_apply_options(struct proc_fs_info *fs_info,
- 	    ctx->pidonly != fs_info->pidonly)
- 		return invalf(fc, "proc: subset=pid cannot be changed\n");
- 
--	if (ctx->mask & (1 << Opt_gid))
--		fs_info->pid_gid = make_kgid(user_ns, ctx->gid);
-+	if (ctx->mask & (1 << Opt_gid)) {
-+		if (!kgid_has_mapping(fc->user_ns, ctx->gid))
-+			return invalfc(fc, "Invalid gid");
-+		fs_info->pid_gid = ctx->gid;
-+	}
- 	if (ctx->mask & (1 << Opt_hidepid))
- 		fs_info->hide_pid = ctx->hidepid;
- 	if (ctx->mask & (1 << Opt_subset))
-@@ -261,7 +271,8 @@ static int proc_fill_super(struct super_block *s, struct fs_context *fc)
- 
- 	fs_info->pid_ns = get_pid_ns(ctx->pid_ns);
- 	fs_info->mounter_cred = get_cred(fc->cred);
--	ret = proc_apply_options(fs_info, fc, current_user_ns());
-+	s->s_fs_info = fs_info;
-+	ret = proc_apply_options(fs_info, fc);
- 	if (ret)
- 		return ret;
- 
-@@ -273,8 +284,6 @@ static int proc_fill_super(struct super_block *s, struct fs_context *fc)
- 	s->s_magic = PROC_SUPER_MAGIC;
- 	s->s_op = &proc_sops;
- 	s->s_time_gran = 1;
--	s->s_fs_info = fs_info;
--
- 	if (fs_info->pidonly == PROC_PIDONLY_ON)
- 		s->s_iflags |= SB_I_RESTRICTED_VARIANT;
- 
-@@ -315,7 +324,7 @@ static int proc_reconfigure(struct fs_context *fc)
- 
- 	sync_filesystem(sb);
- 
--	return proc_apply_options(fs_info, fc, current_user_ns());
-+	return proc_apply_options(fs_info, fc);
- }
- 
- static int proc_get_tree(struct fs_context *fc)
-@@ -323,6 +332,21 @@ static int proc_get_tree(struct fs_context *fc)
- 	return get_tree_nodev(fc, proc_fill_super);
- }
- 
-+static int proc_set_run(struct fs_context *fc, struct run *run)
++static int mqueue_set_run(struct fs_context *fc, struct run *run)
 +{
-+	struct proc_fs_context *ctx = fc->fs_private;
-+	struct pid_namespace *target = run->ns->pid_ns_for_children;
++	struct mqueue_fs_context *ctx = fc->fs_private;
++	struct ipc_namespace *ipc_ns;
 +
-+	if (!pidns_is_ancestor(target, task_active_pid_ns(current)))
-+		return invalfc(fc, "cannot set pidns to non-descendant pidns");
-+
-+	put_pid_ns(ctx->pid_ns);
-+	ctx->pid_ns = get_pid_ns(target);
++	scoped_guard(spinlock, &run->lock)
++		ipc_ns = get_ipc_ns(run->ns->ipc_ns);
++	put_ipc_ns(ctx->ipc_ns);
++	ctx->ipc_ns = ipc_ns;
 +	put_user_ns(fc->user_ns);
-+	fc->user_ns = get_user_ns(ctx->pid_ns->user_ns);
++	fc->user_ns = get_user_ns(ipc_ns->user_ns);
 +	return 0;
 +}
 +
- static void proc_fs_context_free(struct fs_context *fc)
+ static int mqueue_fill_super(struct super_block *sb, struct fs_context *fc)
  {
- 	struct proc_fs_context *ctx = fc->fs_private;
-@@ -334,6 +358,7 @@ static void proc_fs_context_free(struct fs_context *fc)
- static const struct fs_context_operations proc_fs_context_ops = {
- 	.free		= proc_fs_context_free,
- 	.parse_param	= proc_parse_param,
-+	.set_run	= proc_set_run,
- 	.get_tree	= proc_get_tree,
- 	.reconfigure	= proc_reconfigure,
- };
-@@ -346,9 +371,13 @@ static int proc_init_fs_context(struct fs_context *fc)
+ 	struct inode *inode;
+@@ -453,9 +468,16 @@ static int mqueue_init_fs_context(struct fs_context *fc)
  	if (!ctx)
  		return -ENOMEM;
  
--	ctx->pid_ns = get_pid_ns(task_active_pid_ns(current));
+-	ctx->ipc_ns = get_ipc_ns(current->nsproxy->ipc_ns);
 -	put_user_ns(fc->user_ns);
--	fc->user_ns = get_user_ns(ctx->pid_ns->user_ns);
-+	if (fc->purpose == FS_CONTEXT_FOR_RECONFIGURE) {
-+		ctx->pid_ns = get_pid_ns(proc_sb_info(fc->root->d_sb)->pid_ns);
-+	} else {
-+		ctx->pid_ns = get_pid_ns(task_active_pid_ns(current));
+-	fc->user_ns = get_user_ns(ctx->ipc_ns->user_ns);
++	/*
++	 * Reconfiguration keeps the superblock's user namespace and does not
++	 * use ctx->ipc_ns, which put_ipc_ns() could be tearing down via
++	 * sb->s_fs_info.
++	 */
++	if (fc->purpose != FS_CONTEXT_FOR_RECONFIGURE) {
++		ctx->ipc_ns = get_ipc_ns(current->nsproxy->ipc_ns);
 +		put_user_ns(fc->user_ns);
-+		fc->user_ns = get_user_ns(ctx->pid_ns->user_ns);
++		fc->user_ns = get_user_ns(ctx->ipc_ns->user_ns);
 +	}
  	fc->fs_private = ctx;
- 	fc->ops = &proc_fs_context_ops;
+ 	fc->ops = &mqueue_fs_context_ops;
  	return 0;
-@@ -371,7 +400,9 @@ static struct file_system_type proc_fs_type = {
- 	.init_fs_context	= proc_init_fs_context,
- 	.parameters		= proc_fs_parameters,
- 	.kill_sb		= proc_kill_sb,
--	.fs_flags		= FS_USERNS_MOUNT | FS_USERNS_MOUNT_RESTRICTED | FS_DISALLOW_NOTIFY_PERM,
-+	.fs_flags		= FS_USERNS_MOUNT | FS_RUN_MOUNT |
-+				  FS_USERNS_MOUNT_RESTRICTED |
-+				  FS_DISALLOW_NOTIFY_PERM,
+@@ -1613,6 +1635,7 @@ static const struct super_operations mqueue_super_ops = {
+ 
+ static const struct fs_context_operations mqueue_fs_context_ops = {
+ 	.free		= mqueue_fs_context_free,
++	.set_run	= mqueue_set_run,
+ 	.get_tree	= mqueue_get_tree,
  };
  
- void __init proc_root_init(void)
+@@ -1620,7 +1643,7 @@ static struct file_system_type mqueue_fs_type = {
+ 	.name			= "mqueue",
+ 	.init_fs_context	= mqueue_init_fs_context,
+ 	.kill_sb		= kill_anon_super,
+-	.fs_flags		= FS_USERNS_MOUNT,
++	.fs_flags		= FS_USERNS_MOUNT | FS_RUN_MOUNT,
+ };
+ 
+ int mq_init_ns(struct ipc_namespace *ns)
 -- 
 2.47.3
 
