@@ -1,44 +1,44 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796478478;
-	b=HpGbRRg4HwmcJ5k8+vsH214LaSAdKB+7h0UEgJOy1tATvnW9pgIDagjueU43hAX5cGjX
-	 ECDzqkbL2jyzXTaeJav8cSLl705pmLH8riAI2AZwndTMCp3NOYQsl79NgNjiBGzt/umSA
-	 UzyStHsw5fLhum3gwS63qCD55vWFO25m1GtGhe8DVT5j/aaZPVz+z+asXFD3RrxV9Ove7
-	 GHkAzFpjJh5E7e4KA/kwd8fNXEWiRARMQcPMcmxfIs3CrJurb/9wAhnVXgYgwSV22VxDZ
-	 Yo/tMq1lqApoP4GOX67mh4kO3VTT0Nzku7PsgnRX7r+gBbQhkGgrUlOfaKPZ2qQGK6w==
+	t=1796478518;
+	b=jhJbv1D/vy8bECEhSxpQducjOKQk4ieTbMbgeB1q1yg+hCCZ4Ndkin73Qp2Xuy7e7sbl
+	 K7bR5yl/C6GmaoyxbPds5CCekI0xfGSoGBXn6lemxgpCqAA7A1t0E24dOGxZnp7bv2fSD
+	 efCbNMOHCuu7teqyfpwpXoYCWZoJJWvCILoHk4bjxjiau8JgE3EbG5eD/SvtU1bnePumK
+	 AyEPaDB3DSExXQOvpzDn9jNjRBGCSlMjsPuZnGoXGrosgTfCH9jS6e+ZH97DdjTOva8xw
+	 ePqpeA9SIJdHxNiPub8oaDjk/eG9RDjxVXcbaJrpDtaejc1GuAiWDFLx4rTCxfc0NaA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796478478;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796478518;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=M7j1Gm2rp4TdsoAnBwfInA3YviTUwETXiNAvmzXSwMU=;
-	b=tBoeu8jtj+e5P7e63i5OVGlqksbW3NihNKTVxXQxUamtjq6QJrAgyoXh3idt+wIXR1bB
-	 9ffOKOsM2Y9i9zCauwQYNWZUrFLctIZr0H1pBdN+KjcqKON9NogmETduNrUjhwVbj5ExF
-	 VfH/K1/Hyj0JmjyCZ3k1S9Qw8bCQkLYY0V+QtZrkxv0FfUvVS1ycuxqyNettC1Edjvrfl
-	 N4+An0PnSzNkRqe8tprDHvsvjB55/Rw/YEBtDm40bNcCo1ioFGVicYAYkmsZq47j1ccGM
-	 5p1OSsdkbAuntlZA2yuULe2qrmwbkPajPz87O3Bt/nnAlTfRQPvuYZQBEOZIYJDLpjw==
+	bh=2XyqquD9NNigkFF6akKaGJriJhm3d0keQlGwu5bkeYE=;
+	b=BocEjoh6O7Ts4jc8Kht3XCZuAF4fSH9UYFpAyosBJz8J6O7zYxAjq1vaaKGK4shfBtGE
+	 /CFzcNig3YAXep77GUg810bvnbVptXrAP5CPwcRQjYeK5RATP6mp3xCZB2r9DpA2cRocZ
+	 FFmOMH9/lCZw5hbrM30HQWBLh/5Gj/OTKJ/w+QvcHCDTJTlf6MyAvY0sn4ldyGbFVjdxL
+	 AT/UxqL7AQLVLEWY4wCvTICGDJNtAQpAzQ723xlM2i2AZTcn1iSY54wOR4qIu2uDEwmY1
+	 8yCa49Ombcpc0viJYMah4wG7uijYACF1c7GpthW+/2WFnTJ87FPuh0YfU6t/N8VuDiw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="QksiQP/W";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PKMqTG+C;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id A8FEB606A332;
-	Sat,  5 Dec 2026 13:47:58 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 472A1606A322;
+	Sat,  5 Dec 2026 13:48:38 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QksiQP/W
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id C27271F00A13;
-	Sat,  5 Dec 2026 13:47:57 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PKMqTG+C
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 34D7C1F0092B;
+	Sat,  5 Dec 2026 13:48:37 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796478478;
-	bh=M7j1Gm2rp4TdsoAnBwfInA3YviTUwETXiNAvmzXSwMU=;
+	s=k20260515; t=1796478517;
+	bh=2XyqquD9NNigkFF6akKaGJriJhm3d0keQlGwu5bkeYE=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=QksiQP/Wr9Elwhdkk6IL5nrdGhCYlNilrkNQatw0G6L6o1SCnA2QW227v9C+lslnF
-	 gvHaayGD3P+MzLpgimUiHeSz74W7HBTk4OEAFcQhDMT9QLpstFcnW5IZGvwRvjcmLj
-	 +98SawQDMjkLhllSlRTeP1OwTojG2QnyIpt3CNg7tzHiGbdF4d96SO7rmjId8cY+Gr
-	 0oJACNUBh0bzAVDSCX+GzTiut0SC8CbEBCsNFFzxriu9UJcSKlj3pnz279wphF9zaH
-	 frFpZF1HY+rHdsLd5LGYRLYogpsox3x+24BYWz0pzJb0zTslE3LXByaykEUIawUEjD
-	 imedTVa8d190w==
+	b=PKMqTG+CSlPJDDybvG5/rvHG/1zXeq3oeQD/sOKOuOqcOy/Z8QHCbiZW9IMM2QxfL
+	 g2+H3orcCXLNtg1q2iezfLm1fR85yvfJrd8YV78xNDiiwMvnuCF0VD+JlA3rPvGXSi
+	 s7lBmU7jJx+oNraliqeCVA24T92sDy0n/cWJywl8W1LVMaW+SYfKHeWDbpIaiLpLM+
+	 nfunLz94Cyk0xHcA9kzG6VIWvT/Q2if5ERENW7FCGDja6cYOD9ejwpyeUonXN25DC0
+	 8QqLlBDcmJCSPkp2IQNdgxZoH0tTREkTRyGfmeyqr0yEVVqRyLJFqrJDyiU0QtRHoE
+	 8rMV94D/KTQCQ==
 From: Jarkko Sakkinen <jarkko@kernel.org>
 To: linux-fsdevel@vger.kernel.org
 Cc: bpf@vger.kernel.org,
@@ -115,12 +115,12 @@ Cc: bpf@vger.kernel.org,
 	vincent.guittot@linaro.org,
 	yonghong.song@linux.dev,
 	zygmunt.krynicki@canonical.com
-Subject: Re: [RFC PATCH v10 03/28] mount: Add mnt_ns_get_root()
-Date: Sat,  5 Dec 2026 15:47:52 +0200
-Message-ID: <20261205134752.1870035-1-jarkko@kernel.org>
+Subject: Re: [RFC PATCH v10 04/28] mount: Enforce mount_too_revealing() for foreign mntns
+Date: Sat,  5 Dec 2026 15:47:58 +0200
+Message-ID: <20261205134759.1870065-1-jarkko@kernel.org>
 X-Mailer: git-send-email 2.47.3
-In-Reply-To: <20261205032633.1702772-4-jarkko@kernel.org>
-References: <20261205032633.1702772-1-jarkko@kernel.org> <20261205032633.1702772-4-jarkko@kernel.org>
+In-Reply-To: <20261205032633.1702772-5-jarkko@kernel.org>
+References: <20261205032633.1702772-1-jarkko@kernel.org> <20261205032633.1702772-5-jarkko@kernel.org>
 X-Mailing-List: containers@lists.linux.dev
 List-Id: <containers.lists.linux.dev>
 List-Post: <mailto:containers@lists.linux.dev>
@@ -135,24 +135,33 @@ Content-Transfer-Encoding: quoted-printable
 diff --git a/fs/namespace.c b/fs/namespace.c
 --- a/fs/namespace.c
 +++ b/fs/namespace.c
-@@ -6949,6 +6949,18 @@ static void mntns_put(struct ns_common *ns)
- 	put_mnt_ns(to_mnt_ns(ns));
- }
+@@ -6821,6 +6821,7 @@ static bool mnt_already_visible(struct mnt_namespace =
+*ns,
+ 		return false;
 =20
-+/**
-+ * mnt_ns_get_root - Get the live root of a mount namespace
-+ * @mnt_ns: Non-anonymous mount namespace with an active reference held
-+ * @root: Storage for the referenced root path
-+ *
-+ * On success the caller must release @root with path_put(). If no filesys=
-tem
-+ * covers the initial root, clear @root and return -ENOENT. On lookup fail=
-ure,
-+ * leave @root unchanged.
-+ *
-+ * Context: Sleepable, without namespace_sem or mount_lock held.
-+ * Return: 0 on success or a negative error code.
-+ */
- int mnt_ns_get_root(struct mnt_namespace *mnt_ns, struct path *root)
- {
- 	int err;
+ 	guard(namespace_shared)();
++	guard(mount_locked_reader)();
+ 	hlist_for_each_entry(mnt, &ns->mnt_visible_mounts, mnt_ns_visible) {
+ 		const struct super_block *sb_visible =3D mnt->mnt.mnt_sb;
+ 		struct mount *child;
+@@ -6836,8 +6837,7 @@ static bool mnt_already_visible(struct mnt_namespace =
+*ns,
+ 		if (sb_visible->s_iflags & SB_I_RESTRICTED_VARIANT)
+ 			continue;
+=20
+-		/* A local view of the mount flags */
+-		mnt_flags =3D READ_ONCE(mnt->mnt.mnt_flags);
++		mnt_flags =3D mnt->mnt.mnt_flags;
+=20
+ 		/* Don't miss readonly hidden in the superblock flags */
+ 		if (sb_rdonly(mnt->mnt.mnt_sb))
+@@ -6865,7 +6865,7 @@ static bool mnt_already_visible(struct mnt_namespace =
+*ns,
+ 		list_for_each_entry(child, &mnt->mnt_mounts, mnt_child) {
+ 			struct inode *inode =3D child->mnt_mountpoint->d_inode;
+ 			/* Only worry about locked mounts */
+-			if (!foreign_ns && !(READ_ONCE(child->mnt.mnt_flags) & MNT_LOCKED))
++			if (!foreign_ns && !(child->mnt.mnt_flags & MNT_LOCKED))
+ 				continue;
+ 			/* Is the directory permanently empty? */
+ 			if (!is_empty_dir_inode(inode))
