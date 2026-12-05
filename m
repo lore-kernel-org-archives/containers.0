@@ -1,44 +1,44 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796441315;
-	b=UASEWS7C/NeLfVytZKqWit1XBHRi4ABEbRT4S9AFaBzWfhK7r5xw1NEQf91vQChYCx21
-	 iB9LusTUggv2lx6uKEV9tE7q9ToSnlY3cr5we9ITeaTO06EqqaxeHPWuL59oLcrZfTlUV
-	 mSQOAhP4PzEvsP6z29ZroXaY3q8aut+r3d/6z2ZKrSlMRXBE4KSy2JPci1ZdvHt9v1lvH
-	 MiRzm24cxGrMsQKpQtwgKJiXPY/mDvjL5CB+bfRaW9knZuOfkQx/eBRGcRqN/1gwuqojL
-	 2NINhtf99q9Q7P0UK6JGLqixww7J8wsGy8hwTreRUb7HbqmfiTGa8ddn6jfseplXFqw==
+	t=1796441319;
+	b=USKJK1MKnbhCzz3QuQTJpI6/aA/+Enb5xGE++ptv4o7Fr/Rol6e3NVSYYj+LBg1Q0x+S
+	 +xZaP9r/YC9NnacmQGPOAdysG0dAApiKt1XtYUT4tspupRVE3lbwXVd1xXdzjr7uH7Xlv
+	 gL0ymdqHQH7ogjtRu2BKhaeW35dK6I3AQR3XjPi9sCqVj1jQnE+ql+bDgtkQw1ex/aFP5
+	 7bln+sfPYItfEgomJ8jcU9B64XMFkdez8c97lNn7f4C3/Z1XWHYITIJH57uZrUoTwICFF
+	 6ChPFlvA2zX6BB1PcANhAAgNcLdlu5BEfbfuWLcB0mfFEnQqX4bQ0ZeEvT0ok9ZRJvA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796441315;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796441319;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=Sq+AI/3M8qVawkNWvYSiTZIe+Sown3GaU1lyYnn3Jgo=;
-	b=aUMI40KAwZ0+n/ZByAnu8w9olXm6Jgp38XAHQxLafVPCzkLuMTwQO6vgvZfG9t4PTxQq
-	 eYLxB+QnbLIoS1LadAvUxVS3lWhnIKvaWrUW/VUeBFYaN/YJ4igTbgdXmBnUJXlrqzS9s
-	 67lGLonItN+MbwNle9opGQY2PMaSjRJ83UogHTnbPoknu3GrfFywqx3GcWJuSrB90AOhj
-	 p0EUCQw/krz+8GWlCDOd6N/1JH7e5YRK1c6+Ikdb/GVptzVvnLUzaW0qlNQVw9OwPRp5s
-	 c2nXBjFK+6WrLG2kYnhLf2Q44SpzKS3K7vhNNJnBKclSSD4hHuZkfEEnG8BV82jZ1XA==
+	bh=qfSRkkyjnk2ycCjcav6TQIvo0AFJ/vgddQa81NRPMzI=;
+	b=gIjbe8v5tDGIaE/oQ/zIdHf7ZEFD/pChKrYyadf0U0fWcLHh7vB1zNp9MR4+lVDwgj6w
+	 RgMPtO2ZRHlOqWp/tOqBMx3xE8czweb42o5WYI4gFbc+H0Xgs6XEwIz1t0etX0g0/Z3ng
+	 YV0//oTwgrxbaVd4ERQNJfceEYhx8MXgFmA1Xt0nt7zSjTwiK3XFeQ47E65G8mNMPAmlI
+	 UrqaI3x0seM8pD+VMjs1gRj0x2tJwsIUo1UTJ96ZQwYB3cdKN66UrCJUfJQRkeudvyaAn
+	 kscZ85ndRI3BMa/hd+kbPVcW7pgWYn0ynAHcPqwVzc8lHYJrrQmgGGBKiZ9z4A07Btw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Aqd0llBR;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=W7j4saV1;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 613F7606C2BD;
-	Sat,  5 Dec 2026 03:28:35 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 2CA0F606D018;
+	Sat,  5 Dec 2026 03:28:38 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Aqd0llBR
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 367551F00A25;
-	Sat,  5 Dec 2026 03:28:34 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=W7j4saV1
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 14A0F1F00A1C;
+	Sat,  5 Dec 2026 03:28:38 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796441315;
-	bh=Sq+AI/3M8qVawkNWvYSiTZIe+Sown3GaU1lyYnn3Jgo=;
+	s=k20260515; t=1796441318;
+	bh=qfSRkkyjnk2ycCjcav6TQIvo0AFJ/vgddQa81NRPMzI=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Aqd0llBRYA2yhK7m1rYOebQAsH2FMZocHrgCE11CRCuB0j/f8vImS7PpDZz0Byr5g
-	 AXXkXfzcB9ePZWuZYwjhUTAHhMyBm7MucugPsNPpFkyOJ6ri2CMvbpvizyoi8EX65n
-	 Jd+3AuLHhxUfd3or7oZf5W+kLzba1yqaNafW7fq3DmY50iFysZvUPeChL9S6Qpf/Xs
-	 d2+1P4ojuAioTJMsvPWRNIc6NGqcjIE2hzIwWNL5tbUoiJYM6ShJ5LtWu8QwmsNw0k
-	 wSYfaYVX1/Tx2ML35x/dB7b8MkNNsSRYuRB1hl1NnXrTc6Na6B9azyeQZK2zlepIvI
-	 UiYqHCemHbECw==
+	b=W7j4saV1+Te6sTIVQFQgb62YXGnvkKNhhUnRSeIP4Y6DwdcoPrRZsDI/qNZ2+ciMK
+	 PvSYRKvVjzt9DxZ9Eqs7Y21wnBDCuVN+TNmj2fJ8viDQtvbkcLJDpEP0zBgK8X6FT/
+	 bjP435dkuLRb30w67CEQ7YMqUwqhlyYnQUwDmS5GwT+jPTeDppJdTHIxMIqRGpJF3T
+	 vTLTjK/esaO7ECznal4oZaXgrRWp/tf8JzK7UB41sqdm8EFMS5EXkL6fcnqSOx7wg0
+	 xr0YeKqKqqt6naN8zW+uN9aU5f7XrPNWO159Sc3Z5Ltdy4e8tsJya6Tcb2TYiw484p
+	 uh4j4R6GPp97A==
 From: Jarkko Sakkinen <jarkko@kernel.org>
 To: fsdevel@vger.kernel.org
 Cc: Jarkko Sakkinen <jarkko@kernel.org>,
@@ -117,9 +117,9 @@ Cc: Jarkko Sakkinen <jarkko@kernel.org>,
 	Vincent Guittot <vincent.guittot@linaro.org>,
 	Yonghong Song <yonghong.song@linux.dev>,
 	Zygmunt Krynicki <zygmunt.krynicki@canonical.com>
-Subject: [RFC PATCH v10 27/28] docs: Include runfd kernel-doc in the userspace API manual
-Date: Sat,  5 Dec 2026 05:26:32 +0200
-Message-ID: <20261205032633.1702772-28-jarkko@kernel.org>
+Subject: [RFC PATCH v10 28/28] MAINTAINERS: Add entry for RUNFD
+Date: Sat,  5 Dec 2026 05:26:33 +0200
+Message-ID: <20261205032633.1702772-29-jarkko@kernel.org>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <20261205032633.1702772-1-jarkko@kernel.org>
 References: <20261205032633.1702772-1-jarkko@kernel.org>
@@ -134,111 +134,35 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Add a page that pulls in existing kernel-doc and link it from the
-userspace API index.
+Record maintainership and mailing list routing for runs across
+their uAPI headers, core implementation, and documentation.
 
 Signed-off-by: Jarkko Sakkinen <jarkko@kernel.org>
 ---
- Documentation/userspace-api/index.rst |  1 +
- Documentation/userspace-api/runfd.rst | 77 +++++++++++++++++++++++++++
- 2 files changed, 78 insertions(+)
- create mode 100644 Documentation/userspace-api/runfd.rst
+ MAINTAINERS | 10 ++++++++++
+ 1 file changed, 10 insertions(+)
 
-diff --git a/Documentation/userspace-api/index.rst b/Documentation/userspace-api/index.rst
-index a68b1bea57a8..01972f764ffc 100644
---- a/Documentation/userspace-api/index.rst
-+++ b/Documentation/userspace-api/index.rst
-@@ -17,6 +17,7 @@ System calls
-    :maxdepth: 1
+diff --git a/MAINTAINERS b/MAINTAINERS
+index 0308f4f17cd8..9076380f04e7 100644
+--- a/MAINTAINERS
++++ b/MAINTAINERS
+@@ -24597,6 +24597,16 @@ L:	linux-rdma@vger.kernel.org
+ S:	Maintained
+ F:	drivers/infiniband/ulp/rtrs/
  
-    unshare
-+   runfd
-    futex2
-    ebpf/index
-    ioctl/index
-diff --git a/Documentation/userspace-api/runfd.rst b/Documentation/userspace-api/runfd.rst
-new file mode 100644
-index 000000000000..db6f2631d97a
---- /dev/null
-+++ b/Documentation/userspace-api/runfd.rst
-@@ -0,0 +1,77 @@
-+.. SPDX-License-Identifier: GPL-2.0
++RUNFD (CONTAINER RUN DESCRIPTORS)
++M:	David Howells <dhowells@redhat.com>
++M:	Jarkko Sakkinen <jarkko@kernel.org>
++L:	linux-fsdevel@vger.kernel.org
++S:	Maintained
++F:	Documentation/userspace-api/runfd.rst
++F:	include/linux/runfd.h
++F:	include/uapi/linux/runfd.h
++F:	kernel/runfd.c
 +
-+===========
-+runfd uAPI
-+===========
-+
-+Overview
-+========
-+
-+.. kernel-doc:: kernel/runfd.c
-+   :doc: Overview
-+
-+Lifecycle
-+=========
-+
-+.. kernel-doc:: include/linux/runfd.h
-+   :identifiers: runfd_state
-+
-+Flags
-+=====
-+
-+.. kernel-doc:: include/uapi/linux/runfd.h
-+   :identifiers: runfd_flags
-+
-+Ioctls
-+======
-+
-+.. kernel-doc:: include/uapi/linux/runfd.h
-+   :doc: RUNFD_GET_NSFD
-+
-+.. kernel-doc:: include/uapi/linux/runfd.h
-+   :doc: RUNFD_SHARE_NSFD
-+
-+System calls
-+============
-+
-+.. kernel-doc:: kernel/runfd.c
-+   :identifiers: sys_runfd
-+
-+Process creation
-+================
-+
-+.. kernel-doc:: kernel/runfd.c
-+   :doc: CLONE_INTO_RUN
-+
-+Process waiting
-+===============
-+
-+.. kernel-doc:: kernel/runfd.c
-+   :doc: P_RUNFD
-+
-+Signal delivery
-+===============
-+
-+.. kernel-doc:: kernel/runfd.c
-+   :doc: pidfd_send_signal
-+
-+Filesystem configuration
-+========================
-+
-+.. kernel-doc:: fs/fsopen.c
-+   :doc: FSCONFIG_SET_RUN
-+
-+Mount tree installation
-+=======================
-+
-+.. kernel-doc:: fs/namespace.c
-+   :doc: MOVE_MOUNT_T_MNTNS
-+
-+User namespace ID mapping
-+=========================
-+
-+.. kernel-doc:: include/uapi/linux/nsfs.h
-+   :identifiers: userns_idmap_extent userns_flags userns_idmap
-+
-+.. kernel-doc:: kernel/user_namespace.c
-+   :identifiers: userns_set_idmap
+ RUNTIME VERIFICATION (RV)
+ M:	Steven Rostedt <rostedt@goodmis.org>
+ M:	Gabriele Monaco <gmonaco@redhat.com>
 -- 
 2.47.3
 
