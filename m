@@ -1,45 +1,45 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796489809;
-	b=4rfZpbuLQpuROY4CC/Q5Ru7dBhSA77GqmIbjgJlRsve1qgZhXlzUPnp/K3EKLkuBGriU
-	 Gmh9QqwkJZA73TnwnhviaDL8iu0qFk2R3elrEJy5I44zTb3NOhVEfIM6FKd43VMbe97Ix
-	 2uF3b0zfK9IkPLzulPMyu5LIO76ER00JeGuJ9TNAPC1SnGgsCRzeEcJSrVuznTH3Tnqis
-	 Vz8ncpfDUZbHbjc5J7xJx2qgPjlQ33aHeSCsARYmKOGSH8p5FwAu3u/p2q1OltQgz1+34
-	 Ik+jzKj9mInNUAkKbCKXFSUQA6mfXjDKMTF5x4WLbuKXVoB5RyuO3Lwh0BLZvMZizXw==
+	t=1796491179;
+	b=R3fuGUWxPHKP6CtF5G+F+Q8R2BxDDhJqpGgW5tmAZR271F/h0yB4XoBidrx1fPKNEjUz
+	 CqnrtCtur4MITzLWrKffjDxBvhazcw0lPV+ZfzKCPyIXVLwPIzDMJrEkwdJdHGg/UUK86
+	 AOiAU0dmfLh0KxGbRFhX7p4tR0aywsgA6uZDADXkpgnsKe96ewc/4lBwZRQLZ/Mg70pt7
+	 6qUumTIIiJGk3b+DMdEnJ4CIXV5CL2LGwzhqMImM/l1Hc1Ripz74LArxPT2agl8vYjE4g
+	 1BrDUFcDCBxpPr8FJxm9F1GW89iOrgTUrki9O8Pkmx9fJAMebKWkIPKXMORjvGe+jrA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796489809;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796491179;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=pM7fAyd08hLjRtvfX1cxPpWOpKXkRoi3X998fxR+7Ho=;
-	b=OLLbktthAJII1Ok9xFIu/FN6NnF5lWOLTsO/U7z8w7WWF+ml7FKzJkXVhjKFjWfO3oPG
-	 RDn9IWX5qCM11Onv4+3Zs6+6pTvB2QJ6TuGdM9YX8pjMNlGYfNIylv4yD+q+82x8rLleQ
-	 4B+8uJho923YzWq+FedV4fb/Cbl0GRb2KKDHEQHG0hwDGhw7/hJqe1nG7TxIylEPmen5C
-	 QhpKxggx+5UN3gfG0DFyJRK/83+uCAZJj9YBkif8+b0wnHGA6p/0frWnjK+mIIgEIl8oq
-	 /wjGU/C8yGcRfI6MaN0205p2eplBh/9wRKVvjyO/3ClTKndLxKplEuzo+uKstSpbDhg==
+	bh=aj8aBIiIVXUJTFUtOQZbeps84ZraZ0MyINj4FUZz3uI=;
+	b=2tkReKj8LLLoTZGpuNau+kO+1Csn5XENah67v37/6WczcAQTCQpz7xEPjYKZTeJeEO47
+	 Nc39eVdu3SLxumDKdTF7BiS9+Ntwr8Lk7qWmZbhhbOmqIrsmBYqNh30lRGNVHPCiRE1Hz
+	 B550wi5A6oQlUrCkdHAK8sLW41WtwCrMqDq0V8ZWQlTUUG+X0FYRm71jbliBWHOQitu6+
+	 gKzBz8OBTzpcywY5CafCF/sdkvChSP6XUuyMKe8Sn3uwu5LugFC/AmQFW4YLS2i0B2EIW
+	 8UpOHrbPOJ9ueH6Ycdln3sEW1TjIiQE+NqEQlEOHOXWjfoqMpHyqS5YfC4lArfXmg/A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NE4Dqy76;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MHF62Uhy;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id C8ED2606A31F;
-	Sat,  5 Dec 2026 16:56:49 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 33D34606A31F;
+	Sat,  5 Dec 2026 17:19:39 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NE4Dqy76
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 7D4281F0092B;
-	Sat,  5 Dec 2026 16:56:48 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MHF62Uhy
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 4FA1F1F00936;
+	Sat,  5 Dec 2026 17:19:38 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796489809;
-	bh=pM7fAyd08hLjRtvfX1cxPpWOpKXkRoi3X998fxR+7Ho=;
+	s=k20260515; t=1796491179;
+	bh=aj8aBIiIVXUJTFUtOQZbeps84ZraZ0MyINj4FUZz3uI=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=NE4Dqy76rZKIkHSileniyQfZEf5BlB+wWvH2M5vcGZRHWDXD/LXa5rw99bNAKdKyd
-	 VixPYbZeqv66uxWyNT48kWukS2RSQdhGxWlxp6cMQMtYT5j+llX53lbqjL/T6whc1k
-	 9LrXQw10zSiY54SNRXbApTAxuBdyZX6nkQ54Jj4SZwjUaHQlMEbWOk28oDtW03daWJ
-	 TSLCSjKZMol4Iy85gEZuvPsVPkX1vyeXhkqEiRjqYikJv07KPEY/1bXg4CzJHT1Vh6
-	 Qj5wohjfGK3b8m9r+/lFtUo/WG3VZWu/u52JYDZpjQWJjTtiVeSdhgfs019/pFf2bq
-	 szU4JxGhhVjNw==
-Date: Sat, 5 Dec 2026 18:56:45 +0200
+	b=MHF62UhyXQg4fxh81Y1fkBDwzthJBzs7iA/U2T/zzjVPxwPKXC0CK5vfuwqFLh4lw
+	 ogTMhDJPgejWs5DebgnZvYrvnDjwJKUerulvHak1WSX01IiWYk4bQH0B//PoyMddDv
+	 t0hXPPg0Lpac4ppnHVV6yvJzUG5bC7j6k+yF5kFcpJ+Hq8Z/ZcfPZgSghDhRwc4svp
+	 8R8a5E/1veW4tB7CPld+Dtwwmwx24zEHXT4nnZ1zELQhlTF/AW8h090cGT5BTGpWct
+	 SH358DEGnUGGwItcHjonPvQk7IV7Py48JhAgp1tsrfcjpU1qPnqRFa+rA2OMu1ByPD
+	 wfPMNPdzbeWTg==
+Date: Sat, 5 Dec 2026 19:19:35 +0200
 From: Jarkko Sakkinen <jarkko@kernel.org>
 To: fsdevel@vger.kernel.org
 Cc: bpf@vger.kernel.org, containers@lists.linux.dev,
@@ -105,8 +105,9 @@ Cc: bpf@vger.kernel.org, containers@lists.linux.dev,
 	Yonghong Song <yonghong.song@linux.dev>,
 	Zygmunt Krynicki <zygmunt.krynicki@canonical.com>
 Subject: Re: [RFC PATCH v10 00/28] runfd: Staged namespace execution
-Message-ID: <axRCTbaneaPNOEBz@kernel.org>
+Message-ID: <axRHp_BTYeH7nDFg@kernel.org>
 References: <20261205032633.1702772-1-jarkko@kernel.org>
+ <axRCTbaneaPNOEBz@kernel.org>
 X-Mailing-List: containers@lists.linux.dev
 List-Id: <containers.lists.linux.dev>
 List-Post: <mailto:containers@lists.linux.dev>
@@ -118,33 +119,51 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261205032633.1702772-1-jarkko@kernel.org>
+In-Reply-To: <axRCTbaneaPNOEBz@kernel.org>
 
-On Sat, Dec 05, 2026 at 05:26:05AM +0200, Jarkko Sakkinen wrote:
- > v10:
-> - Reduced to *SINGLE* new syscall.
-> - Rename nsexec_open() to runfd() and update the related interface names.
-> - Replace userns_set_idmap() with the NS_SET_IDMAP ioctl on the user
->   namespace descriptor.
-> - Drop the in-tree nsexec selftests and package the standalone ucells
->   runner in the Buildroot runfd image.
-> - Include the runfd kernel-doc in the userspace API manual and register
->   the ioctl range in a separate patch.
+On Sat, Dec 05, 2026 at 06:56:49PM +0200, Jarkko Sakkinen wrote:
+> On Sat, Dec 05, 2026 at 05:26:05AM +0200, Jarkko Sakkinen wrote:
+>  > v10:
+> > - Reduced to *SINGLE* new syscall.
+> > - Rename nsexec_open() to runfd() and update the related interface names.
+> > - Replace userns_set_idmap() with the NS_SET_IDMAP ioctl on the user
+> >   namespace descriptor.
+> > - Drop the in-tree nsexec selftests and package the standalone ucells
+> >   runner in the Buildroot runfd image.
+> > - Include the runfd kernel-doc in the userspace API manual and register
+> >   the ioctl range in a separate patch.
+> 
+> LSM pollution is the next potential target of redundancy now that
+> syscall pollution has been fully addressed.
+> 
+> At least these are low-hanging fruit:
+> 
+> 1. security_runfd_free() is redundant against namespace_free().
+> 2. security_runfd_share() should be replaced a shared hook with
+>    Landlock, which already contains an equal hook.
+> 
+> I'll address this and then I don't know i.e., need to see first 
+> how LSM surface appears after these updates.
+> 
+> My goal is to squeeze this patch set around 2000 LOC but not
+> sure if that is possible :-) A realistic bet would be something
+> like 2300 LOC of added complexity but let's see how this goes.
 
-LSM pollution is the next potential target of redundancy now that
-syscall pollution has been fully addressed.
+A patch set could not get much more legal-safe core feature patch set than
+this. It has back-trackable source of origin starting from 2017, and has
+been ever only hosted by git.kernel.org.
 
-At least these are low-hanging fruit:
+I believe it all started from the input of a Netflix engineer at LPC
+2016 that I also had a hallway discussion with. He complained about
+having to spawn VM per stream. Soon after David's patches appeared. And
+Netflix has switched to FreeBSD Jails since. I would bet that David
+met the sam guy.
 
-1. security_runfd_free() is redundant against namespace_free().
-2. security_runfd_share() should be replaced a shared hook with
-   Landlock, which already contains an equal hook.
+The progress has been moved slowly but steadily with multi-annual
+pauses now a full decade cycle as LPC 2016 was at late November.
 
-I'll address this and then I don't know i.e., need to see first 
-how LSM surface appears after these updates.
-
-My goal is to squeeze this patch set around 2000 LOC but not
-sure if that is possible :-) A realistic bet would be something
-like 2300 LOC of added complexity but let's see how this goes.
+This is why a legit and backtrackable re-use is so awesome. No matter
+what you start with, you're always on path from "more broken" to "less
+broken".
 
 Br, Jarkko
