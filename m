@@ -1,44 +1,44 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796478532;
-	b=IR8MJV96gCJdGtmZ3fhCg+YPuWv1xAm4ZGQI5yHCOCxmy3c7X3VNAM3X39CYAETxXRkb
-	 7BzYPIDmqHz/guofG+R+j8FwPyg9JofNsFacGULh9zoZCZAv1R9v/BlN+5VSDKHUY7Cma
-	 jiwaT09lMrb9FKqLPKn1LDOlUQu3JC86W/apxPelLKJELhrrXR9MP7qmFj9ZIRXsUjT9b
-	 oFVV6aMwCFZuZNU3LzQ5KgejNTnH/HgliDR9l7/wkeyEPbReG93DEEIUuzkbQwSCeNLYZ
-	 KRfSsvujJVG4Xl44B1fmHtmHbM9pyR2yUFxkna5nm3PAC//iMMKwoC9YbPjr8jqhbbg==
+	t=1796478537;
+	b=tkCMc5B0T9KvCfRDihgf23nnKUX8M9dP+Lsf+amtfTu4E2kGZNvfnpMgayA9Oe+XRFaK
+	 TvqfDnzJgp32qyIKnLar2BnX9zJhTrxLyPjk5R6Y2gPTmTFTR3PU2ktCP2C8NlhcU8bwc
+	 Xgq3xoYXhrv0xyNEFah0LpdgLI0UvCZaghZ9CTbqQpl99z6GnBtwflHhbLKfL00CwiBLc
+	 K4fQh666EFDnUMQoDW6gZaAOiCH6IZlPJorbk0r5H/dnVwYRXGNa90Pw25l8mNyAnPSBJ
+	 xZF+0wvL4Pq9vPN+GCU0kl35IrXYXEmGDV3JQSSDduGp6IJsz5nArkItIo0j/MemI3A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796478532;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796478537;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=ZgNV0m7MdqX5sa5vhlgRbSgBLUOk7Noowp//Hh2f/EU=;
-	b=1LBmJqZDCwVSrp/okxXyXR7TprQgEMcBHL6sDeFeJ6QTdGFiX1MlCpeKrDzSn3yqbmmd
-	 TQw5yrNT8P0m5QaIWQqA7SMt/G74ldpEQPVybhTpD1e/0ygSG8VkslE8R0JRSlqMFfUQM
-	 4k2CNMXgFgwzf0+9OzH5oo5IsdP1pi9P5k+GH7ZCKj3ftzIaKW9txlgs/i9hp3eXmW3wN
-	 +672s86f8FqgdGwzZ9rwdlt+yWEzEw5MgUmiJouSaJB1hSxqHQjGaIlJybvocR9qX8cqi
-	 AgVQPKgLJBBgljW+IRW2g8laCjidUJDj3yVXMQKNEed3keiAF+wQTxAOacy+Tf7VDJg==
+	bh=6NEuYGm+P8pjizTpWjhV6+f7Ba6n+VRdDu2jFPl87to=;
+	b=4OUFkAs67zFSTOl3n3LsCuP+99FwLjT3ZPZOOFmJNXgoTB9ud1WbJklw0lLWjnzkxYtu
+	 GvTRVRj/IfJEMy1MGgf1KaytDl5/6BuWulotOAnc40srsnHm511VP3jQVXK2qkh4apFPa
+	 o3xJd8vOK+b5EuPKUr7qKf/0OxP59NsX6ln66t1NtvpcIes70Fv7AkV/EPkYgTSAivSlN
+	 IS/xumV8X1FcPODNO+u5DnjMCfppepHv79v46TxkHRFmODoqXoUcP836yxb2Lc78vbtMY
+	 BLfPTh90tDmq4RXiPCO5DNkDdf7W7f0/6c+zTU7qKfW7wRH5gNhVWtKLZWXgTwAWrnA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lAB6NaN9;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hEdNMeIt;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id CA57D606A322;
-	Sat,  5 Dec 2026 13:48:52 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 63989606A334;
+	Sat,  5 Dec 2026 13:48:57 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lAB6NaN9
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id F26011F00A10;
-	Sat,  5 Dec 2026 13:48:51 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hEdNMeIt
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 7CBCE1F00A07;
+	Sat,  5 Dec 2026 13:48:56 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796478532;
-	bh=ZgNV0m7MdqX5sa5vhlgRbSgBLUOk7Noowp//Hh2f/EU=;
+	s=k20260515; t=1796478537;
+	bh=6NEuYGm+P8pjizTpWjhV6+f7Ba6n+VRdDu2jFPl87to=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=lAB6NaN9vxAXOQYk/xVrwoJG1ilYp9wCQLTDL8lV1zoGKZCOS/41TeO8moN/7PnYV
-	 T1bhpQJEgFvX3JjsLZD41SGd6FfVrbXH+tSffEZ6tStD9mv1NUpy4f7nKumQsljsrN
-	 NJmlFnfUKxIMn1RRfx71Q0ftOru+eLsGPV3QuJDH1rWXT8dnWfUJd7/3z06EOksObh
-	 xUTtxaREOU0+mLpYue+T0Xg3nRIVhXjLhKqii52J3BhUGlZlTscFXimQ8IsRT++grx
-	 e9hpz5fWQIwg+kCLDFLLtufKEaMX2Bf6zIvVnc8A4VUD4JUGsB6pfuOwPiLyX2Rl3Y
-	 F/MmSyiqNsvRw==
+	b=hEdNMeItEsmmiB8f1hLTV/h1PYh+tBf8Kgjzt2NCqGomFyfytzOcze5qmlk/uynEs
+	 7HKyUSEi+mJM+3AOEy1FIOSJAKG+Q20lM0Lp+B00ASgs5UwUMzIXWfRKe3y9Q7+Sqa
+	 BfZoTwq9xEesqQclK29KfalxRqaEvlTtl+CCE/kja90fzL0o/JUDAUOgs9xZfOYeTA
+	 /K9gZ0ccg84P6rP8l7zqZPAs1J9I8nIgaYvUS7fvyu4loHwEHmCazQ0U1aiHik/9Zh
+	 ZIPKyQlDFp9YL7pBdtfDCRjk2QH6uNJatlInd0xs1DGgSgQkvn8SllN6gSAj5sjtxh
+	 oWeef3HLwuH6A==
 From: Jarkko Sakkinen <jarkko@kernel.org>
 To: linux-fsdevel@vger.kernel.org
 Cc: bpf@vger.kernel.org,
@@ -115,12 +115,12 @@ Cc: bpf@vger.kernel.org,
 	vincent.guittot@linaro.org,
 	yonghong.song@linux.dev,
 	zygmunt.krynicki@canonical.com
-Subject: Re: [RFC PATCH v10 16/28] exit: Support P_RUNFD in waitid()
-Date: Sat,  5 Dec 2026 15:48:48 +0200
-Message-ID: <20261205134848.1870134-1-jarkko@kernel.org>
+Subject: Re: [RFC PATCH v10 20/28] proc: Implement ->set_run() fs_context operation
+Date: Sat,  5 Dec 2026 15:48:53 +0200
+Message-ID: <20261205134853.1870162-1-jarkko@kernel.org>
 X-Mailer: git-send-email 2.47.3
-In-Reply-To: <20261205032633.1702772-17-jarkko@kernel.org>
-References: <20261205032633.1702772-1-jarkko@kernel.org> <20261205032633.1702772-17-jarkko@kernel.org>
+In-Reply-To: <20261205032633.1702772-21-jarkko@kernel.org>
+References: <20261205032633.1702772-1-jarkko@kernel.org> <20261205032633.1702772-21-jarkko@kernel.org>
 X-Mailing-List: containers@lists.linux.dev
 List-Id: <containers.lists.linux.dev>
 List-Post: <mailto:containers@lists.linux.dev>
@@ -132,72 +132,31 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: quoted-printable
 
-diff --git a/kernel/runfd.c b/kernel/runfd.c
-index 843f7f52fa95..56149dd3b4be 100644
---- a/kernel/runfd.c
-+++ b/kernel/runfd.c
-@@ -69,6 +69,8 @@ void runfd_put(struct run *c)
- 	runfd_free(c);
- }
+diff --git a/fs/proc/root.c b/fs/proc/root.c
+index de14a7933ee5..8e64572937db 100644
+--- a/fs/proc/root.c
++++ b/fs/proc/root.c
+@@ -180,8 +180,6 @@ static int proc_parse_param(struct fs_context *fc, stru=
+ct fs_parameter *param)
 =20
-+DEFINE_FREE(runfd_put, struct run *, runfd_put(_T))
-+
- static __poll_t runfd_poll(struct file *file, poll_table *wait)
- {
- 	struct run *run =3D file->private_data;
-@@ -241,17 +243,21 @@ static long runfd_share_nsfd(struct run *c, unsigned =
-long arg)
-  *
-  * ``waitid(P_RUNFD, run_fd, infop, options, NULL)`` waits freezably until
-  * ``run_fd`` reaches ``RUNFD_DEAD`` (unless ``WNOHANG`` or ``O_NONBLOCK``=
- is
-- * set) and writes init's exit information into ``infop`` without consumin=
-g it.
-+ * set) and writes init's exit information into ``infop``. The information
-+ * remains available to other waiters. Init's parent reaps the process
-+ * separately once it becomes waitable.
-+ *
-  * ``options`` must include ``WEXITED`` and may include ``WNOHANG`` and
-- * ``WNOWAIT``; ``rusage`` must be ``NULL``, and the caller must run in an
-- * ancestor active PID namespace.
-+ * ``WNOWAIT``. ``WNOWAIT`` leaves the behavior unchanged. ``rusage`` must=
- be
-+ * ``NULL``, and the caller must run in an ancestor active PID namespace.
-+ * ``IORING_OP_WAITID`` does not support ``P_RUNFD``.
-  */
- long runfd_waitid(int upid, struct waitid_info *infop, int options,
- 		  struct rusage *ru)
- {
- 	struct pid_namespace *pid_ns;
- 	unsigned int f_flags;
--	struct run *run;
-+	struct run *run __free(runfd_put) =3D NULL;
- 	bool nonblock;
- 	int status;
- 	kuid_t uid;
-@@ -264,13 +270,19 @@ long runfd_waitid(int upid, struct waitid_info *infop=
-, int options,
- 	if (!(options & WEXITED))
- 		return -EINVAL;
+ 	switch (opt) {
+ 	case Opt_gid:
+-		if (!kgid_has_mapping(fc->user_ns, result.gid))
+-			return invalfc(fc, "Invalid gid");
+ 		ctx->gid =3D result.gid;
+ 		break;
 =20
--	CLASS(fd, f)(upid);
--	if (fd_empty(f) || !runfd_is_file(fd_file(f)))
--		return -EBADF;
-+	{
-+		CLASS(fd, f)(upid);
-+
-+		if (fd_empty(f) || !runfd_is_file(fd_file(f)))
-+			return -EBADF;
-+
-+		f_flags =3D READ_ONCE(fd_file(f)->f_flags);
-+		run =3D fd_file(f)->private_data;
-+		refcount_inc(&run->usage);
-+		/* Don't pin the file across the wait: release may kill init. */
-+	}
+@@ -241,11 +239,8 @@ static int proc_apply_options(struct proc_fs_info *fs_=
+info,
+ 	    ctx->pidonly !=3D fs_info->pidonly)
+ 		return invalf(fc, "proc: subset=3Dpid cannot be changed\n");
 =20
--	f_flags =3D READ_ONCE(fd_file(f)->f_flags);
- 	nonblock =3D (options & WNOHANG) || (f_flags & O_NONBLOCK);
--	run =3D fd_file(f)->private_data;
- 	pid_ns =3D task_active_pid_ns(current);
-=20
- 	if (!pidns_is_ancestor(run->ns->pid_ns_for_children, pid_ns))
+-	if (ctx->mask & (1 << Opt_gid)) {
+-		if (!kgid_has_mapping(fc->user_ns, ctx->gid))
+-			return invalfc(fc, "Invalid gid");
++	if (ctx->mask & (1 << Opt_gid))
+ 		fs_info->pid_gid =3D ctx->gid;
+-	}
+ 	if (ctx->mask & (1 << Opt_hidepid))
+ 		fs_info->hide_pid =3D ctx->hidepid;
+ 	if (ctx->mask & (1 << Opt_subset))
