@@ -1,46 +1,46 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796480018;
-	b=rJjYGKsT1ly+OH8HF8SxtkZI0ft08zz7nUnko4sv/xMyxJ7sOJVMBnXckqHjOm8NQksL
-	 UsdPX/8PylL2+9euVihoyM3vafBh+ZUTshJhV5+HQr8jYwkmxXwjmXvd1uvxk/34jwf4r
-	 WDTabNsnxoMoPEfZDBMh0n4M/UPycybR1anKK65HNTd52/p7jvuE55PjbUulalbMH5zBR
-	 YM6UvS8leCv7lEJqESWG9efwjaErmMcFunzxyy2ykSZgBH3CZxa86/KKrZMQlv8yP7Jam
-	 UDuShVg98BkqmTH6te0duMTej/bDwWadNEV3qEDM87ojghjeko6A7XSUa6tVN4GwSWA==
+	t=1796480541;
+	b=Prpx04xoschhs7GN8uCbiT6DrZbj9mUIJVjB3cfE8pDTAuWuzf0Lag43unl/VD5GiC5Y
+	 zJjQ9FBZ6wa8QqiB0slfrX6sTLiCzCJmQhHRcPwQtDtXvL46k61rrDJp+qM7RAmTDUHpM
+	 wNt9CBoiob6IJ77o0VjCtwkxI0Zqz1LQ6LpURW8gAd8bkRGpT6ANi/t8tnY52WYuYgMM/
+	 Xn7+HeSroA85weIr9pgr4i9tzMk9ti7O3Mp/DjxwomA5dBQri/PvAV43Z5Ha8wezz0zBO
+	 z/ray04XNr5y+GwK6FD8Mu4tVDWp+gp1z1Rdn4xxAbaWQBvH4YLmk19dzmi6YZBZN1w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796480018;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796480541;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:
 	 Content-Transfer-Encoding:In-Reply-To;
-	bh=toRAWOkOitopWTISWo3ZcSCRN87YgcJHV6OVaDxZ7P8=;
-	b=3cIHQebIPhPUSP68+/kTNa/smvatE2tHF8PcErSAoLyFQL80CWDQI1pTfmVUT1y9eWJK
-	 0/NtV3h1iXMksWIDQJbqhbJv+tc2nws7Byd+1r+wMC0i+dHhaL7FPQw7OaH5nvvFIcBIx
-	 bVw0cEuNPW7pH2tB6TloZwPt9qwKyqlSB7lswcOjmy5tpGuWSkT9HxCmXkLyalVxT7moa
-	 GgQNdfcopnag9UouZLoMgyEbrqrHodgzN2vLO88BEpyJR1+WuuyGk8m8H1O1N82SYkFBS
-	 3Cd/MaEKXuimFvJktzhN4Uw9s0r7mNV6fEZJ6O3JIoVY2P9mB1v/AvbcpWmtv6lheag==
+	bh=0kS1uGaQUc0uFaF53//VZGbuEzlozCjISpa6+Wq2MzE=;
+	b=Lncx+lo2i7msRvYe/0H/2kf/1gQgIbn+cHc45q3GZ9R59pwW4x/hsgqKOSNSI1K9oTPZ
+	 qA7SiUHaiQWobzIzksvHBLDObU7o3bdV/itT95xcEI/YLCBiuJ30Pp4QlArwWUUmIzDYh
+	 fK+X2M6xD/t64sy/bQr9ktEBhzwdjO9t2bwQ/uI8YF406o7T3SJKAmWrXdNUdP8H5DA9U
+	 eoL3Jmcr9vAOsv/8Cst1cb2ClU+WFQ90dhxzDcNd9fC3pgh3NbJy/dHWWlAve+lxZ7NxC
+	 As8noYrguV4wDvN8hDlJ28nHQ2ZbkSgUXb5FEr34n8uZNAQdpPUdhaOZcKd3O21IYqQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="UVB/wGJ1";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="a/rrfOLz";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 95767606A322;
-	Sat,  5 Dec 2026 14:13:38 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id ED4BF606A322;
+	Sat,  5 Dec 2026 14:22:20 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UVB/wGJ1
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id A185E1F00936;
-	Sat,  5 Dec 2026 14:13:37 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=a/rrfOLz
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id CBDFD1F0092B;
+	Sat,  5 Dec 2026 14:22:19 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796480018;
-	bh=toRAWOkOitopWTISWo3ZcSCRN87YgcJHV6OVaDxZ7P8=;
+	s=k20260515; t=1796480540;
+	bh=0kS1uGaQUc0uFaF53//VZGbuEzlozCjISpa6+Wq2MzE=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=UVB/wGJ1IvxJfQqHMFjq831d0XlJfoOlOMqwJwcbW54OncIkRtuXwyJfh3GGAYodK
-	 uWp+f0vnRbzjEussgqAVVtYIuX1D+sYytw+7TBcBPZa/BE2vJxsyn94y56O8E6sCqc
-	 UaT00+j56q0NWWmfVzOemGTWv5qD5TX65hW/U4XDbyDgZ+YtDRGIfGfatNvNSn3gYI
-	 mfwOQx+nvHSu/jozGDbnxOXeDn8sThKL7ZHiXO+5haGHpore/ieQlY+3+hCYjZRDlu
-	 ohhTPAnqBD+jpiGQvjBkZEdyw5veFgsbNUXSrkBwEt/66qoNmJRjdGo+EKXlla5byT
-	 ju0Lomn/ce6Ig==
-Date: Sat, 5 Dec 2026 16:13:34 +0200
+	b=a/rrfOLznWo6jR2xdeVyDY6B4XctCHbNHZqXwU2iX0Si/TLpZN5BHQKMlkAsc9z2Q
+	 RT96n83OEZkUu//fdMXE2ytj5nAkzp8twme7OHtypQxMIqIgPOpF0NVQ3gGmOLLLen
+	 RpA/lVY/sNrVjeLHQS/stWQeCVYBN01Qf2bUTamdK9on9mIxPA+SfFKLz4TzKqWwYD
+	 yid31hpzBMC8FkDx9MXhCJZLYjNgJlGMqOhhIUr3uSima1VDmlke4KDIz4DYimv5+H
+	 X2MKr/fM+r+pK2kA+oBFWAY5dztEjZComwlnc0G5RDQZzz3SYUF3NZHqf1wZUQKuF+
+	 qPwvATIO7VGMg==
+Date: Sat, 5 Dec 2026 16:22:16 +0200
 From: Jarkko Sakkinen <jarkko@kernel.org>
 To: bot+bpf-ci@kernel.org
 Cc: fsdevel@vger.kernel.org, bpf@vger.kernel.org,
@@ -75,9 +75,10 @@ Cc: fsdevel@vger.kernel.org, bpf@vger.kernel.org,
 	martin.lau@kernel.org, mason@kernel.org
 Subject: Re: [RFC PATCH v10 01/28] userns: Factor out idmap validation and
  commit helpers
-Message-ID: <axQcDjIibe6iP9Uu@kernel.org>
+Message-ID: <axQeGBZCTqCOOFQd@kernel.org>
 References: <20261205032633.1702772-2-jarkko@kernel.org>
  <365dd57788b38361b492e0624f72521096a60f3bdd5c55e7d375649d6bac7160@mail.kernel.org>
+ <axQcDjIibe6iP9Uu@kernel.org>
 X-Mailing-List: containers@lists.linux.dev
 List-Id: <containers.lists.linux.dev>
 List-Post: <mailto:containers@lists.linux.dev>
@@ -90,44 +91,48 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
 Content-Transfer-Encoding: 8bit
-In-Reply-To: <365dd57788b38361b492e0624f72521096a60f3bdd5c55e7d375649d6bac7160@mail.kernel.org>
+In-Reply-To: <axQcDjIibe6iP9Uu@kernel.org>
 
-On Sat, Dec 05, 2026 at 04:01:58AM +0000, bot+bpf-ci@kernel.org wrote:
-> > userns: Factor out idmap validation and commit helpers
+On Sat, Dec 05, 2026 at 04:13:38PM +0200, Jarkko Sakkinen wrote:
+> On Sat, Dec 05, 2026 at 04:01:58AM +0000, bot+bpf-ci@kernel.org wrote:
+> > > userns: Factor out idmap validation and commit helpers
+> > 
+> > TL;DR: Commit message only: it claims "no functional change", but the
+> > extent-limit check and the map_write() error-path cleanup were rewritten. It
+> > asks the author to say so and explain why they are equivalent.
 > 
-> TL;DR: Commit message only: it claims "no functional change", but the
-> extent-limit check and the map_write() error-path cleanup were rewritten. It
-> asks the author to say so and explain why they are equivalent.
+> This, and other commit message issues reported by Sashiko have been
+> addressed at
+> 
+> 	https://git.kernel.org/pub/scm/linux/kernel/git/jarkko/linux-tpmdd.git/log/?h=runfd
+> 
+> Other Sashiko and BPF bot issues have been addressed too, and fixup
+> diffs have been sent as responses to the corresponding patches.
+> 
+> Ucells is a Cells v3 ABI written in C:
+> 
+> 	https://git.kernel.org/pub/scm/linux/kernel/git/jarkko/ucells.git/about/?h=main
+> 
+> The gist:
+> 
+> - Ucells uses seccomp user notification to intercept Cells v3 syscalls
+>   and handle them in a userspace supervisor.
+> - The supervisor uses runfd to stage each cell’s namespaces,
+>   launch its init process, and track its exit.
+> - BPF programs enforce per-cell isolation rules at runfd and
+>   other kernel security hooks.
+> 
+> It's much more realistic than the Python daemon I had.
+> 
+> BPF LSM is still relatively fresh kernel feature that already exist in
+> the mainline, and  would really need more use cases so that we can make
+> it better.
+> 
+> I was wondering a while ago how I would practically use BPF LSM. Now it
+> found its use case :-) I'm glad it exists; otherwise this would not be
+> as conclusive as it is now.
 
-This, and other commit message issues reported by Sashiko have been
-addressed at
-
-	https://git.kernel.org/pub/scm/linux/kernel/git/jarkko/linux-tpmdd.git/log/?h=runfd
-
-Other Sashiko and BPF bot issues have been addressed too, and fixup
-diffs have been sent as responses to the corresponding patches.
-
-Ucells is a Cells v3 ABI written in C:
-
-	https://git.kernel.org/pub/scm/linux/kernel/git/jarkko/ucells.git/about/?h=main
-
-The gist:
-
-- Ucells uses seccomp user notification to intercept Cells v3 syscalls
-  and handle them in a userspace supervisor.
-- The supervisor uses runfd to stage each cell’s namespaces,
-  launch its init process, and track its exit.
-- BPF programs enforce per-cell isolation rules at runfd and
-  other kernel security hooks.
-
-It's much more realistic than the Python daemon I had.
-
-BPF LSM is still relatively fresh kernel feature that already exist in
-the mainline, and  would really need more use cases so that we can make
-it better.
-
-I was wondering a while ago how I would practically use BPF LSM. Now it
-found its use case :-) I'm glad it exists; otherwise this would not be
-as conclusive as it is now.
+With this, I guess reached singularity, and the rest is recursive
+self-improvement.
 
 Br, Jarkko
