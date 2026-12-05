@@ -1,45 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=124.126.103.232
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796444280;
-	b=IvymKwqXpg2kN3BWXE3pXjoNgzW5X+E+KMe6YjsqxKYuXdUBxXOAN7uCjI6NGcMX1n0L
-	 5wt4UYsjaqZty6B1PP9zVk6YoJCIxfPwIltn4itG9hoI1e6qfcwKVo7atyB+nL8vH5AoR
-	 CieCfk96gP5A9U5nagXAiuzs+wv7IxFjxe31ZNvIlKIs2vkVVyc8iDfWjlK3Xy4baCeUZ
-	 9gWjXA0eOF5p920Y3comxcCfausLDFwAHtcaycrglYfvE2yoAcJDApysv4WnFGfp5faHx
-	 Cj51uBPGQrac4KO+NwoJe2F9v5iypa76ADphhBxOPOgZaeP5z6yYn2ve8R2zXCNnu0g==
+	t=1796464269;
+	b=H6EteJ2K9EgrgzqSZVNw85A9yCAiw/0uk0IZ8LzYMlaR8ATFsdv1kB0mglVPmEtScXT2
+	 V9wNeMqwiYPvpl+xbNGVS6VbBn2r3Y5E7CV8rRKRrLk5D/4Ghzp8xgdgNl/3ZDjFjlm3C
+	 9A4zZig8fZOYn4w0nYFq96t2kt/8UVLBfW2glerVGVgUYVpQAjWGPXAzmaZ4g5Zj/lDcR
+	 H5ejAyqWeCxqbfdMZRmDPaPeGTq9bDxKlNxwB8eFkL0SdaJ0jiznj0+voGYEnrlcecBYG
+	 +grHJZgjMBLEwAtnkzMQEMerFvmjcWMciPC0N/Nsx3YipwwYMIP76/1asT5nAlXwwDQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796444280;
-	h=Received:DKIM-Signature:Content-Type:MIME-Version:Message-Id:
-	 In-Reply-To:References:Subject:From:To:Cc:Date;
-	bh=CBR7cmpSZe+4C8WanB3ylFhIK70LcJSS9Bp9S6CrBgs=;
-	b=lfzz5mp80BabJD2lXzzQjB0RNC6iMH3NKFclb9L2S4EB1e6VitClQXiGsju/GqykO6Es
-	 +uNA7j08z4NxELmKgMZZto2LM84M1Fmz0R6+pS2Plr5b7SzEXv4lSBYDzOJ6ChJNP4Nq+
-	 hFLQNrIwT40t0PtsvXWmsSmAALW6+B6kI0EIgXS1UeeqK+24E7b9aVAAMsnhyAxfrY29O
-	 c0dHhBxvdCbMo/Fg4+OShGdOiPwBazD3wuVF8aVrjGIQjsvov/4LOr51p20RfS/pMnoZc
-	 gemwT13M0vAmQ8axrfCPZ+tYfHG9J9sYuwPDDQ03dQpKJca3v0DmBCPGTOUjhyNrH1w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796464269;
+	h=DMARC-Filter:X-UUID:X-CTIC-Tags:X-CID-P-RULE:X-CID-O-INFO:X-CID-INFO:
+	 X-CID-META:X-CID-BVR:X-CID-BAS:X-CID-FACTOR:X-CID-RHF:X-UUID:X-User:
+	 Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=Us+SYsDZ1vWom+9VOkR+d4oFsNOM6Mqsc8NjiCBz1Lo=;
+	b=vfmE3wtK95kuR8MEdsAb79yM2+hmRdhK0IUWqkpwd8gcXIEm8lR0XkFPupb2k0uCjdZA
+	 HU3rfONpyO/GmbLPT06MkL94Jo/HBMUNRV/+vLMp1dZEYwn7Ll7f+lOI59KVHx2F2o61E
+	 8MrgChUmD1Myp+o+5H+tVZNBdCwE2Nsuh/nLl6/D41hSlhmz8r2nfzBSee975qf2WfDd0
+	 dj1PExaMOD0D/9z2qPKKeF+WBVL9CGFnsYi2DQ4/DgNHP8WjtYvSAGab+zt6ub7Aexztx
+	 Vo/rZ6Cnt3w/4XzJBPa9jXcIRnkVvM3zGwQ3flFftXPFIpDN0+7oK0esFZ1ccGGmAsg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=fail reason="signature verification failed" header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Tfoq59mh;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=none header.from=kylinos.cn;
+	spf=pass smtp.mailfrom=kylinos.cn;
+	arc=none smtp.remote-ip=124.126.103.232
+Received: from mailgw.kylinos.cn (mailgw.kylinos.cn [124.126.103.232])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8B4CA606A684;
-	Sat,  5 Dec 2026 04:18:00 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Tfoq59mh
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C41261F0092B;
-	Sat,  5 Dec 2026 04:17:53 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796444280;
-	bh=CBR7cmpSZe+4C8WanB3ylFhIK70LcJSS9Bp9S6CrBgs=;
-	h=In-Reply-To:References:Subject:From:To:Cc:Date;
-	b=Tfoq59mhgX1FqPdXb3qAcLJLzHFlfioGSYl/Mn9qwXiMW8JUcnO8LNe1UJK4Ygb5H
-	 XU4J1IBm7mEOdgXmp1uwnKKM7kJLVPPY481/tk9t4d2MmlAGgrbgld5ngOBRivbYCP
-	 Bzd5ag4vhWoNs1BXiU3zHdX9Rm2Nl9Tgl6lKcq1aJ+F2D8Myr64MmSim2eWSp6Z+wG
-	 arlstnEQ+fpxg9tALqFtz+4rrpMeSUXmm4e87Bu89vcXF43K69NRS4akRUwPlOlaKA
-	 /rJFlmb2oq/2CX0CfOeDZ+iJa/HQ98EZEBT5MmcZb60fleY4gryhrNna70i66gaujq
-	 /z4BaX6kv0rVA==
-Content-Type: multipart/mixed; boundary="===============4470185223046592373=="
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DD6AC606A32F
+	for <containers@lists.linux.dev>; Sat,  5 Dec 2026 09:51:08 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DD6AC606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=kylinos.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kylinos.cn
+X-UUID: 59728b92f09111f19a56ed5b684f684d-20261205
+X-CTIC-Tags:
+	HR_CC_COUNT, HR_CC_DOMAIN_COUNT, HR_CC_NAME, HR_CC_NO_NAME, HR_CTE_8B
+	HR_CTT_MISS, HR_DATE_H, HR_DATE_WKD, HR_DATE_ZONE, HR_FROM_DIGIT_LEN
+	HR_FROM_NAME, HR_SJ_DIGIT_LEN, HR_SJ_LANG, HR_SJ_LEN, HR_SJ_LETTER
+	HR_SJ_NOR_SYM, HR_SJ_PHRASE, HR_SJ_PHRASE_LEN, HR_SJ_WS, HR_TO_COUNT
+	HR_TO_DOMAIN_COUNT, HR_TO_NAME, IP_TRUSTED, SRC_TRUSTED, SA_TRUSTED
+	SA_EXISTED, SN_TRUSTED, SN_EXISTED, SPF_NOPASS, DKIM_NOPASS
+	DMARC_NOPASS, UD_TRUSTED, CIE_BAD, CIE_GOOD_SPF, GTI_FG_BS
+	GTI_RG_INFO, GTI_C_BU, AMN_GOOD, ABX_MISS_RDNS
+X-CID-P-RULE: Release_Ham
+X-CID-O-INFO: VERSION:1.3.19,REQID:16060014-1f05-42d3-aa6f-1e1a0e714904,IP:10,
+	URL:0,TC:0,Content:0,EDM:25,RT:0,SF:0,FILE:0,BULK:0,RULE:Release_Ham,ACTIO
+	N:release,TS:35
+X-CID-INFO: VERSION:1.3.19,REQID:16060014-1f05-42d3-aa6f-1e1a0e714904,IP:10,UR
+	L:0,TC:0,Content:0,EDM:25,RT:0,SF:0,FILE:0,BULK:0,RULE:Release_Ham,ACTION:
+	release,TS:35
+X-CID-META: VersionHash:7db8b62,CLOUDID:48bc1ac94e602fbc7b0c9f1274361110,BulkI
+	D:261205175052VO5E4CU7,BulkQuantity:0,SF:10|38|66|78|102|127|153|865|898,T
+	C:nil,Content:0|15|50|99,EDM:5,IP:-2|1,URL:99|1,File:nil,RT:nil,Bulk:nil,Q
+	S:nil,BEC:nil,COL:0,OSI:0,OSA:0,AV:0,LES:1,SPR:NO,DKR:0,DKP:0,BRR:0,BRE:0,
+	ARC:0
+X-CID-BVR: 2,SSN|SDN
+X-CID-BAS: 2,SSN|SDN,0,_
+X-CID-FACTOR: TF_CID_SPAM_SNR,TF_CID_SPAM_IBB,TF_CID_SPAM_ULS
+X-CID-RHF: D41D8CD98F00B204E9800998ECF8427E
+X-UUID: 59728b92f09111f19a56ed5b684f684d-20261205
+X-User: liqiang01@kylinos.cn
+Received: from cvdaxia.localdomain [(116.128.244.169)] by mailgw.kylinos.cn
+	(envelope-from <liqiang01@kylinos.cn>)
+	(Generic MTA with TLSv1.3 TLS_AES_256_GCM_SHA384 256/256)
+	with ESMTP id 1367697643; Sat, 05 Dec 2026 17:50:48 +0800
+From: Li Qiang <liqiang01@kylinos.cn>
+To: Christian Brauner <brauner@kernel.org>,
+	Alexander Mikhalitsyn <alex@amutable.com>
+Cc: Li Qiang <liqiang01@kylinos.cn>,
+	Jan Kara <jack@suse.cz>,
+	Seth Forshee <sforshee@kernel.org>,
+	Alexander Viro <viro@zeniv.linux.org.uk>,
+	Bradley Morgan <bradley.morgan@linux.dev>,
+	linux-fsdevel@vger.kernel.org,
+	containers@lists.linux.dev,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH v2] userns: skip id map lookup for init_user_ns
+Date: Sat,  5 Dec 2026 17:49:48 +0800
+Message-ID: <20261205095025.185272-1-liqiang01@kylinos.cn>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: containers@lists.linux.dev
 List-Id: <containers.lists.linux.dev>
 List-Post: <mailto:containers@lists.linux.dev>
@@ -49,133 +87,113 @@ List-Unsubscribe: <mailto:containers+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:containers+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Message-Id: <409d00cec4a381e756a288c072ade69099b5dc5163569ff98ba5c597e13a2578@mail.kernel.org>
-In-Reply-To: <20261205032633.1702772-20-jarkko@kernel.org>
-References: <20261205032633.1702772-20-jarkko@kernel.org>
-Subject: Re: [RFC PATCH v10 19/28] fs: Support FSCONFIG_SET_RUN in fsconfig()
-From: bot+bpf-ci@kernel.org
-To: jarkko@kernel.org,fsdevel@vger.kernel.org
-Cc: jarkko@kernel.org,bpf@vger.kernel.org,containers@lists.linux.dev,linux-api@vger.kernel.org,linux-arch@vger.kernel.org,linux-doc@vger.kernel.org,linux-fsdevel@vger.kernel.org,linux-integrity@vger.kernel.org,linux-kernel@vger.kernel.org,linux-kselftest@vger.kernel.org,linux-mm@kvack.org,linux-security-module@vger.kernel.org,aleksa@amutable.com,alex@amutable.com,viro@zeniv.linux.org.uk,ast@kernel.org,akpm@linux-foundation.org,andrii@kernel.org,luto@amacapital.net,arnd@arndb.de,baolin.wang@linux.alibaba.com,bsegall@google.com,brauner@kernel.org,daniel@iogearbox.net,david@kernel.org,dhowells@redhat.com,dwmw2@infradead.org,dave@stgolabs.net,dietmar.eggemann@arm.com,eddyz87@gmail.com,emil@etsalapatis.com,ebiggers@kernel.org,georgia.garcia@canonical.com,giuseppe@scrivano.org,gnoack@google.com,hughd@google.com,ihor.solodrai@linux.dev,mingo@redhat.com,jmorris@namei.org,jack@suse.cz,jgg@nvidia.com,jlayton@kernel.org,jolsa@kernel.org,john.johansen@canonical.com,corbet@lwn.net,josef@toxicpand
- a.com,juri.lelli@redhat.com,kees@kernel.org,kprateek.nayak@amd.com,kpsingh@kernel.org,memxor@gmail.com,lennart@poettering.net,liam@infradead.org,manfred@colorfullife.com,martin.lau@linux.dev,matt@bobrowski.net,mgorman@suse.de,mhocko@suse.com,mic@digikod.net,rppt@kernel.org,neal@gompa.dev,oleg@redhat.com,paul@paul-moore.com,ptikhomirov@virtuozzo.com,peterz@infradead.org,rdunlap@infradead.org,serge@hallyn.com,sergeh@kernel.org,skhan@linuxfoundation.org,song@kernel.org,stephen.smalley.work@gmail.com,rostedt@goodmis.org,vschneid@redhat.com,vincent.guittot@linaro.org,yonghong.song@linux.dev,zygmunt.krynicki@canonical.com,ast@kernel.org,andrii@kernel.org,daniel@iogearbox.net,martin.lau@kernel.org,eddyz87@gmail.com,yonghong.song@linux.dev,mason@kernel.org,ihor.solodrai@linux.dev
-Date: Sat,  5 Dec 2026 04:17:53 +0000 (UTC)
+Content-Transfer-Encoding: 8bit
 
---===============4470185223046592373==
-Content-Type: text/plain; charset="us-ascii"
-MIME-Version: 1.0
-Content-Transfer-Encoding: 7bit
+Converting a UID, GID or project ID in init_user_ns calls
+map_id_down()/map_id_up(), executes smp_rmb(), and walks a single
+immutable identity extent. Return the input directly in the six
+make_k*() and from_k*() helpers when the namespace is init_user_ns,
+avoiding the call overhead and barrier. For (u32)-1, this returns the
+same value as a failed lookup.
 
-> fs: Support FSCONFIG_SET_RUN in fsconfig()
+An earlier equivalent version measured on a 256-CPU Hygon C86-4G
+running a 6.6 kernel with user namespaces and return thunks enabled
+gave:
 
-TL;DR:
-- devpts ptmx may be owned by an unmapped host uid for run-bound mounts,
-  possibly making /dev/pts/ptmx unusable in the run
-- FS_RUN_MOUNT comment omits that it allows fsopen() by callers failing
-  may_mount()
+  Workload                     Baseline      Patched     Delta
+  getuid()                     141.8 ns     128.5 ns     -9.4%
+  getresuid()                  366.1 ns     326.6 ns    -10.8%
+  setfsuid(-1)                 167.1 ns     141.6 ns    -15.2%
+  fstat() on tmpfs             437.4 ns     413.0 ns     -5.6%
+  fstat(), 256 threads       447.3 Mop/s  485.3 Mop/s    +8.5%
+  fstat() in a child userns    437.6 ns     437.6 ns      0.0%
 
-> diff --git a/fs/devpts/inode.c b/fs/devpts/inode.c
-> index bd1e8eb26edb..814eed794da7 100644
-> --- a/fs/devpts/inode.c
-> +++ b/fs/devpts/inode.c
-
-[ ... ]
-
-> @@ -457,7 +463,7 @@ static struct file_system_type devpts_fs_type = {
->  	.init_fs_context = devpts_init_fs_context,
->  	.parameters	= devpts_param_specs,
->  	.kill_sb	= devpts_kill_sb,
-> -	.fs_flags	= FS_USERNS_MOUNT,
-> +	.fs_flags	= FS_USERNS_MOUNT | FS_RUN_MOUNT,
->  };
-
-With FS_RUN_MOUNT set here, a manager outside the run's user namespace can
-now reach devpts_fill_super() and mknod_ptmx() for a run-bound context:
-
-fsconfig(FSCONFIG_SET_RUN)
-fsconfig(FSCONFIG_CMD_CREATE)
-  vfs_get_tree()
-    devpts_get_tree()
-      get_tree_nodev()
-        devpts_fill_super()
-          mknod_ptmx()
-
-In mknod_ptmx() the owner of the ptmx inode comes from the current task:
-
-	kuid_t ptmx_uid = current_fsuid();
-	kgid_t ptmx_gid = current_fsgid();
-	...
-	inode->i_uid = ptmx_uid;
-	inode->i_gid = ptmx_gid;
-
-Here current is the manager, not a task inside fc->user_ns.  If the manager
-is host root (kuid 0) and the run maps 0..65535 to 100000..165535, the ptmx
-node of a superblock with s_user_ns set to the run's user namespace ends up
-owned by kuid 0 / kgid 0, which is not mapped in s_user_ns.
-
-With the default DEVPTS_DEFAULT_PTMX_MODE (0000), can any task in the run
-still open /dev/pts/ptmx?  generic_permission() denies by mode, and
-capable_wrt_inode_uidgid(CAP_DAC_OVERRIDE) should fail because
-privileged_wrt_inode_uidgid() requires the inode uid/gid to be mapped in the
-caller's namespace.  chmod looks like it fails the same way, since
-inode_owner_or_capable() needs the mapping for CAP_FOWNER.  Only a remount
-with ptmxmode= appears to recover it.
-
-This also seems inconsistent with the kuid_has_mapping(fc->user_ns, ...) and
-kgid_has_mapping(fc->user_ns, ...) checks this patch adds to
-devpts_parse_param(), which keep explicit uid=/gid= options from giving the
-instance an owner that is unmapped in fc->user_ns.  The implicit owner taken
-from current is neither checked nor remapped.
-
-The commit message says fc->cred is refreshed for the run binding, but
-mknod_ptmx() does not use fc->cred.
-
-Should the owner be derived from fc->user_ns when fc->run_bound is set, for
-example make_kuid(fc->user_ns, 0) and make_kgid(fc->user_ns, 0), or should
-an unmapped owner be rejected?
-
-[ ... ]
-
-> diff --git a/include/linux/fs.h b/include/linux/fs.h
-> index 5b3a100aba77..91479495b49e 100644
-> --- a/include/linux/fs.h
-> +++ b/include/linux/fs.h
-> @@ -2306,6 +2306,7 @@ struct file_system_type {
->  #define FS_USERNS_MOUNT_RESTRICTED 512	/* Restrict mount in userns if not already visible */
->  #define FS_USERNS_DELEGATABLE	1024	/* Can be mounted inside userns from outside */
->  #define FS_DISALLOW_NOTIFY	2048	/* No fsnotify marks on its objects */
-> +#define FS_RUN_MOUNT	4096	/* Supports FSCONFIG_SET_RUN */
->  #define FS_RENAME_DOES_D_MOVE	32768	/* FS will handle d_move() during rename() internally. */
-
-Does this comment describe the whole effect of the flag?  In sys_fsopen() it
-is what lets a caller that fails may_mount() open the filesystem at all:
-
-	priv = may_mount();
-	if (!priv && !IS_ENABLED(CONFIG_RUNFD))
-		return -EPERM;
-	...
-	if (!priv && !(fs_type->fs_flags & FS_RUN_MOUNT)) {
-		put_filesystem(fs_type);
-		return -EPERM;
-	}
-
-The flag is also not required for FSCONFIG_SET_RUN itself, since
-fsconfig_set_run() accepts either flag:
-
-	if (!(fc->fs_type->fs_flags &
-	      (FS_RUN_MOUNT | FS_USERNS_DELEGATABLE)))
-		return -EOPNOTSUPP;
-
-A filesystem with only FS_USERNS_DELEGATABLE (bpf, nfs, nfs4) therefore
-supports FSCONFIG_SET_RUN without FS_RUN_MOUNT, while a filesystem that sets
-FS_RUN_MOUNT because it "supports FSCONFIG_SET_RUN" also lets any user
-fsopen() it when CONFIG_RUNFD=y.
-
-Could the comment (and the new mount_api.rst text) say that FS_RUN_MOUNT
-permits fsopen() by callers that fail may_mount()?
-
-
+Signed-off-by: Li Qiang <liqiang01@kylinos.cn>
 ---
-AI reviewed your patch. Please fix the bug or email reply why it's not a bug.
-See: https://github.com/kernel-patches/vmtest/blob/master/ci/claude/README.md
+Changes in v2:
+- Drop the two three-argument wrappers. Check for init_user_ns in each
+  conversion function so the fallback uses that ID type's map (Alex).
+- Drop the long comment (Alex, Bradley) and clarify the (u32)-1 case
+  in the commit message.
+- Identify the 6.6 kernel used for the v1 measurements.
 
-CI run summary: https://github.com/kernel-patches/bpf/actions/runs/47474652355
---===============4470185223046592373==--
+v1: https://lore.kernel.org/r/20261204064759.49001-1-liqiang01@kylinos.cn
+
+ kernel/user_namespace.c | 24 ++++++++++++++++++------
+ 1 file changed, 18 insertions(+), 6 deletions(-)
+
+diff --git a/kernel/user_namespace.c b/kernel/user_namespace.c
+index cd748e1cbace..6bfd7a0d1ad2 100644
+--- a/kernel/user_namespace.c
++++ b/kernel/user_namespace.c
+@@ -422,7 +422,9 @@ u32 map_id_up(const struct uid_gid_map *map, u32 id)
+  */
+ kuid_t make_kuid(struct user_namespace *ns, uid_t uid)
+ {
+-	/* Map the uid to a global kernel uid */
++	if (ns == &init_user_ns)
++		return KUIDT_INIT(uid);
++
+ 	return KUIDT_INIT(map_id_down(&ns->uid_map, uid));
+ }
+ EXPORT_SYMBOL(make_kuid);
+@@ -441,7 +443,9 @@ EXPORT_SYMBOL(make_kuid);
+  */
+ uid_t from_kuid(struct user_namespace *targ, kuid_t kuid)
+ {
+-	/* Map the uid from a global kernel uid */
++	if (targ == &init_user_ns)
++		return __kuid_val(kuid);
++
+ 	return map_id_up(&targ->uid_map, __kuid_val(kuid));
+ }
+ EXPORT_SYMBOL(from_kuid);
+@@ -490,7 +494,9 @@ EXPORT_SYMBOL(from_kuid_munged);
+  */
+ kgid_t make_kgid(struct user_namespace *ns, gid_t gid)
+ {
+-	/* Map the gid to a global kernel gid */
++	if (ns == &init_user_ns)
++		return KGIDT_INIT(gid);
++
+ 	return KGIDT_INIT(map_id_down(&ns->gid_map, gid));
+ }
+ EXPORT_SYMBOL(make_kgid);
+@@ -509,7 +515,9 @@ EXPORT_SYMBOL(make_kgid);
+  */
+ gid_t from_kgid(struct user_namespace *targ, kgid_t kgid)
+ {
+-	/* Map the gid from a global kernel gid */
++	if (targ == &init_user_ns)
++		return __kgid_val(kgid);
++
+ 	return map_id_up(&targ->gid_map, __kgid_val(kgid));
+ }
+ EXPORT_SYMBOL(from_kgid);
+@@ -557,7 +565,9 @@ EXPORT_SYMBOL(from_kgid_munged);
+  */
+ kprojid_t make_kprojid(struct user_namespace *ns, projid_t projid)
+ {
+-	/* Map the uid to a global kernel uid */
++	if (ns == &init_user_ns)
++		return KPROJIDT_INIT(projid);
++
+ 	return KPROJIDT_INIT(map_id_down(&ns->projid_map, projid));
+ }
+ EXPORT_SYMBOL(make_kprojid);
+@@ -576,7 +586,9 @@ EXPORT_SYMBOL(make_kprojid);
+  */
+ projid_t from_kprojid(struct user_namespace *targ, kprojid_t kprojid)
+ {
+-	/* Map the uid from a global kernel uid */
++	if (targ == &init_user_ns)
++		return __kprojid_val(kprojid);
++
+ 	return map_id_up(&targ->projid_map, __kprojid_val(kprojid));
+ }
+ EXPORT_SYMBOL(from_kprojid);
+
+base-commit: 007722b8211f7b34fdf21b1e6a9c32497633ea29
+-- 
+2.43.0
+
