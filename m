@@ -1,44 +1,44 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796441234;
-	b=1XSQqi05SCv4Xr4kuHHEXS2IsR0oA1sQojsQlI0/tO9ZR+Fs3dNGrInG+y0Yv/26wE9V
-	 0VRwDMj81bvoQh8b1ROSDsJM6BG1M1HC8n/axk4zOoXtsQgP6/5rxmHB461NzqQdqbxXD
-	 LaenrTIbZlMoRWdIe9ANZudUUfblI/E+49wsvu2Z6SKFUlLcxFcMt8m3gta2neURBJDSi
-	 tF+hK/cUrq/0Bnk2WUKgmUiyS0W9W1D1IhpDMycrfGteQuMGITn+w9nEm2qBzxPpF+/NJ
-	 na1C6K4sU5fWzIMhq2KWPvW3bPiwyq6QiWPk0TXenV/HUwd5G0PvxvWZcL3SZik7Jow==
+	t=1796441241;
+	b=vhtJHNr1S8Sec1Grw6te/+vJFzyfbSTlNvWgQfDGngIarJHV1RP15XmMDTy1fNfxthYi
+	 CG5tP0FGy9gc1dQZQfwhH1zd/rD1lDRVOmxEs/TQpRIwz2wwyAGTrbgD4xravsotu2AJ3
+	 1u/LpfTRtXzPSFYFEK8FKg0L2MYNx+V4p1GyC83R7ZO6wFW1jnnnQ0SOdvsYFbHMTEUwk
+	 XbDoyMlPk4Oe9E57KSpmPeU3Q8LpgNeEkDuIdIQfSjnpGWV2Zk8PLc1El0mshF/Y2w5zz
+	 F55FEVxswUXWH+wzczBzJSwFMLNiIFS48q0j6H0xdKxqYx/k59y2m0zJ9Hmd0JsAi/A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796441234;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796441241;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=DZJHX/5L1Cxjcb5Povkq6vbW/tMK1sGrZDF0E+YGCrg=;
-	b=ojWvlgQlg/44MUjfpbNLpWhskEDEZ/sBOHJw17IYhXV6W/ftT03pHp+mM21h2uypJFiN
-	 IYGBILlYXJEajN48G/tEFrnf4CmXa/8LKUvVHIs1k+/55Psq4zUeIoFBMQeZwMQEq+xgf
-	 vW9CDQuFyvxU3VVEfdE/SB/b7DzgEKyE6oH/L8mWQjMZURGunnJSEaHazeeSe6BT0Nr56
-	 e5oU5DBO9UCXdEhOeG7NsbRVexl3kqPcezQV445UA+NSgItx197V/nj8p58NgWIqnXZ1D
-	 JjC0IaG3TMaCMKxnEeypU8UddltJF4189Mrf/BNP2MOm1TkqHPIdY97DQ5ygTsCelNA==
+	bh=F2Ol1lF265V1g1JPwAM/ff7YhL03z/LDanU910+cv5U=;
+	b=nVQL+lCmzM9Tw0GkYNMaGECoOTpgw2tCyWRoP+TwFAnUPTk4p3iB2qtZ1FRMFl4I0JDT
+	 TzOSld6E92B0P0KArXmKCox+Jfb+OzKoCIqxR4eBsONfJwfBbjhWr5jPy5UZTyfct2jeh
+	 mBbhyoXdI0VkJtZV8yPxsyQb5aDfjVQ58ubk312nkNfQi00VzeBmD0utfpRZez+KwU+jG
+	 mmi3mufjj8DZx2QF/qGI6CzJq3ufGQDXin6H7S4/VMR+TiUILCGAlPTJAwQqja2FP4GqX
+	 eASRA9Jo8A9ha+JqWFgczxyAS5WgdSDUnEoOq12ppI2DEVuzsYNt5QOSb6bMs0tybng==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YJ+n4cpX;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YST35ZAM;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id E0E8C606A330;
-	Sat,  5 Dec 2026 03:27:13 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 764CF606A692;
+	Sat,  5 Dec 2026 03:27:21 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YJ+n4cpX
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id CBD1B1F00AD7;
-	Sat,  5 Dec 2026 03:27:12 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YST35ZAM
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 907EB1F00A12;
+	Sat,  5 Dec 2026 03:27:20 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796441233;
-	bh=DZJHX/5L1Cxjcb5Povkq6vbW/tMK1sGrZDF0E+YGCrg=;
+	s=k20260515; t=1796441241;
+	bh=F2Ol1lF265V1g1JPwAM/ff7YhL03z/LDanU910+cv5U=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=YJ+n4cpXo82DRpn6Qi4eNtcDGbLd0tjJSqxIojbjuvIVTn1hTqA4GGBmp4Ipcw46z
-	 aj4yl8BE+WP+i8IfJpeXmhwYs4dfALGP+8jN+ZP7Nsqpyr8KhHAgG8xA7gE4Pb1Bqr
-	 PHQMRMhVP8akNAGpMjeZmCVL+oaAnlXN55up5MEGHehOGm25+UXB/N1Q/hgm+JpclD
-	 x3RA1GYGxkGDML6d26LGMeF9EcJuShyj45lympivk3xn1OLlj8VSVEjsS088XdndLI
-	 XqIV5sJsmEw94JZ5yzZJUKk7/Swb1MgZgWMjuAez4G3ZatG3HnNUtl2mqKfbQGkfmd
-	 Z3lMBeouH/J9g==
+	b=YST35ZAMQHsfl60Cb+Q0moggTFxbLgxk0OUKdHFpmfcuAS/fdqnrRZ8BQ3MKwH8kI
+	 iFbV7prJJRzPiI7VlTAIacAO1Aon8IV49U1gL5CJm/DH72yyyqMNyPCJTzKbJ4Q57Y
+	 6ctvtRqYOrLIZ0FBNqPpBQn7sJTDwpBXjGf4mddBpE0t0AZkRUoAgP3+WB/SYi1Fyy
+	 opyiIuCSfqtpUlNMVh5ikMSdMOT4SddrP6dahiFnzS/zPJxqjM2Ze89ZfTkz/xHmon
+	 oNDvUp+q3UUo0KfDyi2bS92dCGiJonqdsqGaSXQ7r4TinkEfliIVjU+1ginz3h75uI
+	 faRJMPSRKdiBw==
 From: Jarkko Sakkinen <jarkko@kernel.org>
 To: fsdevel@vger.kernel.org
 Cc: Jarkko Sakkinen <jarkko@kernel.org>,
@@ -117,9 +117,9 @@ Cc: Jarkko Sakkinen <jarkko@kernel.org>,
 	Vincent Guittot <vincent.guittot@linaro.org>,
 	Yonghong Song <yonghong.song@linux.dev>,
 	Zygmunt Krynicki <zygmunt.krynicki@canonical.com>
-Subject: [RFC PATCH v10 06/28] security: Pass flags to security_move_mount()
-Date: Sat,  5 Dec 2026 05:26:11 +0200
-Message-ID: <20261205032633.1702772-7-jarkko@kernel.org>
+Subject: [RFC PATCH v10 08/28] apparmor: Mediate MOVE_MOUNT_CLONE as recursive bind
+Date: Sat,  5 Dec 2026 05:26:13 +0200
+Message-ID: <20261205032633.1702772-9-jarkko@kernel.org>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <20261205032633.1702772-1-jarkko@kernel.org>
 References: <20261205032633.1702772-1-jarkko@kernel.org>
@@ -134,161 +134,276 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Pass the MOVE_MOUNT_* flags from move_mount() to security_move_mount()
-and the move_mount LSM hook so security modules can distinguish mount
-operations that carry behavioral flags such as cloning versus moving.
+When move_mount() is invoked with MOVE_MOUNT_CLONE, the source mount is
+recursively loopback-cloned from the caller's mount namespace into a
+target mount namespace file descriptor rather than moved or attached
+from a detached anonymous mount.
+
+Pass flags through aa_move_mount(), mediate MOVE_MOUNT_CLONE as
+MS_BIND | MS_REC while keeping from_path, reject detached or foreign
+MOVE_MOUNT_CLONE sources with -EINVAL, and resolve cross-namespace
+MOVE_MOUNT_T_MNTNS destination paths against the target mount namespace
+root instead of treating them as disconnected paths.
 
 Signed-off-by: Jarkko Sakkinen <jarkko@kernel.org>
 ---
- fs/namespace.c                | 9 +++++----
- include/linux/lsm_hook_defs.h | 2 +-
- include/linux/security.h      | 6 ++++--
- security/apparmor/lsm.c       | 2 +-
- security/landlock/fs.c        | 3 ++-
- security/security.c           | 7 ++++---
- security/selinux/hooks.c      | 2 +-
- 7 files changed, 18 insertions(+), 13 deletions(-)
+ security/apparmor/include/mount.h |  2 +-
+ security/apparmor/include/path.h  |  1 +
+ security/apparmor/lsm.c           |  2 +-
+ security/apparmor/mount.c         | 50 ++++++++++++++++++++-----------
+ security/apparmor/path.c          |  6 ++--
+ security/apparmor/policy_unpack.c |  6 ++--
+ 6 files changed, 42 insertions(+), 25 deletions(-)
 
-diff --git a/fs/namespace.c b/fs/namespace.c
-index 45a7f9547c8e..d73a215c9ae5 100644
---- a/fs/namespace.c
-+++ b/fs/namespace.c
-@@ -4781,12 +4781,13 @@ SYSCALL_DEFINE3(fsmount, int, fs_fd, unsigned int, flags,
+diff --git a/security/apparmor/include/mount.h b/security/apparmor/include/mount.h
+index 46834f828179..d771ee240d42 100644
+--- a/security/apparmor/include/mount.h
++++ b/security/apparmor/include/mount.h
+@@ -43,7 +43,7 @@ int aa_move_mount_old(const struct cred *subj_cred,
+ 		      const char *old_name);
+ int aa_move_mount(const struct cred *subj_cred,
+ 		  struct aa_label *label, const struct path *from_path,
+-		  const struct path *to_path);
++		  const struct path *to_path, unsigned int flags);
  
- static inline int vfs_move_mount(const struct path *from_path,
- 				 const struct path *to_path,
-+				 unsigned int flags,
- 				 enum mnt_tree_flags_t mflags,
- 				 struct mnt_namespace *target_mnt_ns)
- {
- 	int ret;
+ int aa_new_mount(const struct cred *subj_cred,
+ 		 struct aa_label *label, const char *dev_name,
+diff --git a/security/apparmor/include/path.h b/security/apparmor/include/path.h
+index 250812a77e11..22f420d54950 100644
+--- a/security/apparmor/include/path.h
++++ b/security/apparmor/include/path.h
+@@ -23,6 +23,7 @@ enum path_flags {
  
--	ret = security_move_mount(from_path, to_path);
-+	ret = security_move_mount(from_path, to_path, flags);
- 	if (ret)
- 		return ret;
+ 	PATH_DELEGATE_DELETED = 0x10000, /* delegate deleted files */
+ 	PATH_MEDIATE_DELETED = 0x20000,	 /* mediate deleted paths */
++	PATH_TARGET_MNTNS = 0x40000,	 /* resolve path in target mntns */
+ };
  
-@@ -4908,8 +4909,8 @@ static int move_mount_mntns(int from_dfd, const char __user *from_pathname,
- 	if (ret)
- 		return ret;
- 
--	return vfs_move_mount(&from_path, &to_path, mflags | MNT_TREE_MNTNS,
--			      target_mnt_ns);
-+	return vfs_move_mount(&from_path, &to_path, flags,
-+			      mflags | MNT_TREE_MNTNS, target_mnt_ns);
- }
- 
- /*
-@@ -4979,7 +4980,7 @@ SYSCALL_DEFINE5(move_mount,
- 	if (ret)
- 		return ret;
- 
--	return vfs_move_mount(&from_path, &to_path, mflags, NULL);
-+	return vfs_move_mount(&from_path, &to_path, flags, mflags, NULL);
- }
- 
- /*
-diff --git a/include/linux/lsm_hook_defs.h b/include/linux/lsm_hook_defs.h
-index 87d9d06710cb..005a350681c3 100644
---- a/include/linux/lsm_hook_defs.h
-+++ b/include/linux/lsm_hook_defs.h
-@@ -80,7 +80,7 @@ LSM_HOOK(int, 0, sb_clone_mnt_opts, const struct super_block *oldsb,
- 	 struct super_block *newsb, unsigned long kern_flags,
- 	 unsigned long *set_kern_flags)
- LSM_HOOK(int, 0, move_mount, const struct path *from_path,
--	 const struct path *to_path)
-+	 const struct path *to_path, unsigned int flags)
- LSM_HOOK(int, -EOPNOTSUPP, dentry_init_security, struct dentry *dentry,
- 	 int mode, const struct qstr *name, const char **xattr_name,
- 	 struct lsm_context *cp)
-diff --git a/include/linux/security.h b/include/linux/security.h
-index 40831fab5470..9c8f8da83251 100644
---- a/include/linux/security.h
-+++ b/include/linux/security.h
-@@ -387,7 +387,8 @@ int security_sb_clone_mnt_opts(const struct super_block *oldsb,
- 				struct super_block *newsb,
- 				unsigned long kern_flags,
- 				unsigned long *set_kern_flags);
--int security_move_mount(const struct path *from_path, const struct path *to_path);
-+int security_move_mount(const struct path *from_path,
-+			const struct path *to_path, unsigned int flags);
- int security_dentry_init_security(struct dentry *dentry, int mode,
- 				  const struct qstr *name,
- 				  const char **xattr_name,
-@@ -858,7 +859,8 @@ static inline int security_sb_clone_mnt_opts(const struct super_block *oldsb,
- }
- 
- static inline int security_move_mount(const struct path *from_path,
--				      const struct path *to_path)
-+				      const struct path *to_path,
-+				      unsigned int flags)
- {
- 	return 0;
- }
+ int aa_path_name(const struct path *path, int flags, char *buffer,
 diff --git a/security/apparmor/lsm.c b/security/apparmor/lsm.c
-index eaebc3c60c5a..aefa71bc1cd2 100644
+index aefa71bc1cd2..797944de8273 100644
 --- a/security/apparmor/lsm.c
 +++ b/security/apparmor/lsm.c
-@@ -742,7 +742,7 @@ static int apparmor_sb_mount(const char *dev_name, const struct path *path,
- }
+@@ -751,7 +751,7 @@ static int apparmor_move_mount(const struct path *from_path,
+ 	label = __begin_current_label_crit_section(&needput);
+ 	if (!unconfined(label))
+ 		error = aa_move_mount(current_cred(), label, from_path,
+-				      to_path);
++				      to_path, flags);
+ 	__end_current_label_crit_section(label, needput);
  
- static int apparmor_move_mount(const struct path *from_path,
--			       const struct path *to_path)
-+			       const struct path *to_path, unsigned int flags)
- {
- 	struct aa_label *label;
- 	int error = 0;
-diff --git a/security/landlock/fs.c b/security/landlock/fs.c
-index 2ab67bcad198..32d882a79001 100644
---- a/security/landlock/fs.c
-+++ b/security/landlock/fs.c
-@@ -1547,7 +1547,8 @@ static int hook_sb_mount(const char *const dev_name,
- }
- 
- static int hook_move_mount(const struct path *const from_path,
--			   const struct path *const to_path)
-+			   const struct path *const to_path,
-+			   unsigned int flags)
- {
- 	size_t handle_layer;
- 	const struct landlock_cred_security *const subject =
-diff --git a/security/security.c b/security/security.c
-index c50f833d55a6..c93c94103d2e 100644
---- a/security/security.c
-+++ b/security/security.c
-@@ -1185,15 +1185,16 @@ EXPORT_SYMBOL(security_sb_clone_mnt_opts);
-  * security_move_mount() - Check permissions for moving a mount
-  * @from_path: source mount point
-  * @to_path: destination mount point
-+ * @flags: MOVE_MOUNT_* flags
+ 	return error;
+diff --git a/security/apparmor/mount.c b/security/apparmor/mount.c
+index 4ed7b9136beb..2dfe26e99fc1 100644
+--- a/security/apparmor/mount.c
++++ b/security/apparmor/mount.c
+@@ -231,6 +231,7 @@ static int path_flags(const struct aa_profile *profile, const struct path *path)
+  * @data: fs mount data (MAYBE NULL)
+  * @binary: whether @data is binary
+  * @devinfo: error str if (IS_ERR(@devname))
++ * @pflags: extra path lookup flags for @mntpath
+  * @ad: apparmor audit data structure
   *
-- * Check permission before a mount is moved.
-+ * Check permission before a mount is moved or cloned.
+  * Returns: 0 on success else error
+@@ -239,7 +240,7 @@ static int match_mnt_path_str(struct aa_profile *profile,
+ 			      const struct path *mntpath, char *buffer,
+ 			      const char *devname, const char *type,
+ 			      unsigned long flags, void *data, bool binary,
+-			      const char *devinfo,
++			      const char *devinfo, int pflags,
+ 			      struct apparmor_audit_data *ad)
+ {
+ 	struct aa_perms perms = { };
+@@ -256,8 +257,8 @@ static int match_mnt_path_str(struct aa_profile *profile,
+ 
+ 	ad->mnt.type = type;
+ 
+-	error = aa_path_name(mntpath, path_flags(profile, mntpath), buffer,
+-			     &mntpnt, &ad->info, profile->disconnected);
++	error = aa_path_name(mntpath, path_flags(profile, mntpath) | pflags,
++			     buffer, &mntpnt, &ad->info, profile->disconnected);
+ 	if (error)
+ 		return aa_audit_perm_error(&profile->label, AA_MAY_MOUNT,
+ 					   error, ad, audit_cb);
+@@ -294,6 +295,7 @@ static int match_mnt_path_str(struct aa_profile *profile,
+  * @flags: mount flags to match
+  * @data: fs mount data (MAYBE NULL)
+  * @binary: whether @data is binary
++ * @pflags: extra path lookup flags for @path
+  * @ad: apparmor audit data structure
   *
-  * Return: Returns 0 if permission is granted.
-  */
- int security_move_mount(const struct path *from_path,
--			const struct path *to_path)
-+			const struct path *to_path, unsigned int flags)
+  * Returns: 0 on success else error
+@@ -301,7 +303,8 @@ static int match_mnt_path_str(struct aa_profile *profile,
+ static int match_mnt(struct aa_profile *profile, const struct path *path,
+ 		     char *buffer, const struct path *devpath, char *devbuffer,
+ 		     const char *type, unsigned long flags, void *data,
+-		     bool binary, struct apparmor_audit_data *ad)
++		     bool binary, int pflags,
++		     struct apparmor_audit_data *ad)
  {
--	return call_int_hook(move_mount, from_path, to_path);
-+	return call_int_hook(move_mount, from_path, to_path, flags);
+ 	const char *devname = NULL, *info = NULL;
+ 	struct aa_ruleset *rules = profile->label.rules[0];
+@@ -322,7 +325,8 @@ static int match_mnt(struct aa_profile *profile, const struct path *path,
+ 	}
+ 
+ 	return match_mnt_path_str(profile, path, buffer, devname,
+-				  type, flags, data, binary, info, ad);
++				  type, flags, data, binary, info,
++				  pflags, ad);
  }
  
- /**
-diff --git a/security/selinux/hooks.c b/security/selinux/hooks.c
-index 5f6a81868341..efa003d0e142 100644
---- a/security/selinux/hooks.c
-+++ b/security/selinux/hooks.c
-@@ -2835,7 +2835,7 @@ static int selinux_mount(const char *dev_name,
- }
+ int aa_remount(const struct cred *subj_cred,
+@@ -346,7 +350,7 @@ int aa_remount(const struct cred *subj_cred,
+ 		return -ENOMEM;
+ 	error = fn_for_each(label, profile,
+ 			match_mnt(profile, path, buffer, NULL, NULL, NULL,
+-				  flags, data, binary, &ad));
++				  flags, data, binary, 0, &ad));
+ 	aa_put_buffer(buffer);
  
- static int selinux_move_mount(const struct path *from_path,
--			      const struct path *to_path)
-+			      const struct path *to_path, unsigned int flags)
+ 	return error;
+@@ -384,7 +388,8 @@ int aa_bind_mount(const struct cred *subj_cred,
+ 
+ 	error = fn_for_each(label, profile,
+ 			match_mnt(profile, path, buffer, &old_path,
+-				  old_buffer, NULL, flags, NULL, false, &ad));
++				  old_buffer, NULL, flags, NULL, false, 0,
++				  &ad));
+ out:
+ 	aa_put_buffer(buffer);
+ 	aa_put_buffer(old_buffer);
+@@ -415,7 +420,7 @@ int aa_mount_change_type(const struct cred *subj_cred,
+ 		return -ENOMEM;
+ 	error = fn_for_each(label, profile,
+ 			match_mnt(profile, path, buffer, NULL, NULL, NULL,
+-				  flags, NULL, false, &ad));
++				  flags, NULL, false, 0, &ad));
+ 	aa_put_buffer(buffer);
+ 
+ 	return error;
+@@ -423,31 +428,40 @@ int aa_mount_change_type(const struct cred *subj_cred,
+ 
+ int aa_move_mount(const struct cred *subj_cred,
+ 		  struct aa_label *label, const struct path *from_path,
+-		  const struct path *to_path)
++		  const struct path *to_path, unsigned int flags)
  {
- 	const struct cred *cred = current_cred();
+ 	struct aa_profile *profile;
+ 	char *to_buffer = NULL, *from_buffer = NULL;
++	unsigned long mnt_flags = (flags & MOVE_MOUNT_CLONE) ?
++				  (MS_BIND | MS_REC) : MS_MOVE;
++	int pflags = 0;
+ 	int error;
+ 	DEFINE_AUDIT_MOUNT(ad, OP_MOUNT, subj_cred);
+-	ad.mnt.flags = MS_MOVE;
++	ad.mnt.flags = mnt_flags;
  
+ 	AA_BUG(!label);
+ 	AA_BUG(!from_path);
+ 	AA_BUG(!to_path);
+ 
++	if (!our_mnt(from_path->mnt)) {
++		if (flags & MOVE_MOUNT_CLONE)
++			return -EINVAL;
++		/* moving a mount detached from the namespace */
++		from_path = NULL;
++	}
++
+ 	to_buffer = aa_get_buffer(false);
+ 	from_buffer = aa_get_buffer(false);
+ 	error = -ENOMEM;
+ 	if (!to_buffer || !from_buffer)
+ 		goto out;
+ 
+-	if (!our_mnt(from_path->mnt))
+-		/* moving a mount detached from the namespace */
+-		from_path = NULL;
++	if ((flags & MOVE_MOUNT_T_MNTNS) && !our_mnt(to_path->mnt))
++		pflags = PATH_TARGET_MNTNS;
+ 	error = fn_for_each(label, profile,
+ 			match_mnt(profile, to_path, to_buffer, from_path,
+-				  from_buffer, NULL, MS_MOVE, NULL, false,
+-				  &ad));
++				  from_buffer, NULL, mnt_flags, NULL, false,
++				  pflags, &ad));
+ out:
+ 	aa_put_buffer(to_buffer);
+ 	aa_put_buffer(from_buffer);
+@@ -467,7 +481,7 @@ int aa_move_mount_old(const struct cred *subj_cred, struct aa_label *label,
+ 	if (error)
+ 		return error;
+ 
+-	error = aa_move_mount(subj_cred, label, &old_path, path);
++	error = aa_move_mount(subj_cred, label, &old_path, path, 0);
+ 	path_put(&old_path);
+ 
+ 	return error;
+@@ -524,12 +538,12 @@ int aa_new_mount(const struct cred *subj_cred, struct aa_label *label,
+ 		error = fn_for_each(label, profile,
+ 				match_mnt(profile, path, buffer, dev_path,
+ 					  dev_buffer, type, flags, data,
+-					  binary, &ad));
++					  binary, 0, &ad));
+ 	} else {
+ 		error = fn_for_each(label, profile,
+ 				match_mnt_path_str(profile, path, buffer,
+ 						   dev_name, type, flags, data,
+-						   binary, NULL, &ad));
++						   binary, NULL, 0, &ad));
+ 	}
+ 
+ out:
+diff --git a/security/apparmor/path.c b/security/apparmor/path.c
+index 2494e8101538..3443f5a86871 100644
+--- a/security/apparmor/path.c
++++ b/security/apparmor/path.c
+@@ -116,14 +116,14 @@ static int d_namespace_path(const struct path *path, char *buf, char **name,
+ 	}
+ 
+ 	/* resolve paths relative to chroot?*/
+-	if (flags & PATH_CHROOT_REL) {
++	if ((flags & PATH_CHROOT_REL) && !(flags & PATH_TARGET_MNTNS)) {
+ 		struct path root;
+ 		get_fs_root(current->fs, &root);
+ 		res = __d_path(path, &root, buf, buflen);
+ 		path_put(&root);
+ 	} else {
+ 		res = d_absolute_path(path, buf, buflen);
+-		if (!our_mnt(path->mnt))
++		if (!(flags & PATH_TARGET_MNTNS) && !our_mnt(path->mnt))
+ 			connected = 0;
+ 	}
+ 
+@@ -143,7 +143,7 @@ static int d_namespace_path(const struct path *path, char *buf, char **name,
+ 			*name = buf;
+ 			goto out;
+ 		}
+-	} else if (!our_mnt(path->mnt))
++	} else if (!(flags & PATH_TARGET_MNTNS) && !our_mnt(path->mnt))
+ 		connected = 0;
+ 
+ 	*name = res;
+diff --git a/security/apparmor/policy_unpack.c b/security/apparmor/policy_unpack.c
+index 24fbce2e4322..0965e2f65509 100644
+--- a/security/apparmor/policy_unpack.c
++++ b/security/apparmor/policy_unpack.c
+@@ -1244,12 +1244,14 @@ static struct aa_profile *unpack_profile(struct aa_ext *e, char **ns_name)
+ 		goto fail;
+ 
+ 	/* path_flags is optional */
+-	if (aa_unpack_u32(e, &profile->path_flags, "path_flags"))
++	if (aa_unpack_u32(e, &profile->path_flags, "path_flags")) {
++		profile->path_flags &= ~PATH_TARGET_MNTNS;
+ 		profile->path_flags |= profile->label.flags &
+ 			PATH_MEDIATE_DELETED;
+-	else
++	} else {
+ 		/* set a default value if path_flags field is not present */
+ 		profile->path_flags = PATH_MEDIATE_DELETED;
++	}
+ 
+ 	info = "failed to unpack profile capabilities";
+ 	if (!aa_unpack_cap_low(e, &rules->caps.allow, NULL))
 -- 
 2.47.3
 
