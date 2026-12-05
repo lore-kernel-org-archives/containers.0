@@ -1,44 +1,44 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796478537;
-	b=tkCMc5B0T9KvCfRDihgf23nnKUX8M9dP+Lsf+amtfTu4E2kGZNvfnpMgayA9Oe+XRFaK
-	 TvqfDnzJgp32qyIKnLar2BnX9zJhTrxLyPjk5R6Y2gPTmTFTR3PU2ktCP2C8NlhcU8bwc
-	 Xgq3xoYXhrv0xyNEFah0LpdgLI0UvCZaghZ9CTbqQpl99z6GnBtwflHhbLKfL00CwiBLc
-	 K4fQh666EFDnUMQoDW6gZaAOiCH6IZlPJorbk0r5H/dnVwYRXGNa90Pw25l8mNyAnPSBJ
-	 xZF+0wvL4Pq9vPN+GCU0kl35IrXYXEmGDV3JQSSDduGp6IJsz5nArkItIo0j/MemI3A==
+	t=1796478541;
+	b=INbbU0L5lus0woXLApWQ34f5+Mh7dJ0Ox7A2C/T/k229qI3ThnWfxw0EKGZ2xI3oJl4m
+	 nR3TH8tOgAYKKY2JCEetWs8itqcbFcb9e6IndNYyxCXpMUeHVMQz27ChcNiHeQvZgSnFV
+	 hg5DwVrEbRyM1Z1ZDpNQVQMu3n3WapOXHoH5Ar8YmxuyUEyrZLYE9mAf7WgZTvDzXNwRA
+	 8z/58WmFJDjn0S2K+fDnC8BPUXIXzdgZrQVbz3ZyRLh4WF4C2rLeNf/S6kBCtIH6fhAl+
+	 JSnoRRxCpWw9jn8XLQOu4d0sTnYT6sC2V+eL//o33scUA5vZxe7dfR+KIz9lvakIXPw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796478537;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796478541;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=6NEuYGm+P8pjizTpWjhV6+f7Ba6n+VRdDu2jFPl87to=;
-	b=4OUFkAs67zFSTOl3n3LsCuP+99FwLjT3ZPZOOFmJNXgoTB9ud1WbJklw0lLWjnzkxYtu
-	 GvTRVRj/IfJEMy1MGgf1KaytDl5/6BuWulotOAnc40srsnHm511VP3jQVXK2qkh4apFPa
-	 o3xJd8vOK+b5EuPKUr7qKf/0OxP59NsX6ln66t1NtvpcIes70Fv7AkV/EPkYgTSAivSlN
-	 IS/xumV8X1FcPODNO+u5DnjMCfppepHv79v46TxkHRFmODoqXoUcP836yxb2Lc78vbtMY
-	 BLfPTh90tDmq4RXiPCO5DNkDdf7W7f0/6c+zTU7qKfW7wRH5gNhVWtKLZWXgTwAWrnA==
+	bh=EGWmLTmKWThv+jVpRNCD3OhHjfPMKknafP4+N8zI6Nk=;
+	b=bKJM+7IwnV53vY4OvPp9RsGMvaXKUslBAjgeE9qnRSf9pprqRyngn9JjAGPf6Llp+eSS
+	 q9xOPtFsGNSGZ+Q/TgWHL1v1v5tPha5i/OPLhI5Bwn1Io/ZX8HBhI+QxBYgPFf09Ciaq3
+	 nF/LgxE1SjOPl+ZvbuDLnMiy+mUFtq+VuzXMiFzOyS95vuGLRR/0Pvrkm0kvJ9/Rv9vgC
+	 BhLRra+yAWOZ9z6c+JEpru8uKJasd+edcZQrcdvUevKAPU1thWHsorJxJugPEJ1+x7KHW
+	 7Oj8d7VeOrBCD6injvxiiHhM5ZG1rbYDna0g6MPvXk2qj8w7KhW4IRRA5qReIYMfYmA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hEdNMeIt;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QGVszPrQ;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 63989606A334;
-	Sat,  5 Dec 2026 13:48:57 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id D516D606A32F;
+	Sat,  5 Dec 2026 13:49:01 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hEdNMeIt
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 7CBCE1F00A07;
-	Sat,  5 Dec 2026 13:48:56 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QGVszPrQ
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 081F51F00A07;
+	Sat,  5 Dec 2026 13:49:01 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796478537;
-	bh=6NEuYGm+P8pjizTpWjhV6+f7Ba6n+VRdDu2jFPl87to=;
+	s=k20260515; t=1796478541;
+	bh=EGWmLTmKWThv+jVpRNCD3OhHjfPMKknafP4+N8zI6Nk=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=hEdNMeItEsmmiB8f1hLTV/h1PYh+tBf8Kgjzt2NCqGomFyfytzOcze5qmlk/uynEs
-	 7HKyUSEi+mJM+3AOEy1FIOSJAKG+Q20lM0Lp+B00ASgs5UwUMzIXWfRKe3y9Q7+Sqa
-	 BfZoTwq9xEesqQclK29KfalxRqaEvlTtl+CCE/kja90fzL0o/JUDAUOgs9xZfOYeTA
-	 /K9gZ0ccg84P6rP8l7zqZPAs1J9I8nIgaYvUS7fvyu4loHwEHmCazQ0U1aiHik/9Zh
-	 ZIPKyQlDFp9YL7pBdtfDCRjk2QH6uNJatlInd0xs1DGgSgQkvn8SllN6gSAj5sjtxh
-	 oWeef3HLwuH6A==
+	b=QGVszPrQQ6ZVVhvYki6IUAt9PTUoPI+OH+SpHBaYxV7/wCF1oSogUPi59yXpTuQ8m
+	 4++xkBTsApNBpsxym5bKDlMCbxz0GANAl6B732BEWgSWM6Php2wt+eL2PqwOxPUtKr
+	 bnkxVPcPf2kEg9qyagMiOomP2G2FZLLzqtei659SXFcjNuVT5di9K3P4vXxD4tHW0z
+	 nBQYQC+1t62tNUiUNQMmk9k8Qqr99qa1A/6lh9opE7KRVSgpY+57T5/iymRSaEepTg
+	 6LI4R4sS3NKcgO8AHHoDqkrRf1E7wnJ05AAidILWvN5p7Ek1kzD/S7GzLAxTsK751i
+	 X0moCecXAaNMA==
 From: Jarkko Sakkinen <jarkko@kernel.org>
 To: linux-fsdevel@vger.kernel.org
 Cc: bpf@vger.kernel.org,
@@ -115,12 +115,12 @@ Cc: bpf@vger.kernel.org,
 	vincent.guittot@linaro.org,
 	yonghong.song@linux.dev,
 	zygmunt.krynicki@canonical.com
-Subject: Re: [RFC PATCH v10 20/28] proc: Implement ->set_run() fs_context operation
-Date: Sat,  5 Dec 2026 15:48:53 +0200
-Message-ID: <20261205134853.1870162-1-jarkko@kernel.org>
+Subject: Re: [RFC PATCH v10 24/28] bpf: Register run LSM hooks
+Date: Sat,  5 Dec 2026 15:48:57 +0200
+Message-ID: <20261205134857.1870190-1-jarkko@kernel.org>
 X-Mailer: git-send-email 2.47.3
-In-Reply-To: <20261205032633.1702772-21-jarkko@kernel.org>
-References: <20261205032633.1702772-1-jarkko@kernel.org> <20261205032633.1702772-21-jarkko@kernel.org>
+In-Reply-To: <20261205032633.1702772-25-jarkko@kernel.org>
+References: <20261205032633.1702772-1-jarkko@kernel.org> <20261205032633.1702772-25-jarkko@kernel.org>
 X-Mailing-List: containers@lists.linux.dev
 List-Id: <containers.lists.linux.dev>
 List-Post: <mailto:containers@lists.linux.dev>
@@ -132,31 +132,16 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: quoted-printable
 
-diff --git a/fs/proc/root.c b/fs/proc/root.c
-index de14a7933ee5..8e64572937db 100644
---- a/fs/proc/root.c
-+++ b/fs/proc/root.c
-@@ -180,8 +180,6 @@ static int proc_parse_param(struct fs_context *fc, stru=
-ct fs_parameter *param)
+diff --git a/kernel/bpf/bpf_lsm.c b/kernel/bpf/bpf_lsm.c
+index f41cebc1af4a..00358940e21f 100644
+--- a/kernel/bpf/bpf_lsm.c
++++ b/kernel/bpf/bpf_lsm.c
+@@ -16,7 +16,6 @@
+ #include <linux/btf_ids.h>
+ #include <linux/ima.h>
+ #include <linux/bpf-cgroup.h>
+-#include <linux/runfd.h>
 =20
- 	switch (opt) {
- 	case Opt_gid:
--		if (!kgid_has_mapping(fc->user_ns, result.gid))
--			return invalfc(fc, "Invalid gid");
- 		ctx->gid =3D result.gid;
- 		break;
-=20
-@@ -241,11 +239,8 @@ static int proc_apply_options(struct proc_fs_info *fs_=
-info,
- 	    ctx->pidonly !=3D fs_info->pidonly)
- 		return invalf(fc, "proc: subset=3Dpid cannot be changed\n");
-=20
--	if (ctx->mask & (1 << Opt_gid)) {
--		if (!kgid_has_mapping(fc->user_ns, ctx->gid))
--			return invalfc(fc, "Invalid gid");
-+	if (ctx->mask & (1 << Opt_gid))
- 		fs_info->pid_gid =3D ctx->gid;
--	}
- 	if (ctx->mask & (1 << Opt_hidepid))
- 		fs_info->hide_pid =3D ctx->hidepid;
- 	if (ctx->mask & (1 << Opt_subset))
+ /* For every LSM hook that allows attachment of BPF programs, declare a nop
+  * function where a BPF program can be attached. Notably, we qualify each =
+with
