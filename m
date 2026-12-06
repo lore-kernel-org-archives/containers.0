@@ -1,45 +1,45 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796533604;
-	b=vhNtORhvAfxqs3W+R8o80nSjBawOjqyOBNeE/eTJ1X1H86DvOOBd4BNwLAr6pY//bQtl
-	 xNMxtykixU2vps3yNtXDaasx9+qk5JcWwzZYUC5QJD1ASBfbgWGJn5l7iR2CzWYOztBUO
-	 KOapX8gaAhB3TYMIusKi8t6cwJp4M0bKtKDesSsUj9Tw5bd0BWwHgDV0fxcUi+D2Ap/q6
-	 WTSUG9PU37N5FneacTzGPEyxtGd1vKO7Bv+LN4dWaeiWE9J8U8UxYBAZyf6Cfmw8GIk4C
-	 FqDMNbdgqSGIkEJmJSXKJz6J5JZiAXQXpDUz0dOSiC4P8dQydBUdgkBnL8gWvqOv5iQ==
+	t=1796534496;
+	b=HSQTiX5sLx8QWQxNLuE/6TcGTjFDZsPbz3Spy9nog8juF6WQeLjhQ6RM2wRqoa4+PRXN
+	 0iAtueRJxS17qncRo+9PPIGqCtkxP1oIdfhYG7C566O2IUcLm9ZwEiPxN6XSp7E3ms9rI
+	 rwDDTsH5+NuHDoC6YiaoIuTxIHxRTWptVjiIYvhl8vKGlYhs1Tvi1EeL72j47BDOrAyKU
+	 dSb6d2b7vykxvbbq1McgXDkYLgRKlSgnWMx9Gh+zeZaPI9FnUeitzBq+JxjHl99d8PiVI
+	 8lDfyb3z9XSjLEpFa0Vj6jGZtcFJEDpSF4byGb6e4SEQJiUmpN3kqw3tTj52woLoMxA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796533604;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796534496;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=3w+D08Nl0BzxoIEkdoy+Cu+fPDQRF9MYg11bEKcIby4=;
-	b=f27MEtq8yoczux5jZ+oQL1YlOiCZ2cBSBS/9Ojaksm50bo99JB/D7Fm0Vi1oz7ar8rji
-	 rcV7pWRuwzGyG0RWdBEQds+9thIfvlOHtMPcMEm8pGjIlRfT2R4sobOORUg1j2apm3kSX
-	 lpT6cUzUglVSIc3mOQ+pIhdEgAvLK/i4NcmEzSq1o6bHkE67MwFQ3T4LD5/h+vO8TKF3F
-	 IesekQUjfzZLwQm6QjM2Dw3aeUSKcUOkaT9dTbLlwNL+eYXNnwXxEvEGjxbShi3fK/nPr
-	 lrSj9TzBc2SLqg3nKTrU4p62y05hm1aK/GNO1eYDkuBMNTbsYAxMnVMZYYzhjruyvfA==
+	bh=TKQ+3O5nhRwOaZSAmZF5TyfPL7SdwCiKP8VqLIgAj04=;
+	b=qWJkRKbvU3nJabV0rQ+i2EzSUju5y+wXGAqqCJxXcUQrWKbINgR6xiZs3hEnTR3kTInM
+	 df8w/oIkEW8VX3oJBe5ZjXj4KTcju1PCOmIXeyu4RF/5CpVpD4WDhf7Ud82fxgJU+uWGH
+	 sk+RUhZd802dHB8zl6Ju6DEE5Qzcm7KaI1+3oyrSgGmKIynzRXnIgH10Hbzi2i3//anUP
+	 PUiU9UF3TXskwbga36IDiIpmyda9lhYVFJMPNrjik/mocnfqXNxR5mOUSGjUsdSVVYelT
+	 HjXZI6rJyaDF1vDHzeoPs/8q7biM9NOkk3RICIrJ+AjMFTiwy2HiuF/YGvzmIvwwn5w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QgbTuLmF;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LoccqCN5;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 8E4CD606A31F;
-	Sun,  6 Dec 2026 05:06:44 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 2AA8A606A31F;
+	Sun,  6 Dec 2026 05:21:36 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QgbTuLmF
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 6AD2A1F0092B;
-	Sun,  6 Dec 2026 05:06:43 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LoccqCN5
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 31D3B1F0092B;
+	Sun,  6 Dec 2026 05:21:35 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796533604;
-	bh=3w+D08Nl0BzxoIEkdoy+Cu+fPDQRF9MYg11bEKcIby4=;
+	s=k20260515; t=1796534495;
+	bh=TKQ+3O5nhRwOaZSAmZF5TyfPL7SdwCiKP8VqLIgAj04=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=QgbTuLmFwsUOlxg3Vy9coRuDFxLzJl9QZ3gHjILJeo6c1R/lt7LL0n1txh2hXN/Ri
-	 bMMq2ME+ua7LoXIjL4mYPiF3ojE9zeb3Q704imevfMOX95nzENVcSsmhkASlBMfIwM
-	 KTze4YP3m9D8x09MG5nF0BZbxpta+SdCYSdOQhsPnxY40cfDXwR3/OHKnlvV66yD3R
-	 pf97HbADgsQksMN62G6Qnrd6tIVvVGeeoH9rozpk9/Ytzfw+9wdOdA4KO9RgFQQpNJ
-	 He0klwe06wdVSxH5XMsS+XAV/faPcNffzJdU15ypOqbPI30qYz50PG25pbdjT4j91i
-	 jJLiKslm6TYrg==
-Date: Sun, 6 Dec 2026 07:06:40 +0200
+	b=LoccqCN5pzK4tir7n72B5EXBUjW4P/UZ5+LrV5pG+GN9cBMdOHJBtwzuuJxqiMG7d
+	 oCxIk+Yizv6iuKJ93Pd1YaUaiVk0PoJA+rZ6r2664v/XuKFVyiclSGm0zpUSG3GgiF
+	 rUTCbFmDmzoTwky9rQMN3rgHQfNXIqq9Byn3TXcTggGgjBF8tGVBDwBheeJQGehltN
+	 RnHlJsQfdknZhKhUpqVEY5zLq2VyhtEmSgYyIV+uPUPjIpwX9hDaYFX8sqVHacKiZp
+	 Oz6zzQIh40DIBu+9BMUyVbCvnbF/OwR6IZXXn2T0On5ySHYW4AbMsc2nZQ/06puinO
+	 a9destGk0bz9Q==
+Date: Sun, 6 Dec 2026 07:21:32 +0200
 From: Jarkko Sakkinen <jarkko@kernel.org>
 To: fsdevel@vger.kernel.org
 Cc: bpf@vger.kernel.org, containers@lists.linux.dev,
@@ -106,10 +106,11 @@ Cc: bpf@vger.kernel.org, containers@lists.linux.dev,
 	Zygmunt Krynicki <zygmunt.krynicki@canonical.com>
 Subject: Re: [RFC PATCH v10 27/28] docs: Include runfd kernel-doc in the
  userspace API manual
-Message-ID: <axTtYKYBL50Ppboc@kernel.org>
+Message-ID: <axTw3CVt2evqesZ4@kernel.org>
 References: <20261205032633.1702772-1-jarkko@kernel.org>
  <20261205032633.1702772-28-jarkko@kernel.org>
  <axTqOcDc2MuGtrGa@kernel.org>
+ <axTtYKYBL50Ppboc@kernel.org>
 X-Mailing-List: containers@lists.linux.dev
 List-Id: <containers.lists.linux.dev>
 List-Post: <mailto:containers@lists.linux.dev>
@@ -121,45 +122,50 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <axTqOcDc2MuGtrGa@kernel.org>
+In-Reply-To: <axTtYKYBL50Ppboc@kernel.org>
 
-On Sun, Dec 06, 2026 at 06:53:17AM +0200, Jarkko Sakkinen wrote:
-> On Sat, Dec 05, 2026 at 05:26:32AM +0200, Jarkko Sakkinen wrote:
-> > Add a page that pulls in existing kernel-doc and link it from the
-> > userspace API index.
+On Sun, Dec 06, 2026 at 07:06:44AM +0200, Jarkko Sakkinen wrote:
+> On Sun, Dec 06, 2026 at 06:53:17AM +0200, Jarkko Sakkinen wrote:
+> > On Sat, Dec 05, 2026 at 05:26:32AM +0200, Jarkko Sakkinen wrote:
+> > > Add a page that pulls in existing kernel-doc and link it from the
+> > > userspace API index.
+> > > 
+> > > Signed-off-by: Jarkko Sakkinen <jarkko@kernel.org>
 > > 
-> > Signed-off-by: Jarkko Sakkinen <jarkko@kernel.org>
+> > Documentation has been extensively refined:
+> > 
+> > https://git.kernel.org/pub/scm/linux/kernel/git/jarkko/linux-tpmdd.git/plain/Documentation/userspace-api/runfd.rst?h=runfd
+> > 
+> > It contains a lot of datasheet type of tabular information and lists for
+> > checking up things, and is actually a useful guide now to navigate all
+> > of this.
+> > 
+> > The kdoc inclusions from other subsystems than runfd have been removed
+> > as a result. Also associated kdocs have been rewritten in the style
+> > and conventions of the respective subsystems.
+> > 
+> > The supplemental documentation I added fully supplements it (and more),
+> > and kdoc-inclusions are only used for runfd API.
+> > 
+> > I made these changes because documentation was not in par with the
+> > implementation anymore, and any interleaving between subsystem
+> > changes should be wiped away as spotted.
+> > 
+> > The documentation contains detailed information of all phases of the
+> > container life-cycle and various constraints affecting them.
+> > There's also code examples.
 > 
-> Documentation has been extensively refined:
+> I chose datasheet/spec style format because it is a checkup list for the
+> patch set. Something is probably wrong if there is a mismatch between
+> the written assumptions and implementation, and this parity must be
+> reached and retained.
 > 
-> https://git.kernel.org/pub/scm/linux/kernel/git/jarkko/linux-tpmdd.git/plain/Documentation/userspace-api/runfd.rst?h=runfd
-> 
-> It contains a lot of datasheet type of tabular information and lists for
-> checking up things, and is actually a useful guide now to navigate all
-> of this.
-> 
-> The kdoc inclusions from other subsystems than runfd have been removed
-> as a result. Also associated kdocs have been rewritten in the style
-> and conventions of the respective subsystems.
-> 
-> The supplemental documentation I added fully supplements it (and more),
-> and kdoc-inclusions are only used for runfd API.
-> 
-> I made these changes because documentation was not in par with the
-> implementation anymore, and any interleaving between subsystem
-> changes should be wiped away as spotted.
-> 
-> The documentation contains detailed information of all phases of the
-> container life-cycle and various constraints affecting them.
-> There's also code examples.
+> Anything written to rst applies only to the version at the Git branch,
+> at most (as I need to actually check that), and future versions of the
+> patch set (as a precondition).
 
-I chose datasheet/spec style format because it is a checkup list for the
-patch set. Something is probably wrong if there is a mismatch between
-the written assumptions and implementation, and this parity must be
-reached and retained.
-
-Anything written to rst applies only to the version at the Git branch,
-at most (as I need to actually check that), and future versions of the
-patch set (as a precondition).
+Verification is totally doable manually as there is not whole a lot code
+to begin with. I think this can be considered as an objective security
+advantage, if the implementation is transparent like this.
 
 Br, Jarkko
