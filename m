@@ -1,44 +1,44 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796618531;
-	b=vRHticAmbAX6LZL9h+LMTXQV+Lt4gJHrr2IIPcHUjpE6N25KWliGoij/nw/8CR3EzRs8
-	 mCLFKKRDZZjRRwDOnVTvO0kK0qo3mIzbFpiG/HjKNQsIACI8pGrPOeH60pedeYj79AUJr
-	 h95QY5q293NIXuwT4sDl650CdFp/cHdhRVrWzPADmjXeh16gQFAcxbPTu5C/Hbps7PUIq
-	 9EPG7KTMDe2FGE10fmM4YYVOWHG9AmIIK3pKSsUBbjxL99oXaXe3UOWngbnd1tnjzBLIu
-	 GpwqCieM08OapHxmvyE9mGEG1/dbrORJT4eWAaeeP/qD0SCXuLkzpS6ghSNC2zqE7ZQ==
+	t=1796618535;
+	b=Fom1dEWsG9Li1WQMRUH2gQH7oiDHPXYEBFNEiCueJ3rFVWik/qkGZVBFAvpmNUMsbiYr
+	 +Zr/4WP5q2idbISRaI2ZRrn5GFMNcEhvzbgWuoHKqJuwfdtRrmXhN9RdfdyUnsqAWW2gU
+	 3qwZn9CYJdocwBhANvYsNGxyaG48aSKhPhi1O8uPMci1KeKEK9t0nC6cznC31b6ZJGsZY
+	 DiWYo6EqSEyWKWYhu8/EoPE5o7s045eHGR9SEgXEchbbfvK84ZY2XKRutJeOvpZTr7Z8Z
+	 zS7yPdx7sW93phAgAlksCYk8tE6EVvxo5kQ5qA9Z4rRK9F2xxJmBfRgSeSGmrtdUNCw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796618531;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796618535;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=hmKRYj6SfqNF7Br8Cz7Fgg8eak6peU+fWF2Z+yaRcnw=;
-	b=KfaWh90A0oLkejmSKWK2FuSzyW/8w9pwxw+1YEWGujbsFXJAcATG5Z2MulUw18Ma+TvU
-	 FU+o9fi6br1dsOZV5j5EGmF5peKdJ7SaUaWJGHSnwG6ODLJUr7YuJZ1xXboyVieGbDK7k
-	 4srHjpoPSq9APMhq4k25RKbZ4fnLBZK9IHrFwqb5CVW5FYgPJyFYwJ5Rp98CVZuSmN31I
-	 Rl92kKTKRcRaFkGwxTVR+1yO92jxurOu18gnoTWTvL3HZ3bpasOHWyGUKzNlcWeLNts5n
-	 cYsdTOY2MaxLMVP+m+e7kPxmSDVs/TZhlMrMiki+N3wzWHWmApPALFgaZ09B45/YhoA==
+	bh=JMYI4Qd9SCCse39FMo1f0e8/Vo+onoMqj4QQE3to35s=;
+	b=LBjKYqWOENRLadYkJVSNF4y78kxbPEoWUlhPNzI5Gomsad0AzVPxA9BmQNBpun8/I2Vd
+	 zykJnu99LcMY01367ige/YPoyg+crzVUNLysMnHm91nUKxtTsudoGvgP1mFL4bWXKY9OW
+	 T8KwDQH4gqeBmMhsZ6KpiucgEz4t71HaImgXJYmk/eIRrPV2EaCACyQRta4YM6XTxcOKf
+	 bc4tUjts+bsQDi8ot2qHWdPb31GD00V2xGsL8uVQkqkenquCN9LRlLzDK+YNQE+ji2IB6
+	 AVcfXqJQlYeyFFyblI4z+z6WLPb84hmiJWs6nDqXY+DkEb/8GZ+a7pmmfa4AfNCbKgg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=m8WyGfDU;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iom5PoqM;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id C48E5606A334;
-	Mon,  7 Dec 2026 04:42:11 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id CE396606BFB9;
+	Mon,  7 Dec 2026 04:42:15 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=m8WyGfDU
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id EBD141F0093B;
-	Mon,  7 Dec 2026 04:42:10 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iom5PoqM
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id C181B1F0093B;
+	Mon,  7 Dec 2026 04:42:14 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796618531;
-	bh=hmKRYj6SfqNF7Br8Cz7Fgg8eak6peU+fWF2Z+yaRcnw=;
+	s=k20260515; t=1796618535;
+	bh=JMYI4Qd9SCCse39FMo1f0e8/Vo+onoMqj4QQE3to35s=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=m8WyGfDUIUbgwPsYWFRI59FeIpGnqtE35ViI2VZnTcstx0IRU7+yyzm3//nToTDjO
-	 JdY801bj3rG3are7BYurH5cegGItPNGcuWhz7o6XGMgLf5tPnoAD+KVZO6t048KNoS
-	 GB+AnN5n2X9xbUjNXWzghmE6OFcgortFC0Z2yNM7/6Mkq02LMPatXwXaBHSCTqCYW5
-	 88jVJ8n4Y0dZjiVujHySiGhWU5aRC/eSawQDqxVShX2UjJ+rPxJuyh4ACZrFkRbtho
-	 mlihQv8B+ZSvzvy2pEV/2yLtot/TGYi+m4gWREW8b2T1/txue2YdIxUOFx8OJIRkWa
-	 peUpXkBVF5WGg==
+	b=iom5PoqMOG/CtaA+qV6cyw17NpZuqjh23Cau3/2zcV6MdDjNylhwom4CkiyfayFi2
+	 wYlmFl308H1xxij/g7iY2X84oirzy0ghPzl7l03inyT6YYs7/6WqAqruYEVcvfWWxS
+	 QKkE9hXkbQSmUwfCFd9NjpE1T+5l+tX5D3lnwCYwsWKBIBUyZFgFT8XsqEe7rf0+6a
+	 wzb2ku314jVmf6qiMWvpfNb9ahvhQroHJteCmcnPB70YK0eIyU5pLQzqkMEmn16oO3
+	 ESgWDaM9nHhAh5T+F6JP/wtYO80Gxmx/L8rbxd/a5PAFWdDkMRb1yXDfbgLIjFQTXw
+	 Nd1Pnn8Y/x+2w==
 From: Jarkko Sakkinen <jarkko@kernel.org>
 To: fsdevel@vger.kernel.org
 Cc: Jarkko Sakkinen <jarkko@kernel.org>,
@@ -117,9 +117,9 @@ Cc: Jarkko Sakkinen <jarkko@kernel.org>,
 	Vincent Guittot <vincent.guittot@linaro.org>,
 	Yonghong Song <yonghong.song@linux.dev>,
 	Zygmunt Krynicki <zygmunt.krynicki@canonical.com>
-Subject: [RFC PATCH v11 19/29] exit: Support P_RUNFD in waitid()
-Date: Mon,  7 Dec 2026 06:40:32 +0200
-Message-ID: <20261207044042.3902629-20-jarkko@kernel.org>
+Subject: [RFC PATCH v11 20/29] signal: Support run fds in pidfd_send_signal()
+Date: Mon,  7 Dec 2026 06:40:33 +0200
+Message-ID: <20261207044042.3902629-21-jarkko@kernel.org>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <20261207044042.3902629-1-jarkko@kernel.org>
 References: <20261207044042.3902629-1-jarkko@kernel.org>
@@ -134,232 +134,153 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-wait4() and waitid() only allow a parent or subreaper to collect exit
-status, so an external manager holding a run file descriptor cannot
-wait on a run init process forked by another process or observe
-exit status multiple times across observers.
+Signaling every process inside a run from userspace via /proc is
+racy against concurrent fork() calls.
 
-Add P_RUNFD to waitid() and wire kernel_waitid() to runfd_waitid()
-to wait freezably and interruptibly on a run file descriptor until
-the run reaches RUNFD_DEAD and populate siginfo_t with init's
-caller-visible TGID, munged UID, and exit status without consuming it.
-Pin the run rather than the file while waiting so closing the last
-control fd can still trigger RUNFD_AUTOKILL.
+Teach pidfd_send_signal() to dispatch run file descriptors to
+runfd_send_signal() when info is NULL and flags is 0. Require an
+ancestor active PID namespace, walk the run's PID namespace IDR
+under tasklist_lock, and deliver a validated signal once to each thread
+group including in-flight forks by member processes, aggregating
+per-process delivery results.
 
-Co-developed-by: David Howells <dhowells@redhat.com>
-Signed-off-by: David Howells <dhowells@redhat.com>
 Signed-off-by: Jarkko Sakkinen <jarkko@kernel.org>
 ---
- include/linux/runfd.h     |  10 ++++
- include/uapi/linux/wait.h |   1 +
- kernel/exit.c             |   4 ++
- kernel/runfd.c            | 103 ++++++++++++++++++++++++++++++++++++++
- 4 files changed, 118 insertions(+)
+ include/linux/runfd.h | 10 +++++++
+ kernel/runfd.c        | 62 +++++++++++++++++++++++++++++++++++++++++++
+ kernel/signal.c       |  4 +++
+ 3 files changed, 76 insertions(+)
 
 diff --git a/include/linux/runfd.h b/include/linux/runfd.h
-index b3f425b64baa..910cbcd07fed 100644
+index 910cbcd07fed..f5213dee4db7 100644
 --- a/include/linux/runfd.h
 +++ b/include/linux/runfd.h
-@@ -13,13 +13,17 @@ struct file;
- struct nsproxy;
+@@ -14,6 +14,7 @@ struct nsproxy;
  struct pid;
  struct pid_namespace;
-+struct rusage;
+ struct rusage;
++struct siginfo;
  struct task_struct;
-+struct waitid_info;
+ struct waitid_info;
  
- #ifdef CONFIG_RUNFD
- bool runfd_is_file(struct file *file);
- struct nsproxy *runfd_get_nsproxy(struct file *file);
- void runfd_copy(struct pid *pid, struct file *file);
+@@ -24,6 +25,8 @@ void runfd_copy(struct pid *pid, struct file *file);
  void runfd_exit(struct pid_namespace *pid_ns, struct task_struct *tsk);
-+long runfd_waitid(int upid, struct waitid_info *infop, int options,
-+		  struct rusage *ru);
+ long runfd_waitid(int upid, struct waitid_info *infop, int options,
+ 		  struct rusage *ru);
++int runfd_send_signal(struct file *file, int sig,
++		      struct siginfo __user *info, unsigned int flags);
  #else
  static inline bool runfd_is_file(struct file *file)
  {
-@@ -39,6 +43,12 @@ static inline void runfd_exit(struct pid_namespace *pid_ns,
- 			      struct task_struct *tsk)
+@@ -49,6 +52,13 @@ static inline long runfd_waitid(int upid, struct waitid_info *infop,
  {
+ 	return -EINVAL;
  }
 +
-+static inline long runfd_waitid(int upid, struct waitid_info *infop,
-+				int options, struct rusage *ru)
++static inline int runfd_send_signal(struct file *file, int sig,
++				    struct siginfo __user *info,
++				    unsigned int flags)
 +{
-+	return -EINVAL;
++	return -EBADF;
 +}
  #endif /* CONFIG_RUNFD */
  
  #endif /* _LINUX_RUNFD_H */
-diff --git a/include/uapi/linux/wait.h b/include/uapi/linux/wait.h
-index 85b809fc9f11..fc36f4e12d6e 100644
---- a/include/uapi/linux/wait.h
-+++ b/include/uapi/linux/wait.h
-@@ -18,6 +18,7 @@
- #define P_PID		1
- #define P_PGID		2
- #define P_PIDFD		3
-+#define P_RUNFD	4
- 
- 
- #endif /* _UAPI_LINUX_WAIT_H */
-diff --git a/kernel/exit.c b/kernel/exit.c
-index d5e7bc2af804..e8ec67d307b4 100644
---- a/kernel/exit.c
-+++ b/kernel/exit.c
-@@ -71,6 +71,7 @@
- #include <linux/unwind_deferred.h>
- #include <linux/uaccess.h>
- #include <linux/pidfs.h>
-+#include <linux/runfd.h>
- 
- #include <uapi/linux/wait.h>
- 
-@@ -1803,6 +1804,9 @@ static long kernel_waitid(int which, pid_t upid, struct waitid_info *infop,
- 	struct wait_opts wo;
- 	long ret;
- 
-+	if (which == P_RUNFD)
-+		return runfd_waitid(upid, infop, options, ru);
-+
- 	ret = kernel_waitid_prepare(&wo, which, upid, infop, options, ru);
- 	if (ret)
- 		return ret;
 diff --git a/kernel/runfd.c b/kernel/runfd.c
-index 065112119c10..7650e2f04b57 100644
+index 7650e2f04b57..a8df3d78534a 100644
 --- a/kernel/runfd.c
 +++ b/kernel/runfd.c
-@@ -19,6 +19,7 @@
- #include <linux/wait.h>
- #include <uapi/linux/wait.h>
- #include <linux/file.h>
-+#include <linux/freezer.h>
- #include <linux/fs.h>
- #include <linux/anon_inodes.h>
- #include <linux/runfd.h>
-@@ -45,6 +46,8 @@
- #include <linux/security.h>
- #include <uapi/linux/runfd.h>
- 
-+#include "exit.h"
-+
- #define RUNFD_ALL_FLAGS	RUNFD_AUTOKILL
- 
- /**
-@@ -110,6 +113,8 @@ static void runfd_put(struct run *c)
- 	kfree(c);
- }
- 
-+DEFINE_FREE(runfd_put, struct run *, runfd_put(_T))
-+
- static __poll_t runfd_poll(struct file *file, poll_table *wait)
- {
- 	struct run *run = file->private_data;
-@@ -273,6 +278,104 @@ static long runfd_share_nsfd(struct run *c, unsigned long arg)
- 	return 0;
+@@ -376,6 +376,68 @@ long runfd_waitid(int upid, struct waitid_info *infop, int options,
+ 	return ret;
  }
  
 +/**
-+ * DOC: P_RUNFD
++ * DOC: pidfd_send_signal
 + *
-+ * ``waitid(P_RUNFD, run_fd, infop, options, NULL)`` writes init's exit
-+ * information into ``infop`` once ``run_fd`` reaches ``RUNFD_DEAD``. While
-+ * the run is starting or running, it waits freezably unless ``WNOHANG`` or
-+ * ``O_NONBLOCK`` is set. If it observes ``RUNFD_NEW``, including after a
-+ * failed bootstrap, it returns ``ECHILD`` even in nonblocking mode.
++ * ``pidfd_send_signal(run_fd, sig, NULL, 0)`` attempts delivery once per
++ * member thread group in a running run. Use ``sig == 0`` to probe existence
++ * and permission without sending a signal. ``info`` must be ``NULL``,
++ * ``flags`` must be ``0``, and the caller must run in an ancestor active
++ * PID namespace.
 + *
-+ * A run reaches ``RUNFD_DEAD`` only after PID namespace teardown. Parents
-+ * outside the run must reap any other children they started in the run
-+ * without waiting for ``P_RUNFD`` or poll hangup first. Use ``CLONE_AUTOREAP``
-+ * for those children if their exit status is not needed.
-+ *
-+ * Init's exit information remains available to other waiters. Init's parent
-+ * reaps init separately once it becomes waitable.
-+ *
-+ * ``options`` must include ``WEXITED`` and may include ``WNOHANG`` and
-+ * ``WNOWAIT``. ``WNOWAIT`` leaves the behavior unchanged. ``rusage`` must be
-+ * ``NULL``, and the caller must run in an ancestor active PID namespace.
-+ * ``IORING_OP_WAITID`` does not support ``P_RUNFD``.
++ * Permission is checked separately for each group. The call succeeds if
++ * at least one group accepts the operation; others may have been denied.
++ * If all attempts fail, the first error other than -ESRCH or -EPERM takes
++ * precedence, then -EPERM if any group denied permission, otherwise -ESRCH.
 + */
-+long runfd_waitid(int upid, struct waitid_info *infop, int options,
-+		  struct rusage *ru)
++int runfd_send_signal(struct file *file, int sig,
++		      struct siginfo __user *info, unsigned int flags)
 +{
-+	struct pid_namespace *pid_ns;
-+	unsigned int f_flags;
-+	struct run *run __free(runfd_put) = NULL;
-+	bool nonblock;
-+	int status;
-+	kuid_t uid;
-+	long ret;
++	struct run *run = file->private_data;
++	struct pid_namespace *pid_ns = run->ns->pid_ns_for_children;
++	bool any_success = false;
++	bool any_perm = false;
++	int other_err = 0;
++	struct pid *pid;
++	int nr;
 +
-+	if (upid < 0 || ru)
++	if (info || flags || !valid_signal(sig))
 +		return -EINVAL;
-+	if (options & ~(WEXITED | WNOHANG | WNOWAIT))
-+		return -EINVAL;
-+	if (!(options & WEXITED))
-+		return -EINVAL;
++	if (!pidns_is_ancestor(pid_ns, task_active_pid_ns(current)))
++		return -EXDEV;
++	if (READ_ONCE(run->state) != RUNFD_RUNNING)
++		return -ESRCH;
 +
-+	{
-+		CLASS(fd, f)(upid);
++	scoped_guard(rcu) {
++		read_lock(&tasklist_lock);
++		idr_for_each_entry(&pid_ns->idr, pid, nr) {
++			struct task_struct *task = pid_task(pid, PIDTYPE_TGID);
++			int err;
 +
-+		if (fd_empty(f) || !runfd_is_file(fd_file(f)))
-+			return -EBADF;
++			if (!task)
++				continue;
 +
-+		f_flags = READ_ONCE(fd_file(f)->f_flags);
-+		run = fd_file(f)->private_data;
-+		refcount_inc(&run->usage);
-+		/* Don't pin the file across the wait: release may kill init. */
-+	}
-+
-+	nonblock = (options & WNOHANG) || (f_flags & O_NONBLOCK);
-+	pid_ns = task_active_pid_ns(current);
-+
-+	if (!pidns_is_ancestor(run->ns->pid_ns_for_children, pid_ns))
-+		return -ECHILD;
-+	for (;;) {
-+		enum runfd_state state;
-+
-+		scoped_guard(spinlock, &run->lock) {
-+			state = run->state;
-+			if (state == RUNFD_NEW)
-+				return -ECHILD;
-+			if (state == RUNFD_DEAD) {
-+				ret = pid_nr_ns(run->init_pid, pid_ns);
-+				if (ret <= 0)
-+					return -ECHILD;
-+				status = run->exit_code;
-+				uid = run->init_uid;
-+			}
++			err = group_send_sig_info(sig, SEND_SIG_NOINFO, task,
++						  PIDTYPE_MAX);
++			if (!err)
++				any_success = true;
++			else if (err == -EPERM)
++				any_perm = true;
++			else if (err != -ESRCH && !other_err)
++				other_err = err;
 +		}
-+		if (state == RUNFD_DEAD)
-+			break;
-+		if (nonblock)
-+			return (options & WNOHANG) ? 0 : -EAGAIN;
-+
-+		ret = wait_event_freezable(run->waitq,
-+					   READ_ONCE(run->state) ==
-+					   RUNFD_DEAD ||
-+					   READ_ONCE(run->state) ==
-+					   RUNFD_NEW);
-+		if (ret)
-+			return ret;
++		read_unlock(&tasklist_lock);
 +	}
 +
-+	if ((status & 0x7f) == 0) {
-+		infop->cause = CLD_EXITED;
-+		infop->status = status >> 8;
-+	} else {
-+		infop->cause = (status & 0x80) ? CLD_DUMPED : CLD_KILLED;
-+		infop->status = status & 0x7f;
-+	}
-+	infop->pid = ret;
-+	infop->uid = from_kuid_munged(current_user_ns(), uid);
-+	return ret;
++	if (any_success)
++		return 0;
++	if (other_err)
++		return other_err;
++	if (any_perm)
++		return -EPERM;
++	return -ESRCH;
 +}
 +
  static long runfd_ioctl(struct file *file, unsigned int cmd, unsigned long arg)
  {
  	struct run *run = file->private_data;
+diff --git a/kernel/signal.c b/kernel/signal.c
+index dd770e68faee..edc72d870a3b 100644
+--- a/kernel/signal.c
++++ b/kernel/signal.c
+@@ -37,6 +37,7 @@
+ #include <linux/capability.h>
+ #include <linux/freezer.h>
+ #include <linux/pid_namespace.h>
++#include <linux/runfd.h>
+ #include <linux/nsproxy.h>
+ #include <linux/user_namespace.h>
+ #include <linux/uprobes.h>
+@@ -4181,6 +4182,9 @@ SYSCALL_DEFINE4(pidfd_send_signal, int, pidfd, int, sig,
+ 		if (fd_empty(f))
+ 			return -EBADF;
+ 
++		if (runfd_is_file(fd_file(f)))
++			return runfd_send_signal(fd_file(f), sig, info, flags);
++
+ 		/* Is this a pidfd? */
+ 		pid = pidfd_to_pid(fd_file(f));
+ 		if (IS_ERR(pid))
 -- 
 2.47.3
 
