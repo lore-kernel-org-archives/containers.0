@@ -1,45 +1,45 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796684207;
-	b=H4bXL9GFtJXhrJ/YtjRpog1h6ssoMIDooPePT28ol1fBlIOQgnmpMvfYLb8NgbnV+fG+
-	 vr68UpJA/qUim6HwYYvq4Ax8x05z+DKZQA2EZwLSUK9OpXREHdcH5hUhcNoJZ1bzQ/a02
-	 Rkcaw5TDtpzndxMT5BKsk621g5BhpAcIHMle9yGCu77ayns5bjBHy23drS2hlPHGkkzGK
-	 9MCLzfT5tvncxrl4x988zpK5prrIU2r+ek3Bss6MObRjiGxHik31AGy+eaAb79Kq2juis
-	 RrTqzsTw793e/9fgOmvsuQ25E4jSnyMEVgMoxeCDf24TIV/mStvlBvzyJL69odx43kg==
+	t=1796686572;
+	b=rFjMyQSipzV/8CmWyY87KJKiINz0r1GdeHE13cIlDYlDYsFF6K++SfM7V8J7kQr5y9/C
+	 DcL4SHHuYVXj2lL0bBdU2yWnJ4YJ95TQdO1alsZkzhhXcdu7zw9Jt3PjlwtsgJcyC6LzE
+	 9z0kac2HpM2x+golsIJQwvjrPJ5qSOchwqje/ug82ZOWoFjN2mGCzPFMHsBB1Li6GFSwH
+	 6+oNmSt+fKjU4tNtbaXh7uJQzDJruJKZ4mdG7Rp6FZ7xmn0SW5Kdlq3l9rApUwfSBQSfT
+	 hqGD1hxE1PDXptLM9w6f5v9wwyb/KDMXBv2gye9Wr6IqYif7BVuXAXyfMewYjSVbhcA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796684207;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796686572;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=qTHXdUeISM1Zj9Xuz6pDw8JZ8ffflBKhJdfdU1teVyA=;
-	b=OtQF3zhHKtZZXPXmzyD5MmERx7sU/ksU7UI128P51+kBdhqXzEB0YDy0WeeOzI65f78s
-	 F3x0Fm8i9X+KvjgtcJ0MZZl3KwL8NlRVaD8lXAPK8FYUnEumc3D1y91L+XxgmS/xrkfpt
-	 cZwpyjWEXd9gzA5RujA7uTxIDuYmO3UiOnTBg95KX54aHrUFBiW16xNfJ7mXbCE3pe+24
-	 XiqSF7QvtnKOpqsE32vzA3/pB98bH/yneVm5xejpaDQxGLp0UtS/YVf7syBb4HjPYFHx7
-	 WgYVykhl4RIcqwCGIYVzpHK5hRaBgLSC1iAf7DfoFbldx3QEf5MNoOI+qg5j/GxjO4w==
+	bh=3eDhhJ/qHxkdQlA1zBRgbdnqGodd0W31PHr8hziWQ30=;
+	b=siE8BB/VlVG2fNd5q8CzWA7JFQypmMhty8SwEmO/wwnqq4PISP8DyIupEF3KdGU7z+3g
+	 BCxltt8SjEI9kztrAAEzrdAjMhTtLlqnvyG2ViiGP2JtbmB/H5HI7RZwXqb1YzocT30IT
+	 wJmseE6zVLUAvvwNW+fB9HYtLRu6WMUQfnUtUqWNSirHboXk/NrhVqEMlQ71Z5X+3qnxX
+	 yzfEK+wKqEJtV+O4uc0m+eLqd6lbI2aIQryjZ5LPs/m9Gr7J60/zDxxBcWbyhrIyYRfID
+	 GdhpimRZmUOMaZ7zdbWLpOyb1T6E1m4jVnU9lWBOMyI4SU16jABS823ROxjSVmdt8Sw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aRRkwtPZ;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QaCYJnFM;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 42F87606A32D;
-	Mon,  7 Dec 2026 22:56:47 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id A7735606A336;
+	Mon,  7 Dec 2026 23:36:12 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aRRkwtPZ
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 67CA91F00936;
-	Mon,  7 Dec 2026 22:56:46 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QaCYJnFM
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id D08F71F00A07;
+	Mon,  7 Dec 2026 23:36:11 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796684207;
-	bh=qTHXdUeISM1Zj9Xuz6pDw8JZ8ffflBKhJdfdU1teVyA=;
+	s=k20260515; t=1796686572;
+	bh=3eDhhJ/qHxkdQlA1zBRgbdnqGodd0W31PHr8hziWQ30=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=aRRkwtPZnEf7psmpQkoBkbCH5OSPEDEVn+kmwPQzDa+vwxZBB7fJSx2KeYtIU+fPA
-	 qti5fsJT8+0GNf+Rdj1CM41fA8Xlepp9mI5OC4fGMOAvEkHr/0WKK4z4ImNUHmvTnG
-	 tjOg7km6lUkJJxqSy5Fg/CYsmxR2zpAF2uOKdAXTphAK5jd0eIBJmCm6tn7qW4uGch
-	 5Xn5t50XJEU0TUCSjup2GnBZR51NsBLsGx8uXGsjx7/9G56LU9rVfpJ/jGFufgyD0E
-	 qSkdf1pgb0vEi4hcA4qv8isXDIGgXkw0gkDAEwj6/ZYqsi1VvnNZFLfrW8L8YtFT9e
-	 vU+zib7fSR11A==
-Date: Tue, 8 Dec 2026 00:56:43 +0200
+	b=QaCYJnFMiQyNWWj69fNPmVOJ/qY3LZHe8y8v/J0b8hgaiK2xVQt8Iw5q0b1ScDeQa
+	 Ein8S4Uho5oBBDB4jZ4uBbQP4GnduFo8TZHU3s9RAYUwva3I79tjMEPlBbHnTaTMnD
+	 2X6RmIWWF8BE8xWAlMx/dHxgNzbYY2XbWAhxnN01XxWWStREBlbSwrhG+jSb6BzK1b
+	 iXW9Cc8ZCmU7pV+rAIzlyfXof0qYr2Sac2fBnWjb65gj+w9dRcyoVwfDzvL8rbN7uW
+	 ypVYclxgJ9yc2lVaMBGian7H15IyqwwD2mJkddp3RCYwgyCcNO1O1g4Ci3q2fiDh5S
+	 bRa8BNa5xBX5g==
+Date: Tue, 8 Dec 2026 01:36:08 +0200
 From: Jarkko Sakkinen <jarkko@kernel.org>
 To: fsdevel@vger.kernel.org
 Cc: bpf@vger.kernel.org, containers@lists.linux.dev,
@@ -104,12 +104,12 @@ Cc: bpf@vger.kernel.org, containers@lists.linux.dev,
 	Vincent Guittot <vincent.guittot@linaro.org>,
 	Yonghong Song <yonghong.song@linux.dev>,
 	Zygmunt Krynicki <zygmunt.krynicki@canonical.com>
-Subject: Re: [RFC PATCH v11 28/29] docs: Include runfd kernel-doc in the
- userspace API manual
-Message-ID: <axc5q52-q8FOfBJG@kernel.org>
+Subject: Re: [RFC PATCH v11 21/29] fork: Support CLONE_INTO_RUNFD in clone3()
+Message-ID: <axdC6M8UwEnO5HLN@kernel.org>
 References: <20261207044042.3902629-1-jarkko@kernel.org>
- <20261207044042.3902629-29-jarkko@kernel.org>
- <axcOa43CJu14IM6S@kernel.org>
+ <20261207044042.3902629-22-jarkko@kernel.org>
+ <axcSYFV-Cjia8tPy@kernel.org>
+ <axcTRvhNbcwpRFoN@kernel.org>
 X-Mailing-List: containers@lists.linux.dev
 List-Id: <containers.lists.linux.dev>
 List-Post: <mailto:containers@lists.linux.dev>
@@ -121,63 +121,125 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <axcOa43CJu14IM6S@kernel.org>
+In-Reply-To: <axcTRvhNbcwpRFoN@kernel.org>
 
-On Mon, Dec 07, 2026 at 09:52:15PM +0200, Jarkko Sakkinen wrote:
-> On Mon, Dec 07, 2026 at 06:40:41AM +0200, Jarkko Sakkinen wrote:
-> > Add a page that pulls in the existing runfd kernel-doc, describes how
-> > NS_SET_IDMAP, FSCONFIG_SET_RUNFD and MOVE_MOUNT_T_MNTNS are used to set
-> > up a run, and link it from the userspace API index.
+On Mon, Dec 07, 2026 at 10:12:59PM +0200, Jarkko Sakkinen wrote:
+> On Mon, Dec 07, 2026 at 10:09:09PM +0200, Jarkko Sakkinen wrote:
+> > On Mon, Dec 07, 2026 at 06:40:34AM +0200, Jarkko Sakkinen wrote:
+> > > Multithreaded userspace daemons cannot call setns(CLONE_NEWUSER) or
+> > > safely mutate process-wide filesystem state in place before spawning a
+> > > child into a target namespace set.
+> > > 
+> > > Add CLONE_INTO_RUNFD and struct clone_args.runfd
+> > > (CLONE_ARGS_SIZE_VER3) to spawn a child process directly into a run
+> > > whose root mount has been installed. Transition the run from
+> > > RUNFD_NEW through RUNFD_STARTING to RUNFD_RUNNING for the first
+> > > process so it becomes PID 1, serialize concurrent entrants on waitq
+> > > until bootstrap resolves, and admit subsequent callers into the running
+> > > PID namespace until teardown begins.
+> > > 
+> > > Derive child credentials from current, require CAP_SYS_ADMIN and
+> > > CAP_SYS_CHROOT in the target user namespace and an ancestor active PID
+> > > namespace, preserve caller umask, reset dumpability when exec_state
+> > > originates outside the target user namespace, commit time namespace vvar
+> > > mappings after copy_process() succeeds, and look up the live mount
+> > > namespace root. Call security_namespace_use() for each namespace of
+> > > the run that current is not a member of. Restrict companion flags to
+> > > CLONE_VFORK, CLONE_PIDFD, CLONE_PIDFD_AUTOKILL, CLONE_AUTOREAP,
+> > > CLONE_CLEAR_SIGHAND, CLONE_INTO_CGROUP, and CLONE_NNP.
+> > > 
+> > > Keep the post-allocation PIDNS_ADDING check under tasklist_lock: a
+> > > teardown scan between PID allocation and publication can miss the
+> > > child. For forks that cross into a different PID namespace, also
+> > > check the ancestors because the caller may not be visible to the scan.
+> > > For same-namespace forks, rely on fatal_signal_pending() for ancestor
+> > > teardown as before. Reuse the ancestor check in runfd.
+> > > 
+> > > Co-developed-by: David Howells <dhowells@redhat.com>
+> > > Signed-off-by: David Howells <dhowells@redhat.com>
+> > > Signed-off-by: Jarkko Sakkinen <jarkko@kernel.org>
 > > 
-> > Signed-off-by: Jarkko Sakkinen <jarkko@kernel.org>
+> > My current standing with clone3() is that it depends:
+> > 
+> > 1. If a container is a task_struct with extra jingles attached, clone3()
+> >    is actually by force majeure way to go. In the case runfd(), there
+> >    is nothing but task_struct's. Some of them are pinned with runs
+> >    but they are still task_structs.
+> > 2. If a container is an object that is not a transmutation of a
+> >    task_struct i.e. but instead a parallel entity, using clone3()
+> >    is by force majeure forbidden. Then it absolutely makes sense
+> >    to have something PIDNS_EMPTY.
+> > 
+> > What is quite interesting neutral observation about Cells and runfd()
+> > and somehow intriguing is that they are completely disjoint. I.e.  you
+> > can have both features in the same kernel image without them fighting
+> > with each other (tested with few minor tweaks). It's just fascinating
+> > how you can end up from so completely different angles to two different
+> > features aiming the similar goals with no much at all intersection.
+> > 
+> > Considering just how complex both are, I just think what are the odds
+> > of this happening but that's how it is. There goes my lottery...
+> > Anyway, for what it is worth you could have them as independent
+> > defence layers too.
+> > 
+> > That proves at least the claim I originally had i.e., that I'm not
+> > doing the same thing as Cells BUT without weighting over another.
+> > This is actually really favoring property for both patch sets.
+> > 
+> > I.e., just formally speaking, I've not formally stepped over anyone's
+> > toes ;-) I've done zero lines of code of that. Weird.
 > 
-> As the next step I will reintroduce kselftest because only now it is
-> has an anchor, and I know how it should be in order to make any sense.
+> And for this reason I can also say that I'm eagerly waiting for new
+> Cells series and can help on making it better because these are not
+> formally competing features.
 > 
-> It'll be a model-based test with randomized runs and printed seed for
-> replayability. I'll figure out a common sense model that intersects
-> with the majority of the runfd.rst constraints.
-> 
-> Then, idea of runfd() will have implementations:
-> 
-> 1. The kernel source code.
-> 2. The specification.
-> 3. The kselftest model.
-> 
-> The invariant is that they must be always in-sync while still being
-> fully decoupled. Redundancy is good if it has a different viewpoint.
-> They essentially give the rails for a long-term feature life-cycle.
+> It's benefical to pursue these orthogonal ideas further.
 
-This is around the ballpark what I'm talking about:
+I think I got one model think of this now.
 
-	https://git.kernel.org/pub/scm/linux/kernel/git/jarkko/linux-tpmdd.git/tree/tools/testing/selftests/runfd/runfd_test.c?h=runfd
+runfd() is an isolated layer and after more deeply studying Cells,
+it is a migratable envelope.
 
-It's not yet cross-checked with the spec but I think it will stretch to
-that.
+The problems where Cells hits the wall are:
 
-I think the kselftest is pretty good:
+1. It's a mixed bag. With a better scope everybody would get it,
+   and then it would makes sense.
+2. Because Cells tries to solve all container problems in a
+   single feature it is hard to migrate into, and will not fix
+   the threat scenarios associated with coding agents at scale.
 
-1. It's written in C, which is a better choice than Python, given that
-   this is CPU-only race-sensitive feature. I did not know what I was
-   after with kselftest, which made it a moving target. Now I do.
-2. It has an object-oriented clean design to support better test model
-   building, and clean rollbacks. I.e., it is a test suite that is
-   implemented as it was real program. Each failing case tests also
-   recovers from the failure and provides more depth than a
-   traditional unit test in this sense. If the current snapshot
-   does not, it is due to be fixed. And overall recovery is a
-   constant target for improvement.
+By taking "isolation" and "migration" into disjoint pieces the
+role of Cells becomes quite obvious.
 
-   I.e., kselftest is not filled with "do_foobar()" type of procedural
-   rot and collapses to asserts as error recovery. I consider unit
-   tests harmful for the workload in question at least (actually
-   would want to say overall).
+Here's an imaginary example:
 
-   To summarize, the kselftest is doing best effort on "how it would
-   really work". It does not substitute real workloads but is still
-   pretty great; and extendable.
-3. Still, only 637 lines of C. As a design decision I avoided comments.
-   I.e., if it turns out like a mess, I rather want to refine the
-   harness architecture than add yellow notes.
+	int cellfd = cell_create(-1, 0);
+	cell_configure(cellfd, CELL_SET_FD, "budget", cg_dfd, 0);
+
+	int run_app = runfd(0);
+	ioctl(userns_fd, NS_SET_IDMAP, &idmap);
+
+	int run_sidecar = runfd(0);
+	ioctl(run_sidecar, RUNFD_SHARE_NSFD, netns_fd);
+
+	cell_configure(cellfd, CELL_ADD_RUNFD, "app", run_app, 0);
+	cell_configure(cellfd, CELL_ADD_RUNFD, "sidecar", run_sidecar, 0);
+	cell_configure(cellfd, CELL_CMD_SEAL, NULL, 0, 0);
+
+	struct clone_args args = {
+	    .flags  = CLONE_INTO_RUN | CLONE_CLEAR_SIGHAND,
+	    .run_fd = run_app,
+	};
+	pid_t init_pid = clone3(&args, sizeof(args));
+
+Please don't nitpick, I think it demonstrates the high-level idea
+reasonably well.
+
+This way we can (A) patch the Internet, and (B) by pratical means
+get everything that everybody wants in much more stable overall
+construction.
+
+I thought I was insane booting up kernel with with Cells + runfd()
+but this is what that experiment unpurged. I think this is progress.
 
 Br, Jarkko
