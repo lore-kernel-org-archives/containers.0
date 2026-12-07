@@ -1,45 +1,45 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796674149;
-	b=zKVvc8aJfIQPzRn+ejMB1c63BXTXNkWm7bqutSR2zhSj/rFDlhCXUqKBP2ooDXwCkuch
-	 7UpiV7bUPgZ9P6XW0TS0yJHzBTkrGH5Kkw2h3pKfbD9B3bjN09pMrDqu8MWVQlba9emYP
-	 fOm/urrg14Q87PQe0Eix1t1SKA3J7s9rfsYXq+wr3YPVIyGXTt54UwPSU46uFpQB88WO3
-	 0ix43qFs+PKxrOBDouZLE6Ps6Tp2zBHJbktebe04cg/iDJJB93wb7kZbesm9gih6GARYD
-	 9SydJiZrXQGXhUAj3fQSI8juHyd/1DoaCqF8wyGvPS501ntE3WKnyko2ACfxDO/XYfw==
+	t=1796674378;
+	b=3Oaud5+hoKI+t0KPVFGti19Fj669beDz6c0VtGXxq1QONNx0/Y9gX7QCa0WjHaWH3DxQ
+	 kGgQrSpl6WAbKD8ZZ7GQXG868ld6MTN+dp1M1sbrhvZlejIbNL8KovOg++vYqkl1dHuji
+	 C8GX9eEX5DDYvN1fbtyblSYRFhcCf0EsNWaTZrClMKTRdUVOLWAydh0o9Y2nbCaSyvhBD
+	 Q5nV+B6sol08x7nlWjhlYZiGFH15FGZ1lhP02GRTWADTjXO/RWqbg+YMXTBReQawIMtax
+	 UrqSMhlWAWGV0pMrwgHofNcxXdqEVsuS2HnJYINw+NaGMHIAvZV6ngvt029L9Zfk+7g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796674149;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796674378;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=/JBKb+KTlxpMIiEM2QpHeTMmQZzOYRdGvv17FciAkLI=;
-	b=c0Ci3ikD/dUSFyej1x67qzJjPwPCoEp9AUlTJpKe42/Wzl19YqW4EgsCy8rz4PKbn+Et
-	 9VTROpptGaNc5pdmruct7NHSjpQka5jo7GsmsVSM5qngJtkhTMwyIcyjo0X8n2zZeEnE/
-	 5AkCo8MJ0abEm1lfFs7UYIuHp6M9PdNT2yBBTjXzhqGsN7yTuFryKXgOITyTFKLjeDbJt
-	 AiyM+j76dOJ9YlUzMFM/SdU7/UlP083XLKD/B9eT+3EZefOsvnKUvhXR4ksw5XqOQHxE1
-	 +Pww6U3yooUD54VR4eVbFfvebcMauFLlIxQo1sWdr/9lAleyJStNObHnfuKegyYTH4g==
+	bh=XlduEcFVnPbufLkYwmMMbhID2D62pVcqNULRmgVTafM=;
+	b=aHxQTrxBlg1wz3ZJOEcu9GzqVShZujmpU2FM5Oegm3+qO7LWjfmtpGtE5NEzoTt/swf2
+	 7FUV3F+D0EfdgH4t4i7CFKMN7yi0uthcUDpH2UtLbxGTtraDRUSSfCYyohcMamDRjr9Oh
+	 gQwe1zqW5aAXtZGl0YjqDZ3D78WGlOLG8PKRMSY/U8X90Xh5Ju3AOeF41YKpFCVopZw9g
+	 YSCujQvWCZpQFanuzNToLvriSEkQiyfFPW2PkJbIkCOfkff7iKXocOpoz5/dnHiC82OhE
+	 BGd73MYyi9lDlx0m38oJv9LLbvZ1Y8SNbbfeV87tytOaBLe2kC8hwCM2NOpil4JPpKQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="T/jm0uHS";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KU2V1fpt;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 267CC606A31C;
-	Mon,  7 Dec 2026 20:09:09 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id DBB90606A31C;
+	Mon,  7 Dec 2026 20:12:58 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=T/jm0uHS
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 417C51F0093B;
-	Mon,  7 Dec 2026 20:09:08 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KU2V1fpt
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id DE1221F00936;
+	Mon,  7 Dec 2026 20:12:57 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796674149;
-	bh=/JBKb+KTlxpMIiEM2QpHeTMmQZzOYRdGvv17FciAkLI=;
+	s=k20260515; t=1796674378;
+	bh=XlduEcFVnPbufLkYwmMMbhID2D62pVcqNULRmgVTafM=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=T/jm0uHSyWFRmgDOu8fHY7d6S6i334c2vXwesvKQegQXzd/5+dSw1jD13XBx9RiL0
-	 qZS3q+pMQmQ0qxjPPUaZ117DFY/q08TPFp2OIcmmYPbqDb83ZTrdpyTTLPCjWeSLbk
-	 fNsKDY425enwOMrpG89XPb5Vn3dRpU5qNMhyTeBtsLMZFQ0ELGMgHGDmbM5qZ/Bh2I
-	 bI2sTNb/lbzTvhuwElpoBWLgQKsj2zn/UIy4H6CK6jRGJUZZsau3IBhcRxkR6DPZD4
-	 a8bqDYiqn3OyVTUyC1FKnb/vphT0EL7Pk8SpctzGTNcAclyv3DhxZfUcUAKatBX4Bz
-	 YYprS3NOeL9Zg==
-Date: Mon, 7 Dec 2026 22:09:04 +0200
+	b=KU2V1fpt8ugaKHRKpOJUcNNKfsXGXeFYQcXloPe7Zsv5i7/FydQDUKrDm+1E8BbnR
+	 lNj+aLNITKN/GrUk8YnGOo2kLQZ6gmJO62mpjVHXaFAs6Pohs1Z3ShK277Z8tw/4k/
+	 PWQu6xddWQnRRe2aFeqO+3e7Cn52NKYF+/QeNbDMyu0RD4BBGW+j81DCY7YkqUdviw
+	 4fZWvzNuJLP05GqzsWsA9fSSda/bWIadduTaWpIfjUQ2QalN6HJ7JXUwXLU2/Yhrwt
+	 G91/Yg8u3xXDDKbOtTT9+wQV9b0g5+TVN9wxYHT/qKlykt/4wdr9Fv6OCo2G04V32Y
+	 Psc3KoEtXwxwA==
+Date: Mon, 7 Dec 2026 22:12:54 +0200
 From: Jarkko Sakkinen <jarkko@kernel.org>
 To: fsdevel@vger.kernel.org
 Cc: bpf@vger.kernel.org, containers@lists.linux.dev,
@@ -105,9 +105,10 @@ Cc: bpf@vger.kernel.org, containers@lists.linux.dev,
 	Yonghong Song <yonghong.song@linux.dev>,
 	Zygmunt Krynicki <zygmunt.krynicki@canonical.com>
 Subject: Re: [RFC PATCH v11 21/29] fork: Support CLONE_INTO_RUNFD in clone3()
-Message-ID: <axcSYFV-Cjia8tPy@kernel.org>
+Message-ID: <axcTRvhNbcwpRFoN@kernel.org>
 References: <20261207044042.3902629-1-jarkko@kernel.org>
  <20261207044042.3902629-22-jarkko@kernel.org>
+ <axcSYFV-Cjia8tPy@kernel.org>
 X-Mailing-List: containers@lists.linux.dev
 List-Id: <containers.lists.linux.dev>
 List-Post: <mailto:containers@lists.linux.dev>
@@ -119,71 +120,77 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261207044042.3902629-22-jarkko@kernel.org>
+In-Reply-To: <axcSYFV-Cjia8tPy@kernel.org>
 
-On Mon, Dec 07, 2026 at 06:40:34AM +0200, Jarkko Sakkinen wrote:
-> Multithreaded userspace daemons cannot call setns(CLONE_NEWUSER) or
-> safely mutate process-wide filesystem state in place before spawning a
-> child into a target namespace set.
+On Mon, Dec 07, 2026 at 10:09:09PM +0200, Jarkko Sakkinen wrote:
+> On Mon, Dec 07, 2026 at 06:40:34AM +0200, Jarkko Sakkinen wrote:
+> > Multithreaded userspace daemons cannot call setns(CLONE_NEWUSER) or
+> > safely mutate process-wide filesystem state in place before spawning a
+> > child into a target namespace set.
+> > 
+> > Add CLONE_INTO_RUNFD and struct clone_args.runfd
+> > (CLONE_ARGS_SIZE_VER3) to spawn a child process directly into a run
+> > whose root mount has been installed. Transition the run from
+> > RUNFD_NEW through RUNFD_STARTING to RUNFD_RUNNING for the first
+> > process so it becomes PID 1, serialize concurrent entrants on waitq
+> > until bootstrap resolves, and admit subsequent callers into the running
+> > PID namespace until teardown begins.
+> > 
+> > Derive child credentials from current, require CAP_SYS_ADMIN and
+> > CAP_SYS_CHROOT in the target user namespace and an ancestor active PID
+> > namespace, preserve caller umask, reset dumpability when exec_state
+> > originates outside the target user namespace, commit time namespace vvar
+> > mappings after copy_process() succeeds, and look up the live mount
+> > namespace root. Call security_namespace_use() for each namespace of
+> > the run that current is not a member of. Restrict companion flags to
+> > CLONE_VFORK, CLONE_PIDFD, CLONE_PIDFD_AUTOKILL, CLONE_AUTOREAP,
+> > CLONE_CLEAR_SIGHAND, CLONE_INTO_CGROUP, and CLONE_NNP.
+> > 
+> > Keep the post-allocation PIDNS_ADDING check under tasklist_lock: a
+> > teardown scan between PID allocation and publication can miss the
+> > child. For forks that cross into a different PID namespace, also
+> > check the ancestors because the caller may not be visible to the scan.
+> > For same-namespace forks, rely on fatal_signal_pending() for ancestor
+> > teardown as before. Reuse the ancestor check in runfd.
+> > 
+> > Co-developed-by: David Howells <dhowells@redhat.com>
+> > Signed-off-by: David Howells <dhowells@redhat.com>
+> > Signed-off-by: Jarkko Sakkinen <jarkko@kernel.org>
 > 
-> Add CLONE_INTO_RUNFD and struct clone_args.runfd
-> (CLONE_ARGS_SIZE_VER3) to spawn a child process directly into a run
-> whose root mount has been installed. Transition the run from
-> RUNFD_NEW through RUNFD_STARTING to RUNFD_RUNNING for the first
-> process so it becomes PID 1, serialize concurrent entrants on waitq
-> until bootstrap resolves, and admit subsequent callers into the running
-> PID namespace until teardown begins.
+> My current standing with clone3() is that it depends:
 > 
-> Derive child credentials from current, require CAP_SYS_ADMIN and
-> CAP_SYS_CHROOT in the target user namespace and an ancestor active PID
-> namespace, preserve caller umask, reset dumpability when exec_state
-> originates outside the target user namespace, commit time namespace vvar
-> mappings after copy_process() succeeds, and look up the live mount
-> namespace root. Call security_namespace_use() for each namespace of
-> the run that current is not a member of. Restrict companion flags to
-> CLONE_VFORK, CLONE_PIDFD, CLONE_PIDFD_AUTOKILL, CLONE_AUTOREAP,
-> CLONE_CLEAR_SIGHAND, CLONE_INTO_CGROUP, and CLONE_NNP.
+> 1. If a container is a task_struct with extra jingles attached, clone3()
+>    is actually by force majeure way to go. In the case runfd(), there
+>    is nothing but task_struct's. Some of them are pinned with runs
+>    but they are still task_structs.
+> 2. If a container is an object that is not a transmutation of a
+>    task_struct i.e. but instead a parallel entity, using clone3()
+>    is by force majeure forbidden. Then it absolutely makes sense
+>    to have something PIDNS_EMPTY.
 > 
-> Keep the post-allocation PIDNS_ADDING check under tasklist_lock: a
-> teardown scan between PID allocation and publication can miss the
-> child. For forks that cross into a different PID namespace, also
-> check the ancestors because the caller may not be visible to the scan.
-> For same-namespace forks, rely on fatal_signal_pending() for ancestor
-> teardown as before. Reuse the ancestor check in runfd.
+> What is quite interesting neutral observation about Cells and runfd()
+> and somehow intriguing is that they are completely disjoint. I.e.  you
+> can have both features in the same kernel image without them fighting
+> with each other (tested with few minor tweaks). It's just fascinating
+> how you can end up from so completely different angles to two different
+> features aiming the similar goals with no much at all intersection.
 > 
-> Co-developed-by: David Howells <dhowells@redhat.com>
-> Signed-off-by: David Howells <dhowells@redhat.com>
-> Signed-off-by: Jarkko Sakkinen <jarkko@kernel.org>
+> Considering just how complex both are, I just think what are the odds
+> of this happening but that's how it is. There goes my lottery...
+> Anyway, for what it is worth you could have them as independent
+> defence layers too.
+> 
+> That proves at least the claim I originally had i.e., that I'm not
+> doing the same thing as Cells BUT without weighting over another.
+> This is actually really favoring property for both patch sets.
+> 
+> I.e., just formally speaking, I've not formally stepped over anyone's
+> toes ;-) I've done zero lines of code of that. Weird.
 
-My current standing with clone3() is that it depends:
+And for this reason I can also say that I'm eagerly waiting for new
+Cells series and can help on making it better because these are not
+formally competing features.
 
-1. If a container is a task_struct with extra jingles attached, clone3()
-   is actually by force majeure way to go. In the case runfd(), there
-   is nothing but task_struct's. Some of them are pinned with runs
-   but they are still task_structs.
-2. If a container is an object that is not a transmutation of a
-   task_struct i.e. but instead a parallel entity, using clone3()
-   is by force majeure forbidden. Then it absolutely makes sense
-   to have something PIDNS_EMPTY.
-
-What is quite interesting neutral observation about Cells and runfd()
-and somehow intriguing is that they are completely disjoint. I.e.  you
-can have both features in the same kernel image without them fighting
-with each other (tested with few minor tweaks). It's just fascinating
-how you can end up from so completely different angles to two different
-features aiming the similar goals with no much at all intersection.
-
-Considering just how complex both are, I just think what are the odds
-of this happening but that's how it is. There goes my lottery...
-Anyway, for what it is worth you could have them as independent
-defence layers too.
-
-That proves at least the claim I originally had i.e., that I'm not
-doing the same thing as Cells BUT without weighting over another.
-This is actually really favoring property for both patch sets.
-
-I.e., just formally speaking, I've not formally stepped over anyone's
-toes ;-) I've done zero lines of code of that. Weird.
+It's benefical to pursue these orthogonal ideas further.
 
 Br, Jarkko
-   
