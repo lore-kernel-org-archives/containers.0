@@ -1,44 +1,44 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796618551;
-	b=mQbfDeWC5XJDnWYZoPWk8RCNww/sTDLsR7PUEE3IYIFwcDpXKSYJUSfsFxB+76MyYxGT
-	 zz8aBltilwBK8q+el1+/iXkP61yBy8Nys1Vct5+rsb/CopJd4fzpv7/Rda5w1YnOSuOlR
-	 +oC+7nPAGGL92jAvDa/Qbr65JEA7vpPwNnSJ9g+r0g2+elCZxqiognEoupGTYrFx+LuBP
-	 QAliMhF5jAuA8A9VCfg1W5vCr1/DCQsZlQQMsixmz+gYnqyuXxVN1P/AtmB2zRmwTWdCw
-	 iGs6gJm6OmTaSGgMpSMHnWZNDpY9vt+Jccfhr2eT33Js9XHTedycaTEw7EzPbqqDPHg==
+	t=1796618555;
+	b=Md43irrAD3A+zvVtEE08pi0tZyXj75ffgho0basvtOcZeUZPL9XcoK8JpWMI8DCD2AbL
+	 q7n2DQA4v0Brvk6nSFUK0o5KlBohmt5kCSgxIKA0obVXtsO5wLa2fEgtULUo/LdVbxfnn
+	 jM1EsC0YcY31ttwZRwthq1GhBGYdRICkOtX3sScwIJHrjVXoyh+OLPJc9FmpnoWGreS96
+	 rwV1IS3o2gUmcqQI1K0VU8Ui0JvodFpIPoz32LuBv+krc2IB4A+r+wTEc2m7pmZj5erzK
+	 oq8cjVywXv6e58cTkVJdfcsz/BmJT+qblSsrWQIeRrk3r3M5h4R5c8sn4sIPfiKSfHw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796618551;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796618555;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=4Ro6mu2urcshAvvA+LKVVn4qIGA6lehbK74Fft5KkF4=;
-	b=RI+/PeLH9o6Zj5m3RpV5a2SJ1xiqknelCMzJQxl/jykexvgDkrjRR/Ygrxjy8WE6sCr9
-	 7hpIn6HuG6VE9z3IsbTvkwON/YG5GTbyTjfbm+Cu2IG+3ZF/1yEz4Fk8590Eab7nFFeQS
-	 acWzEkVZ8REA5dcodDK6HHVZkxRk1QX2go9tdlIxf5DZgPvCubXOqbo2Gp/46Fcl9oEcA
-	 zp0Pq9OgxI5POKKian6NGb0Hx2kZXEoFMImB1eUHbup1UBX/L87OhjRPfZHY+I8GDo+Q0
-	 ZotWpWRwRzsQw/ehnxpmk3g2G9107aL9TVxwqbaYhfeIItMUVVdOD5NDIu67VhiFr7A==
+	bh=6OaKwv/4PyPlkg3xf+PzI2qLwKdHPEGVw1YkxTcjHr4=;
+	b=42hCCkJYd0dOgBa2F7iGcWzXFtNUIoE/S6Q2Fcz1qnaM5iaH81C3zcyybPRheP47xH+0
+	 VMLIRFkwTMJXjXprFdV4Xp9FWnKUONFfQ2/VqQTDBoA5RmjOaVFMAnWN91sjPO1T79oRd
+	 9Npqd/waQk+8wwXep4yqG7/YJ4S0+pKmS00NSIotY3sJ+qTLr6OY7zH7sdVh20+ZBWsfi
+	 eFvXmlQ7qFzCk984t3liqpb91ujJMiLGzcFylzJZj52hIyKaVXz+awAmqoj5A1GTzemdA
+	 6vD2iKk9JvJ+Ycq+njmiwfqKwYK5TLTliSYM9maKYq4FJNvjvNPwilssf2VZNExWKTg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hMcj1yM6;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZrQZzSBs;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id CA8B7606AAA3;
-	Mon,  7 Dec 2026 04:42:31 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id C48E260A2631;
+	Mon,  7 Dec 2026 04:42:35 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hMcj1yM6
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id EFB151F00A07;
-	Mon,  7 Dec 2026 04:42:30 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZrQZzSBs
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id E909F1F0093B;
+	Mon,  7 Dec 2026 04:42:34 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796618551;
-	bh=4Ro6mu2urcshAvvA+LKVVn4qIGA6lehbK74Fft5KkF4=;
+	s=k20260515; t=1796618555;
+	bh=6OaKwv/4PyPlkg3xf+PzI2qLwKdHPEGVw1YkxTcjHr4=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=hMcj1yM65hvETKzD4aMAxX1W9dMK9Ihgf3NIKyRDO0zn8uLJKickG9EKu27luMXuo
-	 lRnUcYl84sTbYEy0GxXC7WMh1/Jdo/co2/fLcWIhFOc/1X8SgzksPVFFwMiro7O0IL
-	 wZNILCH/lMJyHDhfgc8j0Gaopm7szYlor884jTO8KjvBMHemk4PE4C0nqgCwFdvMwT
-	 wuGVlN6ZEeNp6EwWqdXXnehImG/9nRpxQ6OAn/ELfAOXWn3APMedazmKqwuZV3+Ez5
-	 pQVBDAy7fjJvX8Dt1FyYCsVMEVGEzPz9OPKRR6WWk2Dr/qttI7US3RqpsKfSSnm2pM
-	 mHfshoUSMmjKA==
+	b=ZrQZzSBswyC8Q34tdIvUyE5sbuMGhH4z1EKFmSWkRrMOvbOB7lVZ1ZFZ3ZaEiOYlq
+	 v2NPWZuTBgYpjAbCqteZ9uKKbl7cm9Zw9Ai8/C141f39MecFATRQWwHhqdl/medA6e
+	 nYEtlI9dz13zevo7H76egKI2vlQkjG9IzgHv5NIsEEyWY6F+77vzVKFYso1jocumfp
+	 6amsxRBoNNBPJg06BlYLCb0MO9Z7PouyFY/BNLnY0fjOq/2X12RdTEJOcXDjS646br
+	 RuiHyMBK0PRWTMozYcN+gIWT9uotySwBAGV0vp1mWfe/Wm8PZQgX/p9CvB0Vbjp03b
+	 NGxMfGgMv4Fpw==
 From: Jarkko Sakkinen <jarkko@kernel.org>
 To: fsdevel@vger.kernel.org
 Cc: Jarkko Sakkinen <jarkko@kernel.org>,
@@ -117,9 +117,9 @@ Cc: Jarkko Sakkinen <jarkko@kernel.org>,
 	Vincent Guittot <vincent.guittot@linaro.org>,
 	Yonghong Song <yonghong.song@linux.dev>,
 	Zygmunt Krynicki <zygmunt.krynicki@canonical.com>
-Subject: [RFC PATCH v11 24/29] ipc/mqueue: Implement ->set_ns() fs_context operation
-Date: Mon,  7 Dec 2026 06:40:37 +0200
-Message-ID: <20261207044042.3902629-25-jarkko@kernel.org>
+Subject: [RFC PATCH v11 25/29] security: Mediate run creation and entry
+Date: Mon,  7 Dec 2026 06:40:38 +0200
+Message-ID: <20261207044042.3902629-26-jarkko@kernel.org>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <20261207044042.3902629-1-jarkko@kernel.org>
 References: <20261207044042.3902629-1-jarkko@kernel.org>
@@ -134,83 +134,217 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-mqueue_init_fs_context() captures current->nsproxy->ipc_ns and resets
-fc->user_ns to ctx->ipc_ns->user_ns, overriding the user namespace
-delegated by FSCONFIG_SET_RUNFD and leaving the context bound to the
-caller's IPC namespace.
+Namespace creation hooks see individual namespaces, while task_alloc
+cannot identify the destination run. Add runfd_alloc and runfd_clone
+so policies can make decisions about the run itself. Signal delivery
+uses the task_kill hook for each recipient.
 
-Wire up mqueue_set_ns() to switch ctx->ipc_ns to the target
-run's IPC namespace, update fc->user_ns to match, and mark mqueue
-with FS_RUNFD_MOUNT.
+Mark both hooks sleepable for BPF LSM programs, and the newly
+allocated run passed to runfd_alloc as untrusted.
 
-During reconfiguration, keep the superblock's user namespace and
-leave ctx->ipc_ns unset: no new mount is created.
-
-Co-developed-by: David Howells <dhowells@redhat.com>
-Signed-off-by: David Howells <dhowells@redhat.com>
 Signed-off-by: Jarkko Sakkinen <jarkko@kernel.org>
 ---
- ipc/mqueue.c | 26 ++++++++++++++++++++++----
- 1 file changed, 22 insertions(+), 4 deletions(-)
+ include/linux/lsm_hook_defs.h |  5 +++++
+ include/linux/security.h      | 19 +++++++++++++++++++
+ kernel/bpf/bpf_lsm.c          |  7 +++++++
+ kernel/runfd.c                | 31 ++++++++++++++++++++++---------
+ security/security.c           | 29 +++++++++++++++++++++++++++++
+ 5 files changed, 82 insertions(+), 9 deletions(-)
 
-diff --git a/ipc/mqueue.c b/ipc/mqueue.c
-index 322c3dd98c44..b9856d7c80f6 100644
---- a/ipc/mqueue.c
-+++ b/ipc/mqueue.c
-@@ -400,6 +400,17 @@ static struct inode *mqueue_get_inode(struct super_block *sb,
- 	return ERR_PTR(ret);
- }
- 
-+static int mqueue_set_ns(struct fs_context *fc, struct nsproxy *ns)
-+{
-+	struct mqueue_fs_context *ctx = fc->fs_private;
+diff --git a/include/linux/lsm_hook_defs.h b/include/linux/lsm_hook_defs.h
+index 8ab37fead906..7382031c5996 100644
+--- a/include/linux/lsm_hook_defs.h
++++ b/include/linux/lsm_hook_defs.h
+@@ -481,3 +481,8 @@ LSM_HOOK(int, 0, bdev_alloc_security, struct block_device *bdev)
+ LSM_HOOK(void, LSM_RET_VOID, bdev_free_security, struct block_device *bdev)
+ LSM_HOOK(int, 0, bdev_setintegrity, struct block_device *bdev,
+ 	 enum lsm_integrity_type type, const void *value, size_t size)
 +
-+	put_ipc_ns(ctx->ipc_ns);
-+	ctx->ipc_ns = get_ipc_ns(ns->ipc_ns);
-+	put_user_ns(fc->user_ns);
-+	fc->user_ns = get_user_ns(ctx->ipc_ns->user_ns);
++#ifdef CONFIG_RUNFD
++LSM_HOOK(int, 0, runfd_alloc, struct run *run, unsigned int flags)
++LSM_HOOK(int, 0, runfd_clone, struct run *run)
++#endif /* CONFIG_RUNFD */
+diff --git a/include/linux/security.h b/include/linux/security.h
+index bcfc6806413a..4d295e7f5a9b 100644
+--- a/include/linux/security.h
++++ b/include/linux/security.h
+@@ -84,6 +84,7 @@ struct audit_krule;
+ struct ns_common;
+ struct user_namespace;
+ struct timezone;
++struct run;
+ 
+ enum lsm_event {
+ 	LSM_POLICY_CHANGE,
+@@ -2477,4 +2478,22 @@ static inline void security_initramfs_populated(void)
+ }
+ #endif /* CONFIG_SECURITY */
+ 
++#ifdef CONFIG_RUNFD
++#ifdef CONFIG_SECURITY
++int security_runfd_alloc(struct run *run, unsigned int flags);
++int security_runfd_clone(struct run *run);
++#else
++static inline int security_runfd_alloc(struct run *run,
++				       unsigned int flags)
++{
 +	return 0;
 +}
 +
- static int mqueue_fill_super(struct super_block *sb, struct fs_context *fc)
++static inline int security_runfd_clone(struct run *run)
++{
++	return 0;
++}
++#endif /* CONFIG_SECURITY */
++#endif /* CONFIG_RUNFD */
++
+ #endif /* ! __LINUX_SECURITY_H */
+diff --git a/kernel/bpf/bpf_lsm.c b/kernel/bpf/bpf_lsm.c
+index d24fa8952c79..f4293547449d 100644
+--- a/kernel/bpf/bpf_lsm.c
++++ b/kernel/bpf/bpf_lsm.c
+@@ -405,6 +405,10 @@ BTF_ID(func, bpf_lsm_userns_create)
+ BTF_ID(func, bpf_lsm_bdev_alloc_security)
+ BTF_ID(func, bpf_lsm_bdev_setintegrity)
+ BTF_ID(func, bpf_lsm_namespace_use)
++#ifdef CONFIG_RUNFD
++BTF_ID(func, bpf_lsm_runfd_alloc)
++BTF_ID(func, bpf_lsm_runfd_clone)
++#endif /* CONFIG_RUNFD */
+ BTF_SET_END(sleepable_lsm_hooks)
+ 
+ BTF_SET_START(untrusted_lsm_hooks)
+@@ -423,6 +427,9 @@ BTF_ID(func, bpf_lsm_sk_free_security)
+ BTF_ID(func, bpf_lsm_task_free)
+ BTF_ID(func, bpf_lsm_bdev_alloc_security)
+ BTF_ID(func, bpf_lsm_bdev_free_security)
++#ifdef CONFIG_RUNFD
++BTF_ID(func, bpf_lsm_runfd_alloc)
++#endif /* CONFIG_RUNFD */
+ BTF_SET_END(untrusted_lsm_hooks)
+ 
+ bool bpf_lsm_is_sleepable_hook(u32 btf_id)
+diff --git a/kernel/runfd.c b/kernel/runfd.c
+index 6758bf7ce280..fa36995687be 100644
+--- a/kernel/runfd.c
++++ b/kernel/runfd.c
+@@ -98,11 +98,8 @@ struct run {
+ 	enum runfd_state	state;
+ };
+ 
+-static void runfd_put(struct run *c)
++static void runfd_free(struct run *c)
  {
- 	struct inode *inode;
-@@ -453,9 +464,15 @@ static int mqueue_init_fs_context(struct fs_context *fc)
- 	if (!ctx)
- 		return -ENOMEM;
+-	if (!c || !refcount_dec_and_test(&c->usage))
+-		return;
+-
+ 	if (c->ns)
+ 		put_nsproxy(c->ns);
+ 	if (c->init_pid)
+@@ -114,6 +111,14 @@ static void runfd_put(struct run *c)
+ 	kfree(c);
+ }
  
--	ctx->ipc_ns = get_ipc_ns(current->nsproxy->ipc_ns);
--	put_user_ns(fc->user_ns);
--	fc->user_ns = get_user_ns(ctx->ipc_ns->user_ns);
-+	/*
-+	 * Reconfiguration creates no superblock, so it needs no IPC namespace
-+	 * and keeps the user namespace of the existing superblock.
-+	 */
-+	if (fc->purpose != FS_CONTEXT_FOR_RECONFIGURE) {
-+		ctx->ipc_ns = get_ipc_ns(current->nsproxy->ipc_ns);
-+		put_user_ns(fc->user_ns);
-+		fc->user_ns = get_user_ns(ctx->ipc_ns->user_ns);
-+	}
- 	fc->fs_private = ctx;
- 	fc->ops = &mqueue_fs_context_ops;
- 	return 0;
-@@ -1613,6 +1630,7 @@ static const struct super_operations mqueue_super_ops = {
++static void runfd_put(struct run *c)
++{
++	if (!c || !refcount_dec_and_test(&c->usage))
++		return;
++
++	runfd_free(c);
++}
++
+ DEFINE_FREE(runfd_put, struct run *, runfd_put(_T))
  
- static const struct fs_context_operations mqueue_fs_context_ops = {
- 	.free		= mqueue_fs_context_free,
-+	.set_ns		= mqueue_set_ns,
- 	.get_tree	= mqueue_get_tree,
- };
+ static __poll_t runfd_poll(struct file *file, poll_table *wait)
+@@ -601,20 +606,20 @@ static struct run *runfd_create(unsigned int flags)
+ 	user_ns = runfd_create_user_ns();
+ 	if (IS_ERR(user_ns)) {
+ 		ret = PTR_ERR(user_ns);
+-		goto err_put;
++		goto err_free;
+ 	}
+ 	c->user_ns = user_ns;
+ 	ns_ref_active_get(user_ns);
  
-@@ -1620,7 +1638,7 @@ static struct file_system_type mqueue_fs_type = {
- 	.name			= "mqueue",
- 	.init_fs_context	= mqueue_init_fs_context,
- 	.kill_sb		= kill_anon_super,
--	.fs_flags		= FS_USERNS_MOUNT,
-+	.fs_flags		= FS_USERNS_MOUNT | FS_RUNFD_MOUNT,
- };
+ 	if (!ns_capable(user_ns, CAP_SYS_ADMIN)) {
+ 		ret = -EPERM;
+-		goto err_put;
++		goto err_free;
+ 	}
  
- int mq_init_ns(struct ipc_namespace *ns)
+ 	ns = create_new_namespaces(clone_flags, current, user_ns, NULL);
+ 	if (IS_ERR(ns)) {
+ 		ret = PTR_ERR(ns);
+-		goto err_put;
++		goto err_free;
+ 	}
+ 
+ 	if (ns->time_ns != ns->time_ns_for_children) {
+@@ -625,10 +630,14 @@ static struct run *runfd_create(unsigned int flags)
+ 	c->ns = ns;
+ 	nsproxy_ns_active_get(ns);
+ 
++	ret = security_runfd_alloc(c, flags);
++	if (ret < 0)
++		goto err_free;
++
+ 	return c;
+ 
+-err_put:
+-	runfd_put(c);
++err_free:
++	runfd_free(c);
+ 	return ERR_PTR(ret);
+ }
+ 
+@@ -820,6 +829,10 @@ int runfd_prepare_fork(struct kernel_clone_args *args)
+ 	if (ret)
+ 		goto err_forking;
+ 
++	ret = security_runfd_clone(run);
++	if (ret)
++		goto err_forking;
++
+ 	args->run_file = no_free_ptr(file);
+ 	args->nsproxy = run->ns;
+ 	args->user_ns = run->user_ns;
+diff --git a/security/security.c b/security/security.c
+index b7d57ca7197e..2d295640f791 100644
+--- a/security/security.c
++++ b/security/security.c
+@@ -5820,3 +5820,32 @@ void security_initramfs_populated(void)
+ {
+ 	call_void_hook(initramfs_populated);
+ }
++
++#ifdef CONFIG_RUNFD
++/**
++ * security_runfd_alloc() - Check permission to create a run
++ * @run: the new run
++ * @flags: creation flags passed to runfd()
++ *
++ * Check permission before a new run is created via runfd(2).
++ *
++ * Return: Returns 0 if permission is granted, otherwise < 0 error code.
++ */
++int security_runfd_alloc(struct run *run, unsigned int flags)
++{
++	return call_int_hook(runfd_alloc, run, flags);
++}
++
++/**
++ * security_runfd_clone() - Check permission to spawn into a run
++ * @run: the target run
++ *
++ * Check permission before a new process is spawned into @run via clone3(2).
++ *
++ * Return: Returns 0 if permission is granted, otherwise < 0 error code.
++ */
++int security_runfd_clone(struct run *run)
++{
++	return call_int_hook(runfd_clone, run);
++}
++#endif /* CONFIG_RUNFD */
 -- 
 2.47.3
 
