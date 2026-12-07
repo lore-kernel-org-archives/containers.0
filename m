@@ -1,44 +1,44 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796618555;
-	b=Md43irrAD3A+zvVtEE08pi0tZyXj75ffgho0basvtOcZeUZPL9XcoK8JpWMI8DCD2AbL
-	 q7n2DQA4v0Brvk6nSFUK0o5KlBohmt5kCSgxIKA0obVXtsO5wLa2fEgtULUo/LdVbxfnn
-	 jM1EsC0YcY31ttwZRwthq1GhBGYdRICkOtX3sScwIJHrjVXoyh+OLPJc9FmpnoWGreS96
-	 rwV1IS3o2gUmcqQI1K0VU8Ui0JvodFpIPoz32LuBv+krc2IB4A+r+wTEc2m7pmZj5erzK
-	 oq8cjVywXv6e58cTkVJdfcsz/BmJT+qblSsrWQIeRrk3r3M5h4R5c8sn4sIPfiKSfHw==
+	t=1796618563;
+	b=XX2ZAfXbdN7UYVMHvdoQoIjOCgqqD6sPT+lo2IKdFKc+/rsHuXroDwIZOrvSpXZ6vRLn
+	 O0URz0SpvvtNSHoVjtJr2lyBJFWpWHQ4MX4dQVRNVTqu4honV/cSQvY5VyTc0DaQX2cXS
+	 g73XAcM7YFE/X5bXXC+RgJxfFF6ELh1w0L3654OJCX7wa3aTqgt3mojmmWClJNATBWZBP
+	 7xSfneLX0qQbs3n1k4KFkpYRkrWyy38ce4WPnNN2uBtq93nj1/HQxmCXTpHntoKgoIw5X
+	 1SmPtW2cwOKkJi+SnLKbiE7cHy44zmadkGwHsPsdmcwf4PE+rHG1q0CwAahNiS7texg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796618555;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796618563;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=6OaKwv/4PyPlkg3xf+PzI2qLwKdHPEGVw1YkxTcjHr4=;
-	b=42hCCkJYd0dOgBa2F7iGcWzXFtNUIoE/S6Q2Fcz1qnaM5iaH81C3zcyybPRheP47xH+0
-	 VMLIRFkwTMJXjXprFdV4Xp9FWnKUONFfQ2/VqQTDBoA5RmjOaVFMAnWN91sjPO1T79oRd
-	 9Npqd/waQk+8wwXep4yqG7/YJ4S0+pKmS00NSIotY3sJ+qTLr6OY7zH7sdVh20+ZBWsfi
-	 eFvXmlQ7qFzCk984t3liqpb91ujJMiLGzcFylzJZj52hIyKaVXz+awAmqoj5A1GTzemdA
-	 6vD2iKk9JvJ+Ycq+njmiwfqKwYK5TLTliSYM9maKYq4FJNvjvNPwilssf2VZNExWKTg==
+	bh=eG02IIawsQv/qvH/ypCrxtzgr4L8iug+5m+SKGUdq54=;
+	b=ofYB9zMj+8zvi5+Ib9NASUuZ9gvQWNzTbdVfouxvbFgYGQlvWBogKVmLaK8uAgbFzfVS
+	 AYQOPnDJon0UMlHWokK70oolEE10wa+Whqy/h1HYKQU3XzIMxYXHEGxdVfR6U7crvaFNm
+	 xJ0HULn3nznzaV1v1sgOXP5+8rKXkdLRjMAZklZFxJNNFvJt6UbbajE2GHOo/aHFoRgZt
+	 Iet9w5HcXOx08eoOGD1RN13zaGSwq3IxBUna/xPSGFsDuq/cyOUtWm+GIxLeLW981SIsu
+	 NlFVMHEhPfW3jN+gypr58oKKrpR3XPYVBZCEq4cvvGKQTFa7Bl9meOJrwqYtN/aLjew==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZrQZzSBs;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XGoCeMsE;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id C48E260A2631;
-	Mon,  7 Dec 2026 04:42:35 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id D7459606BFB8;
+	Mon,  7 Dec 2026 04:42:43 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZrQZzSBs
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id E909F1F0093B;
-	Mon,  7 Dec 2026 04:42:34 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XGoCeMsE
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id B60101F00A07;
+	Mon,  7 Dec 2026 04:42:42 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796618555;
-	bh=6OaKwv/4PyPlkg3xf+PzI2qLwKdHPEGVw1YkxTcjHr4=;
+	s=k20260515; t=1796618563;
+	bh=eG02IIawsQv/qvH/ypCrxtzgr4L8iug+5m+SKGUdq54=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=ZrQZzSBswyC8Q34tdIvUyE5sbuMGhH4z1EKFmSWkRrMOvbOB7lVZ1ZFZ3ZaEiOYlq
-	 v2NPWZuTBgYpjAbCqteZ9uKKbl7cm9Zw9Ai8/C141f39MecFATRQWwHhqdl/medA6e
-	 nYEtlI9dz13zevo7H76egKI2vlQkjG9IzgHv5NIsEEyWY6F+77vzVKFYso1jocumfp
-	 6amsxRBoNNBPJg06BlYLCb0MO9Z7PouyFY/BNLnY0fjOq/2X12RdTEJOcXDjS646br
-	 RuiHyMBK0PRWTMozYcN+gIWT9uotySwBAGV0vp1mWfe/Wm8PZQgX/p9CvB0Vbjp03b
-	 NGxMfGgMv4Fpw==
+	b=XGoCeMsEFH2+vh/FBsJvI7Lw8ogQfxPe6FVui9U/UlZsZepGmx3pwqf7OTvOzOde7
+	 sPQMySPjAtN4imPxypUaBDcu23enXkYDfylYrCb7goWo3D2x9Qv1iJDF2d2Fx8f0jj
+	 05aMzJE7BQKJCshm5SU0tc0+g4Fr6LPXxXq0KF1r+7SE53djylc7gO1r9D7kiud7ll
+	 9FTzwUV0rNthv1Y5pI+kInHZ9BPXIOlfdE2qfv0TgaDrcO7zs36jAW/rcPuqQ/i8zM
+	 cJxVujIIQsd4uJbXQ15b7jlljI5BjEHGsQy+y7CimfGXHNCN5QtTkX0ekSUDn18hP+
+	 5Pf2Bg6M/9cbg==
 From: Jarkko Sakkinen <jarkko@kernel.org>
 To: fsdevel@vger.kernel.org
 Cc: Jarkko Sakkinen <jarkko@kernel.org>,
@@ -117,9 +117,9 @@ Cc: Jarkko Sakkinen <jarkko@kernel.org>,
 	Vincent Guittot <vincent.guittot@linaro.org>,
 	Yonghong Song <yonghong.song@linux.dev>,
 	Zygmunt Krynicki <zygmunt.krynicki@canonical.com>
-Subject: [RFC PATCH v11 25/29] security: Mediate run creation and entry
-Date: Mon,  7 Dec 2026 06:40:38 +0200
-Message-ID: <20261207044042.3902629-26-jarkko@kernel.org>
+Subject: [RFC PATCH v11 27/29] ioctl: Register the runfd ioctl range
+Date: Mon,  7 Dec 2026 06:40:40 +0200
+Message-ID: <20261207044042.3902629-28-jarkko@kernel.org>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <20261207044042.3902629-1-jarkko@kernel.org>
 References: <20261207044042.3902629-1-jarkko@kernel.org>
@@ -134,217 +134,26 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Namespace creation hooks see individual namespaces, while task_alloc
-cannot identify the destination run. Add runfd_alloc and runfd_clone
-so policies can make decisions about the run itself. Signal delivery
-uses the task_kill hook for each recipient.
-
-Mark both hooks sleepable for BPF LSM programs, and the newly
-allocated run passed to runfd_alloc as untrusted.
+Reserve ioctl magic 0xB9, sequence numbers 0x00 through 0x0F, for
+runfd.
 
 Signed-off-by: Jarkko Sakkinen <jarkko@kernel.org>
 ---
- include/linux/lsm_hook_defs.h |  5 +++++
- include/linux/security.h      | 19 +++++++++++++++++++
- kernel/bpf/bpf_lsm.c          |  7 +++++++
- kernel/runfd.c                | 31 ++++++++++++++++++++++---------
- security/security.c           | 29 +++++++++++++++++++++++++++++
- 5 files changed, 82 insertions(+), 9 deletions(-)
+ Documentation/userspace-api/ioctl/ioctl-number.rst | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/include/linux/lsm_hook_defs.h b/include/linux/lsm_hook_defs.h
-index 8ab37fead906..7382031c5996 100644
---- a/include/linux/lsm_hook_defs.h
-+++ b/include/linux/lsm_hook_defs.h
-@@ -481,3 +481,8 @@ LSM_HOOK(int, 0, bdev_alloc_security, struct block_device *bdev)
- LSM_HOOK(void, LSM_RET_VOID, bdev_free_security, struct block_device *bdev)
- LSM_HOOK(int, 0, bdev_setintegrity, struct block_device *bdev,
- 	 enum lsm_integrity_type type, const void *value, size_t size)
-+
-+#ifdef CONFIG_RUNFD
-+LSM_HOOK(int, 0, runfd_alloc, struct run *run, unsigned int flags)
-+LSM_HOOK(int, 0, runfd_clone, struct run *run)
-+#endif /* CONFIG_RUNFD */
-diff --git a/include/linux/security.h b/include/linux/security.h
-index bcfc6806413a..4d295e7f5a9b 100644
---- a/include/linux/security.h
-+++ b/include/linux/security.h
-@@ -84,6 +84,7 @@ struct audit_krule;
- struct ns_common;
- struct user_namespace;
- struct timezone;
-+struct run;
- 
- enum lsm_event {
- 	LSM_POLICY_CHANGE,
-@@ -2477,4 +2478,22 @@ static inline void security_initramfs_populated(void)
- }
- #endif /* CONFIG_SECURITY */
- 
-+#ifdef CONFIG_RUNFD
-+#ifdef CONFIG_SECURITY
-+int security_runfd_alloc(struct run *run, unsigned int flags);
-+int security_runfd_clone(struct run *run);
-+#else
-+static inline int security_runfd_alloc(struct run *run,
-+				       unsigned int flags)
-+{
-+	return 0;
-+}
-+
-+static inline int security_runfd_clone(struct run *run)
-+{
-+	return 0;
-+}
-+#endif /* CONFIG_SECURITY */
-+#endif /* CONFIG_RUNFD */
-+
- #endif /* ! __LINUX_SECURITY_H */
-diff --git a/kernel/bpf/bpf_lsm.c b/kernel/bpf/bpf_lsm.c
-index d24fa8952c79..f4293547449d 100644
---- a/kernel/bpf/bpf_lsm.c
-+++ b/kernel/bpf/bpf_lsm.c
-@@ -405,6 +405,10 @@ BTF_ID(func, bpf_lsm_userns_create)
- BTF_ID(func, bpf_lsm_bdev_alloc_security)
- BTF_ID(func, bpf_lsm_bdev_setintegrity)
- BTF_ID(func, bpf_lsm_namespace_use)
-+#ifdef CONFIG_RUNFD
-+BTF_ID(func, bpf_lsm_runfd_alloc)
-+BTF_ID(func, bpf_lsm_runfd_clone)
-+#endif /* CONFIG_RUNFD */
- BTF_SET_END(sleepable_lsm_hooks)
- 
- BTF_SET_START(untrusted_lsm_hooks)
-@@ -423,6 +427,9 @@ BTF_ID(func, bpf_lsm_sk_free_security)
- BTF_ID(func, bpf_lsm_task_free)
- BTF_ID(func, bpf_lsm_bdev_alloc_security)
- BTF_ID(func, bpf_lsm_bdev_free_security)
-+#ifdef CONFIG_RUNFD
-+BTF_ID(func, bpf_lsm_runfd_alloc)
-+#endif /* CONFIG_RUNFD */
- BTF_SET_END(untrusted_lsm_hooks)
- 
- bool bpf_lsm_is_sleepable_hook(u32 btf_id)
-diff --git a/kernel/runfd.c b/kernel/runfd.c
-index 6758bf7ce280..fa36995687be 100644
---- a/kernel/runfd.c
-+++ b/kernel/runfd.c
-@@ -98,11 +98,8 @@ struct run {
- 	enum runfd_state	state;
- };
- 
--static void runfd_put(struct run *c)
-+static void runfd_free(struct run *c)
- {
--	if (!c || !refcount_dec_and_test(&c->usage))
--		return;
--
- 	if (c->ns)
- 		put_nsproxy(c->ns);
- 	if (c->init_pid)
-@@ -114,6 +111,14 @@ static void runfd_put(struct run *c)
- 	kfree(c);
- }
- 
-+static void runfd_put(struct run *c)
-+{
-+	if (!c || !refcount_dec_and_test(&c->usage))
-+		return;
-+
-+	runfd_free(c);
-+}
-+
- DEFINE_FREE(runfd_put, struct run *, runfd_put(_T))
- 
- static __poll_t runfd_poll(struct file *file, poll_table *wait)
-@@ -601,20 +606,20 @@ static struct run *runfd_create(unsigned int flags)
- 	user_ns = runfd_create_user_ns();
- 	if (IS_ERR(user_ns)) {
- 		ret = PTR_ERR(user_ns);
--		goto err_put;
-+		goto err_free;
- 	}
- 	c->user_ns = user_ns;
- 	ns_ref_active_get(user_ns);
- 
- 	if (!ns_capable(user_ns, CAP_SYS_ADMIN)) {
- 		ret = -EPERM;
--		goto err_put;
-+		goto err_free;
- 	}
- 
- 	ns = create_new_namespaces(clone_flags, current, user_ns, NULL);
- 	if (IS_ERR(ns)) {
- 		ret = PTR_ERR(ns);
--		goto err_put;
-+		goto err_free;
- 	}
- 
- 	if (ns->time_ns != ns->time_ns_for_children) {
-@@ -625,10 +630,14 @@ static struct run *runfd_create(unsigned int flags)
- 	c->ns = ns;
- 	nsproxy_ns_active_get(ns);
- 
-+	ret = security_runfd_alloc(c, flags);
-+	if (ret < 0)
-+		goto err_free;
-+
- 	return c;
- 
--err_put:
--	runfd_put(c);
-+err_free:
-+	runfd_free(c);
- 	return ERR_PTR(ret);
- }
- 
-@@ -820,6 +829,10 @@ int runfd_prepare_fork(struct kernel_clone_args *args)
- 	if (ret)
- 		goto err_forking;
- 
-+	ret = security_runfd_clone(run);
-+	if (ret)
-+		goto err_forking;
-+
- 	args->run_file = no_free_ptr(file);
- 	args->nsproxy = run->ns;
- 	args->user_ns = run->user_ns;
-diff --git a/security/security.c b/security/security.c
-index b7d57ca7197e..2d295640f791 100644
---- a/security/security.c
-+++ b/security/security.c
-@@ -5820,3 +5820,32 @@ void security_initramfs_populated(void)
- {
- 	call_void_hook(initramfs_populated);
- }
-+
-+#ifdef CONFIG_RUNFD
-+/**
-+ * security_runfd_alloc() - Check permission to create a run
-+ * @run: the new run
-+ * @flags: creation flags passed to runfd()
-+ *
-+ * Check permission before a new run is created via runfd(2).
-+ *
-+ * Return: Returns 0 if permission is granted, otherwise < 0 error code.
-+ */
-+int security_runfd_alloc(struct run *run, unsigned int flags)
-+{
-+	return call_int_hook(runfd_alloc, run, flags);
-+}
-+
-+/**
-+ * security_runfd_clone() - Check permission to spawn into a run
-+ * @run: the target run
-+ *
-+ * Check permission before a new process is spawned into @run via clone3(2).
-+ *
-+ * Return: Returns 0 if permission is granted, otherwise < 0 error code.
-+ */
-+int security_runfd_clone(struct run *run)
-+{
-+	return call_int_hook(runfd_clone, run);
-+}
-+#endif /* CONFIG_RUNFD */
+diff --git a/Documentation/userspace-api/ioctl/ioctl-number.rst b/Documentation/userspace-api/ioctl/ioctl-number.rst
+index dbe462040999..c82674453d79 100644
+--- a/Documentation/userspace-api/ioctl/ioctl-number.rst
++++ b/Documentation/userspace-api/ioctl/ioctl-number.rst
+@@ -385,6 +385,7 @@ Code  Seq#    Include File                                             Comments
+ 0xB8  01-02  uapi/misc/mrvl_cn10k_dpi.h                                Marvell CN10K DPI driver
+ 0xB8  all    uapi/linux/mshv.h                                         Microsoft Hyper-V /dev/mshv driver
+                                                                        <mailto:linux-hyperv@vger.kernel.org>
++0xB9  00-0F  uapi/linux/runfd.h                                        runfd uAPI
+ 0xBA  00-0F  uapi/linux/liveupdate.h                                   Pasha Tatashin
+                                                                        <mailto:pasha.tatashin@soleen.com>
+ 0xC0  00-0F  linux/usb/iowarrior.h
 -- 
 2.47.3
 
