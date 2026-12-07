@@ -1,45 +1,45 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796625839;
-	b=lG3/qz2DPImWi9FYeLHus2l9rLmOAMbJu3lPJLMe//6DGT+go8U+fMBXK/KB3YpkgspU
-	 d4JzjuNQ3yCwg30YjaL0Xpi1egepNv9M88LPFFjFM5IMFu8xETtK2vxlrxpIof55HlN7c
-	 AbjHlec7nBDEODAyHmL228HNo7vVo3L27+OVr849/Vx1TtYHBJ2K5SA/ifNCsr3YSC/Ot
-	 kLJ4r0afpqQXLky/00vfEvGmdcuXQWSccJ6ztg8a33saNb4dSaQp+OnI6Dqn94dpeIc9+
-	 WnzuLkcAsA9V87MBFgf0Mzbq1Rn3Bz1otZOCb4tTPNINm4bdjz7dL/R/jcnBUVQs1og==
+	t=1796632285;
+	b=n0z9k1np5VVDk3nADuWYpkmnJqHTTxeKASX44nYHKnw/2rrOebNI5lNPTrNy0M4mCGNj
+	 ts5FkINAjqXfrdwHy0xamwRI2jUIgS1vyCmmi77Rzry9/hW1C/wdqrL8wumxa8UZyQOUB
+	 Llvz6xmVi07OsHOtFkq/FpZo/Lyw6zWL3c6+yprjlbthiKOG0VAK2PeBDANUkuMHnkilM
+	 sRZbI8uOyTHaCsmB22H35b88KrlEz0hVfGKAUvDyXpPEW2Q2w2L9xR1kabFBtABqIRPwi
+	 K9ySih6Vm6h+mE0O2okkzwJf5KBYapU4hsnT4z3YOJG92ZO3Xx5/jSth8OrxMfkRA9Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796625839;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796632285;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=TVc/vko3SvhUSEx6KeVclZjY4NiPxN/utpYT25FfE28=;
-	b=qvhe0Ewc4i57nvnmWd+vwAN2IEk1LQny44wTknEtlGb74MsqOt4p15HBKVetsRO7MSy2
-	 V871jWNKrIEngTynwzJjfZJphPQOVuRQ9J7KLG8OcEqL5q6n1uZi2GLE1FLKqY6xHvV/k
-	 iiMblx9QgcS8Nf1nxxk4yPStfPWSKxjWgbpN5Pe0Z/r/Rvpj5zSMSPUccW0ci1Nu4fkVa
-	 uw1Dtk6BMK6C57mVHh1+5pRFiRn1zaQYDjBvnLuxriPGBn3H1/olB3yiV7FKb4ZvztXXj
-	 EwnArevkybxGH+bYF3cutO1vGcSCXaHzB6AULeFDGV2va3bWPwXMbjQIbVUbA6N+uqw==
+	bh=YR/P1FmUp9cDvx+9IlMfnSJw1dMf+RQkWWz8F/oF444=;
+	b=v4Froe9oTJq7icMc7c5QCUWo5h/x1blBPwU9uM/x/sJG6iVVhqNdVFn9M8Ry1fOUrjJV
+	 q1qJar8gctORu7gshC5tg2+11pgg5/X2Wqdkgirk1vXYRQrjftJqp9C2sR6Uy8B6yF0zT
+	 eYpC8Lv2ADdViCD4hBc+WVUu0+sYRVjLGhJ7uGZ+FEZswWjKKhSUMoQpb9m4h8Lb+Vhvo
+	 BT7rCmtXHC7ZoJwq2D4oM5qlZ7csrrkc/Hjpy+3+EtU8140mYprFgkx29RiS2g3B3lFOg
+	 a1DA63gMIAUz4m8ZFGxKwBcrNPRSganWbO37zXsunVqd05VyLKB8bs1uZnme1ocGxVQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Q3fZP9xu;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lY7EAAKi;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 19B93606A31D;
-	Mon,  7 Dec 2026 06:43:58 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 1DF43606A31D;
+	Mon,  7 Dec 2026 08:31:24 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Q3fZP9xu
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 014ED1F00936;
-	Mon,  7 Dec 2026 06:43:58 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lY7EAAKi
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 000041F0093B;
+	Mon,  7 Dec 2026 08:31:23 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796625838;
-	bh=TVc/vko3SvhUSEx6KeVclZjY4NiPxN/utpYT25FfE28=;
+	s=k20260515; t=1796632284;
+	bh=YR/P1FmUp9cDvx+9IlMfnSJw1dMf+RQkWWz8F/oF444=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=Q3fZP9xub1KcONYQnv1ttGD27I5rxONcqTpOzDnOZNiia5L/TO7ISZxXFWCRUSmom
-	 1bYwWH7o/EoJsqnLyKVkRtPTTc42wwy1ZY6tFlxb0ha1+Rfmzgxa/Tx4loHAsAyKRl
-	 5JiIfdZVGvjcD8efAbkKRMOPRVaZz6MqSP8Kc9blghzPNjN8XlEhlwXFFM00u2qUKT
-	 V1NdSGC7uE0qvR0zONt/JkAV+cme9UozgYA3lbn3U3h2dsvE6ymYOSsSOKEbvA8aD8
-	 lZZECdwKyTFbCB7YdcDYQ0FcmOoJIcPEeyba2WcW1BU97xYKlvd0lQ3xs6UXowLMai
-	 f2Tjg0zEjtXsg==
-Date: Mon, 7 Dec 2026 08:43:54 +0200
+	b=lY7EAAKi41WVrfTM0d1K/v+N6AWDDAuqxeEBshRpq8L4O6PFVE2dRlNTtvdoCFsMW
+	 fhHnR4DrqYWcdmHzkTVUvDqc4MU2tIt0VmES0ayaKEuYlCTB2ScA9fV67GWshMHSnp
+	 QF6EjX25C5IW8O03mqdm8ROllYoHhuuyoH2+wxnrmIp4kc/EaWCfuNWLGdsFm7aMy1
+	 t/OUl9WAGf7jGNuLZrhPcGJcnBWrNOlyGsXazckoIXkO8HgDT2sLqd4ydxrZooi3kq
+	 vM1iIjcrZ5SozaYCY+grLd5MFqhGKIcejGsmlHe1WSnR351p4onK8j6dCrDIudcwL8
+	 WDTC+k0JoiAsw==
+Date: Mon, 7 Dec 2026 10:31:20 +0200
 From: Jarkko Sakkinen <jarkko@kernel.org>
 To: fsdevel@vger.kernel.org
 Cc: bpf@vger.kernel.org, containers@lists.linux.dev,
@@ -104,9 +104,10 @@ Cc: bpf@vger.kernel.org, containers@lists.linux.dev,
 	Vincent Guittot <vincent.guittot@linaro.org>,
 	Yonghong Song <yonghong.song@linux.dev>,
 	Zygmunt Krynicki <zygmunt.krynicki@canonical.com>
-Subject: Re: [RFC PATCH v11 00/29] runfd: Staged namespace execution
-Message-ID: <axZVqmI4W_TRE9_j@kernel.org>
+Subject: Re: [RFC PATCH v11 18/29] runfd: Add RUNFD_SHARE_NSFD ioctl
+Message-ID: <axZu2A0VqplFTLdZ@kernel.org>
 References: <20261207044042.3902629-1-jarkko@kernel.org>
+ <20261207044042.3902629-19-jarkko@kernel.org>
 X-Mailing-List: containers@lists.linux.dev
 List-Id: <containers.lists.linux.dev>
 List-Post: <mailto:containers@lists.linux.dev>
@@ -118,34 +119,39 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261207044042.3902629-1-jarkko@kernel.org>
+In-Reply-To: <20261207044042.3902629-19-jarkko@kernel.org>
 
-On Mon, Dec 07, 2026 at 06:40:13AM +0200, Jarkko Sakkinen wrote:
-> RESOURCES
-> =========
+On Mon, Dec 07, 2026 at 06:40:31AM +0200, Jarkko Sakkinen wrote:
+> runfd() isolates every namespace by default rather than relying
+> on unshare() deny-listing, which prevents workloads such as
+> host-networked sandboxes or sidecars sharing a network or IPC namespace
+> from opting into specific existing namespaces.
 > 
-> [1] https://lwn.net/Articles/780364/
-> [2] https://github.com/jarkkojs/systemd/tree/main
-> [3] https://github.com/jarkkojs/bubblewrap/tree/main
-> [4] https://github.com/jarkkojs/podman/tree/main
-> [5] https://git.kernel.org/pub/scm/linux/kernel/git/jarkko/ucells.git/
-> [6] https://git.kernel.org/pub/scm/linux/kernel/git/jarkko/linux-tpmdd-test.git/
-> [7] https://lore.kernel.org/all/20190217001152.GR2217@ZenIV.linux.org.uk/
-> [8] https://lore.kernel.org/all/20190217001440.GS2217@ZenIV.linux.org.uk/
-> [9] https://lore.kernel.org/all/20261105-b4-cells-v3-0-bc9095937a84@toxicpanda.com/
-> [10] https://lore.kernel.org/all/axYge9SX8wyIr1Bn@kernel.org/
+> Add the build-phase RUNFD_SHARE_NSFD ioctl to replace the run's
+> cgroup, IPC, UTS, network, or time namespace with a supplied nsfs file
+> descriptor in-place under run->lock while the run is still in
+> RUNFD_NEW, rejecting calls with -EBUSY once CLONE_INTO_RUNFD
+> begins. Require CAP_SYS_ADMIN in the run's user namespace, and
+> require CAP_SYS_ADMIN in the target namespace's owning user namespace
+> when the caller is not already a member of that namespace, and call
+> security_namespace_use() on it.
+> 
+> Add runfd_get_nsproxy() to hand the run's namespace set to other
+> subsystems, and fail RUNFD_SHARE_NSFD with -EBUSY while the set is
+> held so its members stay fixed for the holder.
+> 
+> Signed-off-by: Jarkko Sakkinen <jarkko@kernel.org>
 
-Bubblewrap, Podman, and SystemD are a bit too correlated targets to
-derive any conclusions. Getting any of them right gets two other in the
-ballpark right.
+It's a Process... It's a Thread...
 
-Next, I will patch Chromium's sandbox [1] and try to get that working
-inside a Debian VM. Getting Chromium right gets most of the Linux
-desktops right; at least in the ballpark.
+The thing is that a process *is a* container; invisible at first sight
+because unshare semantics do not make it apparent.
 
-If the Chromium trial is successful (to be seen), the combined evidence
-will have full end-to-end operating system coverage.
+By turning unshare semantics around into share semantics, previously
+invisible containers turn into Holy Containers, managed by run.
 
-[1] https://chromium.googlesource.com/chromium/src.git/+/master/sandbox/linux/
+This follows the same philosophy why we don't have e.g., special data
+type for thread, and retains all three entities as transmutated
+versions of the same entity.
 
 Br, Jarkko
