@@ -1,44 +1,44 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796741142;
-	b=vFxKvooviR5Q//1eU35SyiXhBmUzQDsp6ys2X5NnRfbqK7dqjr6zOB7LB/HlKoFUI7EU
-	 yk96VdUYy6alTLMtIVYIqnXCWn5Zw3AS9QOslnFqI8gjRBh8jlIxqIijEigK8wQ2CeFNm
-	 8s+5N+thSLRu8pyMy+ev+xWKcc1sJPcsQybB6z0EXsmRASB7v8n/1I6baHIqETwDi8Y9e
-	 z1/WBrg3/nkRbneGmFIEGq8ZJllZ3B/GTBB6mQTG64kR5BpHPX77Hbyd/klMBHKYx1hMv
-	 WeY4QcIA1YSEOLN69wdGIfcApFMNrf1MFJzIv0rywmA6HNftwvdbSB7InYxP+0ApiFw==
+	t=1796741146;
+	b=uK/dOACwwZWA7UPmHJVFw/vdUCATvykWQi7mM/AI4xuSPezhz+aR4FXXbSRFOv0kh+R8
+	 lfFkZeuELKPQYxADaikFqF35mzBE6p8vuON8RCVTB6/aHPQPG/ogqMWzvY0XpFSvcq6n8
+	 RpEXsDx1CRO4WDYnJAE7XUjDMp5H5IgUwkBrCGfs1ZJfPl9jTyNBNo7985LeaCwJmBVPz
+	 0qvfQUj9yHbbwbTPORlo1r7ATl60yKAGQgFPvN/SL/7LgtvVL+i6+i+V3EnRaXQkjjPRK
+	 D3bZpDl0w6bUcURCJi762YacqrYm/Ha42PGkxhAbv1wLVow7jl89K90reFFXPEGgJww==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796741142;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796741146;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=wvy/9I9tW2OUD8Dca+qmbvjQN+lCkoqlLVI2hChesSw=;
-	b=PdnpkLZ15Lq51+gwQU1LFHekRfRTqeG1bWqhS8xV+Z5tTs/VzRKjyRFCQ2+pEf6h5LOP
-	 zepDT7jzKWoVzq1Ed78eDTTHv5OT7Wvy1WeQCfnHyXtR660xanuyR8f5gWGdxmS+CSwsl
-	 DaO2Y/SA8lN9lWApSpRTM12EzTGFdQts489IO45YG9fvOokUAyXGrClfZp57MgqaZ5PLu
-	 V0FwR8TtthTcfuWbUCac29JyTqnC0sS+lb7G7Ipw7y24t1hjkxg+UgAq42GiQSzveRPOk
-	 w0UZM73wFcjzoTu5dDUsTZd/Qap1lB/NO2OJnYvgYf4T4KOf/6Zr6y0dVITGIzvbVJg==
+	bh=dx8lDmfMcTQQLXQn75hjEBHMwSRbd7B7KZ/L5fEXZsU=;
+	b=RUSF5w1OeKRniu8sRH/ZqHOBbHHKaYJrOKuQqRO/qdJfktwPb5HFkQwrtlsHmjyXzRZu
+	 1K9yK1Zlrik/rqL+ADIfCBizm++WZJRcGh04w8avtJV6zMrmdWvUw7EBRkP2jETv8yyzp
+	 cRvv/sDwyhgTFmA32CRK9hdKjvFT4bGG6eVPB/S2lbnSB6e5Z2Qgvj47FiqUnu+qPjE/t
+	 m9/QRugSKEQ3qq56ybLOEHDyR8/ljfnTkXmEvLgN6r8I5A0YhjPqZ9c4yLyzcfV8/c5Xh
+	 cWWPrQz1x3+Xjk/MG8uGjKH0rNlYNXOJ9DAnLNKQz15+NuoUDsNd48ehTMfeNSZxepg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cRGQGAFw;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=chuZFrhX;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 7D773606A32F;
-	Tue,  8 Dec 2026 14:45:42 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 61022606A334;
+	Tue,  8 Dec 2026 14:45:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cRGQGAFw
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id A17331F00A12;
-	Tue,  8 Dec 2026 14:45:41 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=chuZFrhX
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 7F3101F0092B;
+	Tue,  8 Dec 2026 14:45:45 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796741142;
-	bh=wvy/9I9tW2OUD8Dca+qmbvjQN+lCkoqlLVI2hChesSw=;
+	s=k20260515; t=1796741146;
+	bh=dx8lDmfMcTQQLXQn75hjEBHMwSRbd7B7KZ/L5fEXZsU=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=cRGQGAFwCgcmlOxGN1YJ7F8Ok+qA1SQTEP0OHBWgSWoysKuGVtqntYpn1I09b2j8/
-	 izMTxCuJMHRiMQ5zgUAiH9LcFdk1UY7RiicnzXxg5zc8AG6q9D6RSouwMNP8yEirjK
-	 /sFvGxVGBfRQRjsw5cxhUlt+1aecfIwdX530gldHccM+D8yImDsKQ2cSzEGE1pgsTy
-	 ujduVpq24yuJwqIGyZX4Td5hFqsuAbRoqj5nJxj+qgbx0k8u+cy+TAUT6sKClV/9KH
-	 aKPJZuyV8zyaRh4VkYCZ/XIDo9+0rg2yw6fRQlIDLHmQ+DkbH2oF9FhEGlAFvadwQ0
-	 rla92ev6UZPHA==
+	b=chuZFrhX97OmLHhBVFV0bHEaIthuJzFJX4dwY3fM7To2pUICTTBOZwWAjy320vP8T
+	 MVan3+SmWcIm8orHowhZTD0htijZVO3MsOpt1RHMtD1AfWDZdgR4eh7Ba+hrXyOkqM
+	 sQwnF7kl77fcUjRoidLBANvkK1mmY1SQP1LChgDIFUJ4q4f8CjrC9zhlEoPfOlw+Y5
+	 wC2TWNRBxFUBQtqVkOsyxhLsqkv+0TDp0y+RSAzCVZXhv9St1u57+y48Ll6DuLlEEm
+	 EIh1nYbrv21YPvggXHZw41ZDd+VeRZTYVwnk0yk+bKTBHthZEKRrqVqeKSseAlKfU7
+	 hLCRhzSLRgB2A==
 From: Jarkko Sakkinen <jarkko@kernel.org>
 To: fsdevel@vger.kernel.org
 Cc: Jarkko Sakkinen <jarkko@kernel.org>,
@@ -117,9 +117,9 @@ Cc: Jarkko Sakkinen <jarkko@kernel.org>,
 	Vincent Guittot <vincent.guittot@linaro.org>,
 	Yonghong Song <yonghong.song@linux.dev>,
 	Zygmunt Krynicki <zygmunt.krynicki@canonical.com>
-Subject: [RFC PATCH v12 08/30] apparmor: Mediate MOVE_MOUNT_CLONE as recursive bind
-Date: Tue,  8 Dec 2026 16:44:38 +0200
-Message-ID: <20261208144501.1176622-9-jarkko@kernel.org>
+Subject: [RFC PATCH v12 09/30] userns: Factor out install_user_ns_cred()
+Date: Tue,  8 Dec 2026 16:44:39 +0200
+Message-ID: <20261208144501.1176622-10-jarkko@kernel.org>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <20261208144501.1176622-1-jarkko@kernel.org>
 References: <20261208144501.1176622-1-jarkko@kernel.org>
@@ -134,105 +134,77 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-When move_mount() is invoked with MOVE_MOUNT_CLONE, the source mount is
-recursively loopback-cloned from the caller's mount namespace into a
-target mount namespace file descriptor rather than moved or attached
-from a detached anonymous mount.
+userns_install() updates a credential's owning user namespace and
+rebinds its ucounts inline, which cannot be reused by fork paths that
+switch a newly allocated child credential into a target user namespace.
 
-Pass flags through aa_move_mount(), mediate MOVE_MOUNT_CLONE as
-MS_BIND | MS_REC while keeping from_path, reject detached or foreign
-MOVE_MOUNT_CLONE sources with -EINVAL. Keep existing chroot and
-disconnected-path policy for the destination.
+Factor this logic out into install_user_ns_cred() with a !CONFIG_USER_NS
+stub so callers outside kernel/user_namespace.c can install a target
+user namespace on a prepared struct cred.
 
+Co-developed-by: David Howells <dhowells@redhat.com>
+Signed-off-by: David Howells <dhowells@redhat.com>
 Signed-off-by: Jarkko Sakkinen <jarkko@kernel.org>
 ---
- security/apparmor/include/mount.h |  2 +-
- security/apparmor/lsm.c           |  2 +-
- security/apparmor/mount.c         | 20 +++++++++++++-------
- 3 files changed, 15 insertions(+), 9 deletions(-)
+ include/linux/user_namespace.h |  7 +++++++
+ kernel/user_namespace.c        | 12 ++++++++----
+ 2 files changed, 15 insertions(+), 4 deletions(-)
 
-diff --git a/security/apparmor/include/mount.h b/security/apparmor/include/mount.h
-index 46834f828179..d771ee240d42 100644
---- a/security/apparmor/include/mount.h
-+++ b/security/apparmor/include/mount.h
-@@ -43,7 +43,7 @@ int aa_move_mount_old(const struct cred *subj_cred,
- 		      const char *old_name);
- int aa_move_mount(const struct cred *subj_cred,
- 		  struct aa_label *label, const struct path *from_path,
--		  const struct path *to_path);
-+		  const struct path *to_path, unsigned int flags);
+diff --git a/include/linux/user_namespace.h b/include/linux/user_namespace.h
+index 4b6c46b3db46..8c35f423f5ac 100644
+--- a/include/linux/user_namespace.h
++++ b/include/linux/user_namespace.h
+@@ -191,6 +191,7 @@ static inline struct user_namespace *get_user_ns(struct user_namespace *ns)
+ }
  
- int aa_new_mount(const struct cred *subj_cred,
- 		 struct aa_label *label, const char *dev_name,
-diff --git a/security/apparmor/lsm.c b/security/apparmor/lsm.c
-index aefa71bc1cd2..797944de8273 100644
---- a/security/apparmor/lsm.c
-+++ b/security/apparmor/lsm.c
-@@ -751,7 +751,7 @@ static int apparmor_move_mount(const struct path *from_path,
- 	label = __begin_current_label_crit_section(&needput);
- 	if (!unconfined(label))
- 		error = aa_move_mount(current_cred(), label, from_path,
--				      to_path);
-+				      to_path, flags);
- 	__end_current_label_crit_section(label, needput);
+ extern int create_user_ns(struct cred *new);
++int install_user_ns_cred(struct cred *cred, struct user_namespace *user_ns);
+ extern int unshare_userns(unsigned long unshare_flags, struct cred **new_cred);
+ extern void __put_user_ns(struct user_namespace *ns);
  
- 	return error;
-diff --git a/security/apparmor/mount.c b/security/apparmor/mount.c
-index 4ed7b9136beb..d246491bf293 100644
---- a/security/apparmor/mount.c
-+++ b/security/apparmor/mount.c
-@@ -423,30 +423,36 @@ int aa_mount_change_type(const struct cred *subj_cred,
+@@ -235,6 +236,12 @@ static inline int create_user_ns(struct cred *new)
+ 	return -EINVAL;
+ }
  
- int aa_move_mount(const struct cred *subj_cred,
- 		  struct aa_label *label, const struct path *from_path,
--		  const struct path *to_path)
-+		  const struct path *to_path, unsigned int flags)
- {
- 	struct aa_profile *profile;
- 	char *to_buffer = NULL, *from_buffer = NULL;
-+	unsigned long mnt_flags = (flags & MOVE_MOUNT_CLONE) ?
-+				  (MS_BIND | MS_REC) : MS_MOVE;
- 	int error;
- 	DEFINE_AUDIT_MOUNT(ad, OP_MOUNT, subj_cred);
--	ad.mnt.flags = MS_MOVE;
-+	ad.mnt.flags = mnt_flags;
- 
- 	AA_BUG(!label);
- 	AA_BUG(!from_path);
- 	AA_BUG(!to_path);
- 
-+	if (!our_mnt(from_path->mnt)) {
-+		if (flags & MOVE_MOUNT_CLONE)
-+			return -EINVAL;
-+		/* moving a mount detached from the namespace */
-+		from_path = NULL;
-+	}
++static inline int install_user_ns_cred(struct cred *cred,
++				       struct user_namespace *user_ns)
++{
++	return -EINVAL;
++}
 +
- 	to_buffer = aa_get_buffer(false);
- 	from_buffer = aa_get_buffer(false);
- 	error = -ENOMEM;
- 	if (!to_buffer || !from_buffer)
- 		goto out;
+ static inline int unshare_userns(unsigned long unshare_flags,
+ 				 struct cred **new_cred)
+ {
+diff --git a/kernel/user_namespace.c b/kernel/user_namespace.c
+index b15cc0c62dba..4935192789ba 100644
+--- a/kernel/user_namespace.c
++++ b/kernel/user_namespace.c
+@@ -1559,6 +1559,13 @@ static void userns_put(struct ns_common *ns)
+ 	put_user_ns(to_user_ns(ns));
+ }
  
--	if (!our_mnt(from_path->mnt))
--		/* moving a mount detached from the namespace */
--		from_path = NULL;
- 	error = fn_for_each(label, profile,
- 			match_mnt(profile, to_path, to_buffer, from_path,
--				  from_buffer, NULL, MS_MOVE, NULL, false,
-+				  from_buffer, NULL, mnt_flags, NULL, false,
- 				  &ad));
- out:
- 	aa_put_buffer(to_buffer);
-@@ -467,7 +473,7 @@ int aa_move_mount_old(const struct cred *subj_cred, struct aa_label *label,
- 	if (error)
- 		return error;
++int install_user_ns_cred(struct cred *cred, struct user_namespace *user_ns)
++{
++	put_user_ns(cred->user_ns);
++	set_cred_user_ns(cred, get_user_ns(user_ns));
++	return set_cred_ucounts(cred);
++}
++
+ static int userns_install(struct nsset *nsset, struct ns_common *ns)
+ {
+ 	struct user_namespace *user_ns = to_user_ns(ns);
+@@ -1593,10 +1600,7 @@ static int userns_install(struct nsset *nsset, struct ns_common *ns)
+ 	if (!cred)
+ 		return -EINVAL;
  
--	error = aa_move_mount(subj_cred, label, &old_path, path);
-+	error = aa_move_mount(subj_cred, label, &old_path, path, 0);
- 	path_put(&old_path);
+-	put_user_ns(cred->user_ns);
+-	set_cred_user_ns(cred, get_user_ns(user_ns));
+-
+-	if (set_cred_ucounts(cred) < 0)
++	if (install_user_ns_cred(cred, user_ns) < 0)
+ 		return -EINVAL;
  
- 	return error;
+ 	return 0;
 -- 
 2.47.3
 
