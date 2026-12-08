@@ -1,54 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796755863;
-	b=eHnULcTWb9FbEYZZgiaSTPBfyWxtLYfYPdMBoe9C/T57RzkALBjNf4nQnHH8OsS7Gxoc
-	 RcH7LfK7MpLNeS7HyW2/xON19bxCLjm13jRpamu6tLl1N/qoEOEjBd0N8PE3Pjzu5fqZJ
-	 RQrvLJBrkv9iPA7FhBfL2LFZZcimt4L69iUfumzrxcG+71OTy/Cq1V9YvMVXxp+PMH2xo
-	 /mwhVkjT1zufvecjN79XdOqljVR0qMrtDhboyHsklWpxyNKXCm69+Dy4I50vsxFuWS4/w
-	 5QmKPKZmSR+CAfh69GtdgbjvBWymF2dw9muaKq/1npcM2EPb6eo8EyumBOEJ+/Gkh5w==
+	t=1796769033;
+	b=143SXAY4lOYyfYgOi7vwDShyrSnv9mHMMYRTmko0iW/jjCqvjyxhEpd+dUp2Y65FxSuP
+	 dMqOKAU9PBR9Meyq37eigxuOMapsth16kkXyxY1XjJN5TffHa7CbmvPs5mmnWA+wI6KeZ
+	 ybTHwKsk0N+PRQMjMiqeNw2pynf4H875BSgoY/rrkF2MVY1yWk7r6XsXmHTMUtDoYq+Pn
+	 ijcCI5anNlmzvUwJSvPhTS3nXAfH+h56HmrliWo4rWJBd4Oxt5T06tVZ5lW3+YhVy3Tm6
+	 VkkUunv2kfLgqnaf7hrlHtm/ueF6NrpOLQyDP3QsljQdYCQVbpYZZgzHAyv1pkLlMIg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796755863;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796769033;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=PMnz+DndE9mDE0xdy6v7r3vGATegQLDkeyHTa3p8p6E=;
-	b=ZwWGPYZNrdUTzikHFLtYIt8hwQooIlbvEqanc08BCbex1nOJOBkhnvWXeYLDPM1NS0du
-	 mQLQmuzdaXAJXvLYehX5eVkDBupwq+mP83R8Bo18MgWxkIcB938p/H11ZTLP0hQE9HCS2
-	 JCv8rFhMMVYB0HXqBbapDhTq+tsND8X6g6j/5HMZpvsS1mMyJcT0gjbXkMXXjUC131EEd
-	 m82R3GbZGtjhZD9bV30XnBwn6czeyAs1SkBU8KsyZk5gtKjwYg3/GDNcyvu29OFi/tSCZ
-	 aDNmNJscDPM9egJtTE17ltdQacQe+GXOq01fC5kT2XQOQhRhafAe+z0SBi/Ax9+EuAA==
+	bh=Ho2vO5BCd7zNGQnrcROdNVSY3XcoYcRiHoVSd+vBMxY=;
+	b=qSQdLGaYJ84ggFwfBhPhVXNhm2FpmWTKPUHN72ulBWHoVcCUGe2OSD5c4za1B5cSmHA4
+	 aIAgw9sR8b9dHdQT+TPitl+vVidJbDKp9MWFOYgFW8bG8vk04xoQcUQEb+m3WUjL0O/5b
+	 o9VkOaMtBcFpaAaCz0Pbh5sV1+0DpJx7EpWbd4mytdKmnUELLsebkmN5ombcFYZHr6NjM
+	 yCC1P0DhggftwxwfTkO2dyB3b95uHzSSDkcYP40O+mnC0U9uBa+bX3/KCjpZFfkKTxUcz
+	 4O6b3Olp1kbXMea7gf23YFwIxJZlEjsmmUcAhhCf8NK/4SgIfjpKSKw0DWSKFqNbOyA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VTaG8Ijc;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oOejBpq3;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 812ED606A338;
-	Tue,  8 Dec 2026 18:51:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id D94E3606A31D;
+	Tue,  8 Dec 2026 22:30:33 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VTaG8Ijc
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 509921F00936;
-	Tue,  8 Dec 2026 18:51:02 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oOejBpq3
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id AB9BE1F0092B;
+	Tue,  8 Dec 2026 22:30:32 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796755863;
-	bh=PMnz+DndE9mDE0xdy6v7r3vGATegQLDkeyHTa3p8p6E=;
+	s=k20260515; t=1796769033;
+	bh=Ho2vO5BCd7zNGQnrcROdNVSY3XcoYcRiHoVSd+vBMxY=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=VTaG8IjcOk/J12oeyOUebC23+oCMIcimF+wnaoyaX1IgJsIMesxJIIpr8WVyE61Mw
-	 N2YeLFDylhHzhYfTs/xYKM2WlGbjEsDbiklWH+NVKvcYjljimAHkRWnLRlyRQL3irs
-	 BwwjWedsANAK6VWcFGTU3hhkFEr+0f5KgsQgVDlolk6ZB+JqDC5280z/i7Hs1AIFcu
-	 KctAv1xcQ7x5V81RyCBy54jLGXaoWfvyeuk0MSon2DOLDCUmjj5ga5ssy9i9AOm41Q
-	 pPQeZZStZKHEgERabNMsFwIihjGspHb0PBvzKsaOUf/rvj/w+uQ3F/G/B7MAjr8xYE
-	 ztZcBkHronltw==
-Date: Tue, 8 Dec 2026 20:50:59 +0200
+	b=oOejBpq3REsSx8Xv8aTSHq1Xv8m528K71vLZSTH3/aVeAvSphntnMsuiy2DNJsNIh
+	 RVMHy8ltn3Y405hCDOrtXmVM1c9lcm/dCqZSm67ADL+G0rWGFKzIIMmtToLo+qAvNc
+	 kw0tvo4YQOA4aPdO/AQ7/XjXnzH+JkbKm2li1ZCAexaNUUyHIKynhXvd5zlHRRkMMw
+	 lUqptvClx32qES4yMJZ+K26del1QMrFD5fl/AiB+MhORCDJ6OLa4m/FzFmF0TKqZRe
+	 nteJlL9DiCodHGo5/fOYPs2ozcKgHTEqgMPfnCmbFiWkyXONgpuGcqsboINPSbMbPJ
+	 LXO61Si9Lw2QA==
+Date: Wed, 9 Dec 2026 00:30:29 +0200
 From: Jarkko Sakkinen <jarkko@kernel.org>
-To: Alexei Starovoitov <alexei.starovoitov@gmail.com>
-Cc: "David Hildenbrand (Arm)" <david@kernel.org>, fsdevel@vger.kernel.org,
-	bpf@vger.kernel.org, containers@lists.linux.dev,
-	linux-api@vger.kernel.org, linux-arch@vger.kernel.org,
-	linux-doc@vger.kernel.org, linux-fsdevel@vger.kernel.org,
-	linux-integrity@vger.kernel.org, linux-kernel@vger.kernel.org,
-	linux-kselftest@vger.kernel.org, linux-mm@kvack.org,
-	linux-security-module@vger.kernel.org,
+To: "David Hildenbrand (Arm)" <david@kernel.org>
+Cc: fsdevel@vger.kernel.org, bpf@vger.kernel.org,
+	containers@lists.linux.dev, linux-api@vger.kernel.org,
+	linux-arch@vger.kernel.org, linux-doc@vger.kernel.org,
+	linux-fsdevel@vger.kernel.org, linux-integrity@vger.kernel.org,
+	linux-kernel@vger.kernel.org, linux-kselftest@vger.kernel.org,
+	linux-mm@kvack.org, linux-security-module@vger.kernel.org,
 	Aleksa Sarai <aleksa@amutable.com>,
 	Alexander Mikhalitsyn <alex@amutable.com>,
 	Alexander Viro <viro@zeniv.linux.org.uk>,
@@ -105,11 +104,9 @@ Cc: "David Hildenbrand (Arm)" <david@kernel.org>, fsdevel@vger.kernel.org,
 	Yonghong Song <yonghong.song@linux.dev>,
 	Zygmunt Krynicki <zygmunt.krynicki@canonical.com>
 Subject: Re: [RFC PATCH v12 00/30] runfd: Staged PID 1 execution
-Message-ID: <axhRk8G2xRhii-09@kernel.org>
+Message-ID: <axiFBSrKLr-Waw6X@kernel.org>
 References: <20261208144501.1176622-1-jarkko@kernel.org>
  <a64fd9ab-ac89-4f9e-a833-6c43436d7e83@kernel.org>
- <DNFHQMBR5QZY.SLQ8NNJ50PN5@gmail.com>
- <axhCfw9CV3ZP8ZKW@kernel.org>
 X-Mailing-List: containers@lists.linux.dev
 List-Id: <containers.lists.linux.dev>
 List-Post: <mailto:containers@lists.linux.dev>
@@ -121,15 +118,55 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <axhCfw9CV3ZP8ZKW@kernel.org>
+In-Reply-To: <a64fd9ab-ac89-4f9e-a833-6c43436d7e83@kernel.org>
 
-On Tue, Dec 08, 2026 at 07:46:43PM +0200, Jarkko Sakkinen wrote:
-> My patch set does not have a "relevant maintainer" or I was not able to
-> define it formally at least as it is not e.g. under namespaces as the
-> implementation is not coupled.
+On Tue, Dec 08, 2026 at 03:57:13PM +0100, David Hildenbrand (Arm) wrote:
+> On 12/8/26 15:44, Jarkko Sakkinen wrote:
+> > This is an outcome of my own analysis, which I'm quite happy about after
+> > all this, as I could understand the role of Cells finaly, and harmonize
+> > the architecture accordingly. My personal take is that the sum is better
+> > than its parts.
+> > 
+> > This is a pretty good ending for this season. I think, despite the mayhem,
+> > it was good that I took this to the end up to this point. I would never
+> > have been able to understand Cells as well as I do now, and get is
+> > value, if I had not gone through the rabbit hole. I'll just leave it
+> > there.
+> > 
+> > Hope this provides some insight, regardless of standing point on this
+> > matter. The definition of Cells can be freely corrected as I just wrote
+> > down my informal understanding of it.
+> > 
+> > Thank you.
+> 
+> I think you now sent 5 revisions since a human last replied.
+> 
+> Please stop sending new revisions until you received some proper feedback on the
+> approach from relevant maintainers.
 
-Formally there is no top subsystem. If agreed, that PID 1 trampoline for
-tasks is a namespace specific feature, then it is. As of now, it is
-unclear, as this dissection was only now just pointed out.
+This is something I conceptualized already early this year, time has
+gone, and there's still no suitable tool to patch these issues. When I
+saw Cells LWN article I realized that container management comes first,
+and let's see a few years more... I got fed up to the situation, and
+thought that if no one bothers to fix the toilet, then I'll have to fix
+it
+
+I think with the current AI madness giving 8 moths of window to have
+others their own solutions is a lot in such an urgent issue.
+
+What we absolutely cannot do is to handcuff the management goal and
+security goals. We need a faster path for legacy patching.
+
+The code surface of runfd() has no formally any obvious top subsystem
+maintainer. And since I based this a lot on SGX experiences and this
+was never taken this far in 2019, I have very few others than David
+than myself from who to ask. I think it was better that I did this
+semi-offensive mode just to spark some fresh thinking.
+
+For the independent NS features e.g., NS_SET_IDMAP they are of course
+have a maintainer but they I still decoupled from runns().  It moves
+the arrows in the sequence diagram fully to the left lane in every
+IRL softwware package I tried to patch so a practical LLM sec
+problem provably attenuated.
 
 Br, Jarkko
