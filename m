@@ -1,44 +1,44 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796741173;
-	b=G9s3aggOtH4+OxWNos1Ebe3LdIFTKeSTGlBuKuriYZsB3mXvJm62X0kGM2GUZRCrGGIl
-	 xhm3OXaPQLEFIZSnjU0xVmd8yysljC99vh3LcCYSYhXJ0T7HTMz1eWu9bmlpx43KmK+eP
-	 MBurfrM17RLXxiyCycgpv2wTyKh8HRZa2ZM+rzgv59AD0H/EKlcM87QnN56DjAoS4Ci4n
-	 okZqZqfXURGuPGt3ELrx4yWmxvNX+cnvdyGMVAezQqcWgfkkeYcqyAjiiQmtljGO6P1Kj
-	 /DRKeNzN0tx8TBbcDnfDDdX+0QhBXdi/+7FsB65BSWh5+bzdmv1h2zUplWv3ZVQGpvw==
+	t=1796741181;
+	b=DEKJcFchT/V0dK5UEGTtC7vGb9GiMdBNF393ibUHpO87agusetLfLqqo3tY/c5PQMlt2
+	 /R0IhT4oTA1xcciIumhPqkWc9gGPqDt3AAl/4bY6rBT4RELA+iJTFb3bcRfl1Cra7re0w
+	 B36xAKsFoWBoNvlV/UJE1XXyRUdVhOmZaEXjryrVLkCJoB3hR9ix3i5BbcKfiDl3zp8nT
+	 dz16Y1Eo6E5rKNngZUvdS4bzj9UBzFNbCy01gg6twJcQQFNH6aQuQbGEC+5vXlVMcZExe
+	 OME3j/bynd7Sb3sSZxxUirWQf/LWrsnyIqitGiS9urdufJIx7dEm/foAMz2Tm2ugKyQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796741173;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796741181;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=z1z+ip7PR1e0YijLzi8eOkmcOlaR0wHvyqoEJmh3jDE=;
-	b=1l1xXtdCwZVqRiM3gUZ+Y+wRY3xqy0N08UyPRw5buLkPDzyn2HkG0p7ICk0rxHo/moKW
-	 jQndZ8ESGyMnP0jCCQ+UkgC/AgqMCn+SMI2St9+7lrER+Ac7PLdgpNV8pao4jYlvNw2bH
-	 +AL6e6GTXg5Tls+nr1fzLGG3CIHsX0w7e+nXyS+77A1SQvZGXrem08J9LM4jXJynCKGWs
-	 WplLgrFW2fCoqNakQ/hIJT1oG7c7r/edOXgFPksGfBJoqoqHvn/Fjd/6KsEVvFi4V/WvU
-	 52/TVqRnQ/S1Q3STrGLj4fgluG943TtF4ks/kTfLhQbwPVsr4ajKTpTGk2YhBXz7ywA==
+	bh=bRLpEHJ9RCUp4P7QtcPYY23ZfyRVgCzLBV4g8b6OVPs=;
+	b=ET1h0yOy9EWzZe0F6zQx9J7KsXh3VJc7WvmSbBSvP3XpihVivNj7ngCkGP1d4dgAQvLR
+	 sKq9kLSivFz5ag93GWckmhGYN6GxJ5zU7nl5dvOGwl+8wyAqd2nyk+6zsOZMSqSQOQgG2
+	 GUaBsYZUm7t0QidkwuRbdt+pztU13Qg8mSEpCMRJo+fXOr9MjfDw/6QPaUgyEpUloZ79e
+	 6OpWZi3ln/ug7eiM9vhU4Pv1s3EHXBnbbhNW1Ejd+9fcopHcXbOUd20HhG5oAkDzWFvOq
+	 kN4suaJSNfO0wYa+9OfQfOhFWF+BhKEfSZxtLLNTtAINSmRq5Fmalk8q4ceOAFH82Zg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="TzbuP/SA";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=buKyU6UY;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 56CD5606A32D;
-	Tue,  8 Dec 2026 14:46:13 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 3DF7E60A261A;
+	Tue,  8 Dec 2026 14:46:21 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TzbuP/SA
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 7FE061F0092B;
-	Tue,  8 Dec 2026 14:46:12 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=buKyU6UY
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 2BC5A1F00A1A;
+	Tue,  8 Dec 2026 14:46:20 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796741173;
-	bh=z1z+ip7PR1e0YijLzi8eOkmcOlaR0wHvyqoEJmh3jDE=;
+	s=k20260515; t=1796741180;
+	bh=bRLpEHJ9RCUp4P7QtcPYY23ZfyRVgCzLBV4g8b6OVPs=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=TzbuP/SAd5mdn0AWwI1rA7Kzo0jK72mnku3O8/2DNOLlkv03mBXWiB4WENPV02Le9
-	 kw9WL2VTyIKp0fK0ldX1ZTTVBVAVqRPTpZtYY+D4sFqnZHvLkHY5/T57y2Ccx3cY/D
-	 C7848SVw9DGjt3eAcksrryCFOlw4CDi1/9xNJfQMmQp78iiMl5kpget0I6iPSIzWtw
-	 qVzbXp/oRjt4sS+1QASnJ3ReqrLT+RC6rPcFmErYRHzot/xzeJvnBIQxF07WkBaMAV
-	 BdD9pKL/8i1NspKXCT/Ya5K6tRVInLfPWp6a1oy9nc1bUPFFF6KO3mWZTRjs25zytX
-	 Wv2kEMjSbLhQA==
+	b=buKyU6UYXbdE/UbYfRp3NtqCFzALEHpXh40fzlLlYMsceEBKZDS49mn4eJ3SdTTV9
+	 JemW9vQsE4LECAqyREMYLkcJWMI9oI9iSqWLuQ6VJFqqpWN7yjHO8KzwU1EYqZ97Kc
+	 Z0o4Ay6DPlnnfh93RnFL4/SzUNw8fU8bHz7cOQisPH+RWoKrxovESer0gk4z8uZ/IL
+	 XzO35GIpBuY2bST/cWxAK60Ddfeywez9+/dZIgrme2X/Y5TeurZymZ5xZS5cUWS25g
+	 0wJgc9Vj2fcbnOmsER6uf4df0NhQUyjP3cYCzRFLdm5F06jvpN7QL68Eqxvx63zUOy
+	 clVPxclYFnpFg==
 From: Jarkko Sakkinen <jarkko@kernel.org>
 To: fsdevel@vger.kernel.org
 Cc: Jarkko Sakkinen <jarkko@kernel.org>,
@@ -117,9 +117,9 @@ Cc: Jarkko Sakkinen <jarkko@kernel.org>,
 	Vincent Guittot <vincent.guittot@linaro.org>,
 	Yonghong Song <yonghong.song@linux.dev>,
 	Zygmunt Krynicki <zygmunt.krynicki@canonical.com>
-Subject: [RFC PATCH v12 16/30] runfd: Add runfd() system call
-Date: Tue,  8 Dec 2026 16:44:46 +0200
-Message-ID: <20261208144501.1176622-17-jarkko@kernel.org>
+Subject: [RFC PATCH v12 18/30] runfd: Add RUNFD_SHARE_NSFD ioctl
+Date: Tue,  8 Dec 2026 16:44:48 +0200
+Message-ID: <20261208144501.1176622-19-jarkko@kernel.org>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <20261208144501.1176622-1-jarkko@kernel.org>
 References: <20261208144501.1176622-1-jarkko@kernel.org>
@@ -134,189 +134,280 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Setting up isolated namespaces from a multithreaded manager requires
-helper processes to call unshare() and pass file descriptors back.
+Runs start with fresh namespaces, but sidecars and other workloads may
+need to share a namespace with the caller or with a separate run.
 
-Add runfd() to create a fresh user namespace, an empty mount namespace,
-and fresh PID, UTS, IPC, network, cgroup, and, when enabled, time
-namespaces. Accept only RUNFD_AUTOKILL and return a close-on-exec control
-file descriptor. Finalize the active time namespace and pin active
-references for the lifetime of the run.
+Add RUNFD_SHARE_NSFD to replace a cgroup, IPC, UTS, network, or time
+namespace with a supplied nsfs file descriptor before bootstrap. Require
+CAP_SYS_ADMIN in the run's user namespace and, for a foreign namespace,
+in its owning user namespace. Mediate every explicit share with the
+namespace use hook, including when the caller belongs to the source
+namespace, and document its meaning for Landlock.
 
-Co-developed-by: David Howells <dhowells@redhat.com>
-Signed-off-by: David Howells <dhowells@redhat.com>
+Add runfd_get_nsproxy() to hand out a stable namespace set. Reject
+replacement while another subsystem holds the set.
+
 Signed-off-by: Jarkko Sakkinen <jarkko@kernel.org>
 ---
- include/linux/syscalls.h   |   1 +
- include/uapi/linux/runfd.h |   5 +-
- kernel/runfd.c             | 110 ++++++++++++++++++++++++++++++++++++-
- kernel/sys_ni.c            |   3 +
- 4 files changed, 114 insertions(+), 5 deletions(-)
+ Documentation/admin-guide/LSM/landlock.rst |  21 ++--
+ Documentation/trace/events-landlock.rst    |   4 +-
+ include/linux/runfd.h                      |   6 ++
+ include/uapi/linux/runfd.h                 |  16 +++
+ kernel/runfd.c                             | 119 +++++++++++++++++++++
+ 5 files changed, 152 insertions(+), 14 deletions(-)
 
-diff --git a/include/linux/syscalls.h b/include/linux/syscalls.h
-index 552d9710a0d5..2c2db703a005 100644
---- a/include/linux/syscalls.h
-+++ b/include/linux/syscalls.h
-@@ -1006,6 +1006,7 @@ asmlinkage long sys_lsm_get_self_attr(unsigned int attr, struct lsm_ctx __user *
- asmlinkage long sys_lsm_set_self_attr(unsigned int attr, struct lsm_ctx __user *ctx,
- 				      u32 size, u32 flags);
- asmlinkage long sys_lsm_list_modules(u64 __user *ids, u32 __user *size, u32 flags);
-+asmlinkage long sys_runfd(unsigned int flags);
+diff --git a/Documentation/admin-guide/LSM/landlock.rst b/Documentation/admin-guide/LSM/landlock.rst
+index 12d1564cf82b..2eb36eb4da0d 100644
+--- a/Documentation/admin-guide/LSM/landlock.rst
++++ b/Documentation/admin-guide/LSM/landlock.rst
+@@ -68,18 +68,15 @@ AUDIT_LANDLOCK_ACCESS
+         - scope.signal - Signal sending denied
  
- /*
-  * Architecture-specific system calls
+     **namespace.*** - Namespace restrictions (ABI 12+):
+-        - namespace.use - Namespace use was denied (creation via
+-          :manpage:`unshare(2)`, :manpage:`clone(2)`, :manpage:`clone3(2)`,
+-          :manpage:`open_tree(2)`, or :manpage:`fsmount(2)`, or joining via
+-          :manpage:`setns(2)`);
+-          ``namespace_op`` is ``create`` for construction or ``enter`` for
+-          use of an existing namespace, for example through :manpage:`setns(2)`.
+-          These values describe semantic namespace hooks,
+-          not exact system calls.  ``namespace_type`` indicates the type (hex
+-          ``CLONE_NEW*`` bitmask), and ``namespace_id`` identifies the namespace
+-          object.  For a denied creation, the new namespace never becomes
+-          reachable, so its ID is not directly visible from user space.  For a
+-          denied entry, this is the exact existing target ID.
++        - namespace.use - Namespace creation or use of an existing namespace
++          was denied. ``namespace_op`` is ``create`` for construction or
++          ``enter`` for use of an existing namespace, for example through
++          :manpage:`setns(2)` or by configuring a run. These values describe
++          namespace hooks, not exact system calls. ``namespace_type`` is the
++          hexadecimal ``CLONE_NEW*`` bitmask. ``namespace_id`` identifies the
++          namespace object. For a denied creation, the new namespace never
++          becomes reachable, so its ID is not directly visible from user space.
++          For denied use, this is the exact ID of the existing namespace.
+ 
+     **capability.*** - Capability restrictions (ABI 12+):
+         - capability.use - Capability use was denied;
+diff --git a/Documentation/trace/events-landlock.rst b/Documentation/trace/events-landlock.rst
+index c04678717c31..28b3366bed7a 100644
+--- a/Documentation/trace/events-landlock.rst
++++ b/Documentation/trace/events-landlock.rst
+@@ -190,8 +190,8 @@ a member already present still emits an event.
+ for namespace construction, for example through :manpage:`clone(2)`,
+ :manpage:`clone3(2)`, :manpage:`unshare(2)`, :manpage:`open_tree(2)`, or
+ :manpage:`fsmount(2)`, and ``enter`` for use of an existing namespace, for
+-example through :manpage:`setns(2)`. These values describe the semantic
+-namespace hook, not the exact system call.
++example through :manpage:`setns(2)` or by configuring a run. These values
++describe the namespace hook, not the exact system call.
+ ``namespace_type`` is the denied raw ``CLONE_NEW*`` value.  For a denied
+ creation, ``namespace_id`` is allocated for the new namespace, which never
+ becomes reachable, so its ID is not directly visible from user space.  For a
+diff --git a/include/linux/runfd.h b/include/linux/runfd.h
+index efa34301d324..b3f425b64baa 100644
+--- a/include/linux/runfd.h
++++ b/include/linux/runfd.h
+@@ -17,6 +17,7 @@ struct task_struct;
+ 
+ #ifdef CONFIG_RUNFD
+ bool runfd_is_file(struct file *file);
++struct nsproxy *runfd_get_nsproxy(struct file *file);
+ void runfd_copy(struct pid *pid, struct file *file);
+ void runfd_exit(struct pid_namespace *pid_ns, struct task_struct *tsk);
+ #else
+@@ -25,6 +26,11 @@ static inline bool runfd_is_file(struct file *file)
+ 	return false;
+ }
+ 
++static inline struct nsproxy *runfd_get_nsproxy(struct file *file)
++{
++	return NULL;
++}
++
+ static inline void runfd_copy(struct pid *pid, struct file *file)
+ {
+ }
 diff --git a/include/uapi/linux/runfd.h b/include/uapi/linux/runfd.h
-index b453569f4cba..ada0cb6ad72a 100644
+index 4e14dac67e79..7e8673427ce0 100644
 --- a/include/uapi/linux/runfd.h
 +++ b/include/uapi/linux/runfd.h
-@@ -11,9 +11,8 @@
-  * enum runfd_flags - Flags for runfd()
-  * @RUNFD_AUTOKILL:	Send %SIGKILL to run init on final run file release.
-  *
-- * Always create user, mount and PID namespaces. Pass %CLONE_NEWCGROUP,
-- * %CLONE_NEWIPC, %CLONE_NEWNET, %CLONE_NEWTIME or %CLONE_NEWUTS to create
-- * the corresponding optional namespace instead of inheriting the caller's.
-+ * Create a fresh user namespace, an empty mount namespace, and fresh PID,
-+ * UTS, IPC, network, cgroup, and (with %CONFIG_TIME_NS) time namespaces.
-  * The returned control file descriptor has %O_CLOEXEC set.
+@@ -39,4 +39,20 @@ enum runfd_flags {
   */
- enum runfd_flags {
+ #define RUNFD_GET_NSFD	_IO(RUNFD_IOCTL_MAGIC, 0x01)
+ 
++/**
++ * DOC: RUNFD_SHARE_NSFD
++ *
++ * ``ioctl(run_fd, RUNFD_SHARE_NSFD, ns_fd)`` replaces the corresponding
++ * member namespace of ``run_fd`` with ``ns_fd`` (``CLONE_NEWCGROUP``,
++ * ``CLONE_NEWIPC``, ``CLONE_NEWUTS``, ``CLONE_NEWNET``, or ``CLONE_NEWTIME``)
++ * while ``run_fd`` is in ``RUNFD_NEW``.
++ *
++ * Requires ``CAP_SYS_ADMIN`` in the run's user namespace, plus
++ * ``CAP_SYS_ADMIN`` in ``ns_fd``'s owning user namespace when the caller is
++ * not already a member of ``ns_fd``. The namespace use policy applies even
++ * when the caller is a member. Fails with ``-EBUSY`` while another user
++ * holds the run's namespace set.
++ */
++#define RUNFD_SHARE_NSFD	_IO(RUNFD_IOCTL_MAGIC, 0x02)
++
+ #endif /* _UAPI_LINUX_RUNFD_H */
 diff --git a/kernel/runfd.c b/kernel/runfd.c
-index 320e7b7c4a97..fae612eab7c0 100644
+index 36e127fe1a65..f7738ba8d79f 100644
 --- a/kernel/runfd.c
 +++ b/kernel/runfd.c
-@@ -37,8 +37,6 @@
+@@ -34,11 +34,14 @@
+ #include <linux/nsfs.h>
+ #include <linux/pid.h>
+ #include <linux/pid_namespace.h>
++#include <linux/proc_fs.h>
++#include <linux/proc_ns.h>
+ #include <linux/time_namespace.h>
+ #include <linux/user_namespace.h>
+ #include <linux/uts_namespace.h>
+ #include <net/net_namespace.h>
  #include <linux/idr.h>
++#include <linux/security.h>
  #include <uapi/linux/runfd.h>
  
--#define RUNFD_ALL_FLAGS	RUNFD_AUTOKILL
--
  /**
-  * enum runfd_state - run lifecycle states
-  * @RUNFD_NEW:	Build phase after ``runfd()`` before any
-@@ -183,3 +181,111 @@ void runfd_exit(struct pid_namespace *pid_ns, struct task_struct *tsk)
- 	__wake_up(&c->waitq, TASK_NORMAL, 0, poll_to_key(EPOLLHUP));
- 	runfd_put(c);
+@@ -181,6 +184,98 @@ static long runfd_get_nsfd(struct run *run, unsigned long nstype)
+ 	return open_namespace(ns);
  }
-+
-+static struct user_namespace *runfd_create_user_ns(void)
+ 
++static long runfd_share_nsfd(struct run *c, unsigned long arg)
 +{
-+	struct user_namespace *user_ns;
-+	struct cred *new;
++	struct ns_common *old_time_children = NULL;
++	struct ns_common *old_ns = NULL;
++	struct ns_common *ns;
 +	int ret;
 +
-+	new = prepare_creds();
-+	if (!new)
-+		return ERR_PTR(-ENOMEM);
++	if (arg > INT_MAX)
++		return -EBADF;
 +
-+	ret = create_user_ns(new);
-+	if (ret < 0) {
-+		abort_creds(new);
-+		return ERR_PTR(ret);
-+	}
-+
-+	user_ns = get_user_ns(new->user_ns);
-+	abort_creds(new);
-+	return user_ns;
-+}
-+
-+static struct run *runfd_create(unsigned int flags)
-+{
-+	u64 clone_flags = CLONE_NEWNS | CLONE_EMPTY_MNTNS | CLONE_NEWPID |
-+			  CLONE_NEWCGROUP | CLONE_NEWUTS | CLONE_NEWIPC |
-+			  CLONE_NEWNET |
-+			  (IS_ENABLED(CONFIG_TIME_NS) ? CLONE_NEWTIME : 0);
-+	struct user_namespace *user_ns;
-+	struct nsproxy *ns;
-+	struct run *c;
-+	int ret;
-+
-+	c = kzalloc_obj(*c, GFP_KERNEL_ACCOUNT);
-+	if (!c)
-+		return ERR_PTR(-ENOMEM);
-+
-+	init_waitqueue_head(&c->waitq);
-+	spin_lock_init(&c->lock);
-+	refcount_set(&c->usage, 1);
-+	c->flags = flags;
-+
-+	user_ns = runfd_create_user_ns();
-+	if (IS_ERR(user_ns)) {
-+		ret = PTR_ERR(user_ns);
-+		goto err_put;
-+	}
-+	c->user_ns = user_ns;
-+	ns_ref_active_get(user_ns);
-+
-+	if (!ns_capable(user_ns, CAP_SYS_ADMIN)) {
-+		ret = -EPERM;
-+		goto err_put;
-+	}
-+
-+	ns = create_new_namespaces(clone_flags, current, user_ns, NULL);
-+	if (IS_ERR(ns)) {
-+		ret = PTR_ERR(ns);
-+		goto err_put;
-+	}
-+
-+	if (ns->time_ns != ns->time_ns_for_children) {
-+		get_time_ns(ns->time_ns_for_children);
-+		put_time_ns(ns->time_ns);
-+		ns->time_ns = ns->time_ns_for_children;
-+	}
-+	c->ns = ns;
-+	nsproxy_ns_active_get(ns);
-+
-+	return c;
-+
-+err_put:
-+	runfd_put(c);
-+	return ERR_PTR(ret);
-+}
-+
-+/**
-+ * sys_runfd - Create a run and return its file descriptor
-+ * @flags: Combination of &enum runfd_flags values
-+ *
-+ * Allocate a run owning a fresh child user namespace (with the caller's
-+ * effective UID and GID as owner and initially empty ID mappings), an empty
-+ * mount namespace, and new PID, UTS, IPC, network, cgroup, and time
-+ * namespaces. The time namespace requires ``CONFIG_TIME_NS``. Control
-+ * operations authorize against capabilities in the run's owning user
-+ * namespace.
-+ *
-+ * Return: Close-on-exec run file descriptor on success, negative error code
-+ *         on failure.
-+ */
-+SYSCALL_DEFINE1(runfd, unsigned int, flags)
-+{
-+	struct run *c;
-+	int fd;
-+
-+	if (flags & ~RUNFD_AUTOKILL)
++	CLASS(fd, f)((int)arg);
++	if (fd_empty(f))
++		return -EBADF;
++	if (!proc_ns_file(fd_file(f)))
 +		return -EINVAL;
 +
-+	c = runfd_create(flags);
-+	if (IS_ERR(c))
-+		return PTR_ERR(c);
++	ns = get_proc_ns(file_inode(fd_file(f)));
++	switch (ns->ns_type) {
++	case CLONE_NEWCGROUP:
++	case CLONE_NEWIPC:
++	case CLONE_NEWUTS:
++	case CLONE_NEWNET:
++		break;
++	case CLONE_NEWTIME:
++		if (!IS_ENABLED(CONFIG_TIME_NS))
++			return -EOPNOTSUPP;
++		break;
++	default:
++		return -EINVAL;
++	}
 +
-+	fd = anon_inode_getfd("runfd", &runfd_fops, c, O_RDWR | O_CLOEXEC);
-+	if (fd < 0)
-+		runfd_put(c);
++	if (!ns_capable(c->user_ns, CAP_SYS_ADMIN))
++		return -EPERM;
++	if (!is_current_namespace(ns) &&
++	    !ns_capable(ns->ops->owner(ns), CAP_SYS_ADMIN))
++		return -EPERM;
 +
-+	return fd;
++	ret = security_namespace_use(ns);
++	if (ret)
++		return ret;
++
++	scoped_guard(spinlock, &c->lock) {
++		if (c->state != RUNFD_NEW ||
++		    refcount_read(&c->ns->count) != 1)
++			return -EBUSY;
++
++		__ns_ref_inc(ns);
++		__ns_ref_active_get(ns);
++
++		switch (ns->ns_type) {
++		case CLONE_NEWCGROUP:
++			old_ns = to_ns_common(c->ns->cgroup_ns);
++			c->ns->cgroup_ns = to_cg_ns(ns);
++			break;
++		case CLONE_NEWIPC:
++			old_ns = to_ns_common(c->ns->ipc_ns);
++			c->ns->ipc_ns = to_ipc_ns(ns);
++			break;
++		case CLONE_NEWUTS:
++			old_ns = to_ns_common(c->ns->uts_ns);
++			c->ns->uts_ns = to_uts_ns(ns);
++			break;
++		case CLONE_NEWNET:
++			old_ns = to_ns_common(c->ns->net_ns);
++			c->ns->net_ns = to_net_ns(ns);
++			break;
++#ifdef CONFIG_TIME_NS
++		case CLONE_NEWTIME:
++			__ns_ref_inc(ns);
++			__ns_ref_active_get(ns);
++			old_ns = to_ns_common(c->ns->time_ns);
++			old_time_children =
++				to_ns_common(c->ns->time_ns_for_children);
++			c->ns->time_ns = to_time_ns(ns);
++			c->ns->time_ns_for_children = to_time_ns(ns);
++			break;
++#endif
++		default:
++			WARN_ON_ONCE(1);
++			break;
++		}
++	}
++
++	__ns_ref_active_put(old_ns);
++	old_ns->ops->put(old_ns);
++	if (old_time_children) {
++		__ns_ref_active_put(old_time_children);
++		old_time_children->ops->put(old_time_children);
++	}
++	return 0;
 +}
-diff --git a/kernel/sys_ni.c b/kernel/sys_ni.c
-index c8be0abaa407..9c9ee50443fb 100644
---- a/kernel/sys_ni.c
-+++ b/kernel/sys_ni.c
-@@ -398,3 +398,6 @@ COND_SYSCALL(rseq_slice_yield);
- 
- COND_SYSCALL(uretprobe);
- COND_SYSCALL(uprobe);
 +
-+/* kernel/runfd.c */
-+COND_SYSCALL(runfd);
+ static long runfd_ioctl(struct file *file, unsigned int cmd, unsigned long arg)
+ {
+ 	struct run *run = file->private_data;
+@@ -188,6 +283,8 @@ static long runfd_ioctl(struct file *file, unsigned int cmd, unsigned long arg)
+ 	switch (cmd) {
+ 	case RUNFD_GET_NSFD:
+ 		return runfd_get_nsfd(run, arg);
++	case RUNFD_SHARE_NSFD:
++		return runfd_share_nsfd(run, arg);
+ 	default:
+ 		return -ENOIOCTLCMD;
+ 	}
+@@ -220,6 +317,28 @@ static const struct file_operations runfd_fops = {
+ 	.release	= runfd_release,
+ };
+ 
++/**
++ * runfd_get_nsproxy() - Get the namespace set of a run
++ * @file: a run file
++ *
++ * ``RUNFD_SHARE_NSFD`` fails with ``-EBUSY`` until the returned set is
++ * released with put_nsproxy(), so its members stay fixed while it is held.
++ *
++ * Return: the namespace set, or %NULL if @file is not a run file.
++ */
++struct nsproxy *runfd_get_nsproxy(struct file *file)
++{
++	struct run *c;
++
++	if (!runfd_is_file(file))
++		return NULL;
++
++	c = file->private_data;
++	guard(spinlock)(&c->lock);
++	get_nsproxy(c->ns);
++	return c->ns;
++}
++
+ bool runfd_is_file(struct file *file)
+ {
+ 	return file->f_op == &runfd_fops;
 -- 
 2.47.3
 
