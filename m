@@ -1,45 +1,45 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796769033;
-	b=143SXAY4lOYyfYgOi7vwDShyrSnv9mHMMYRTmko0iW/jjCqvjyxhEpd+dUp2Y65FxSuP
-	 dMqOKAU9PBR9Meyq37eigxuOMapsth16kkXyxY1XjJN5TffHa7CbmvPs5mmnWA+wI6KeZ
-	 ybTHwKsk0N+PRQMjMiqeNw2pynf4H875BSgoY/rrkF2MVY1yWk7r6XsXmHTMUtDoYq+Pn
-	 ijcCI5anNlmzvUwJSvPhTS3nXAfH+h56HmrliWo4rWJBd4Oxt5T06tVZ5lW3+YhVy3Tm6
-	 VkkUunv2kfLgqnaf7hrlHtm/ueF6NrpOLQyDP3QsljQdYCQVbpYZZgzHAyv1pkLlMIg==
+	t=1796769804;
+	b=VqatlPKbPIUiBurgxbkVS0umqzYHuMLujwvZj+rbkcXF659ZoiTTVlXV6sYJJdt+0+UH
+	 VP/7NTQ5JR7thALmNREBuzKKY0jTKVh3fKhvLH6K1VbMmo5xyaYF7IcwBUjUybPMsADJO
+	 i2lgETFbVBd5YlArTaxXdEWlDdC5fXtZhSvrGdsizfLG4iYgSAcfm+Tk26JRfeCXYNj3c
+	 dcziA4ouLoIwhTX9VuOK9qk6fPd7tmIP36ptOSZe6kD00fkQnqsGOrPSVbViy38CXj1I8
+	 aGbkmldYq+yQFzR2vX67ULynZoz/bjU6tF6ph39ZYYtPV1D7DCRd+FoUX3eCCFkuBJA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796769033;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796769804;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=Ho2vO5BCd7zNGQnrcROdNVSY3XcoYcRiHoVSd+vBMxY=;
-	b=qSQdLGaYJ84ggFwfBhPhVXNhm2FpmWTKPUHN72ulBWHoVcCUGe2OSD5c4za1B5cSmHA4
-	 aIAgw9sR8b9dHdQT+TPitl+vVidJbDKp9MWFOYgFW8bG8vk04xoQcUQEb+m3WUjL0O/5b
-	 o9VkOaMtBcFpaAaCz0Pbh5sV1+0DpJx7EpWbd4mytdKmnUELLsebkmN5ombcFYZHr6NjM
-	 yCC1P0DhggftwxwfTkO2dyB3b95uHzSSDkcYP40O+mnC0U9uBa+bX3/KCjpZFfkKTxUcz
-	 4O6b3Olp1kbXMea7gf23YFwIxJZlEjsmmUcAhhCf8NK/4SgIfjpKSKw0DWSKFqNbOyA==
+	bh=2BICrgxWT08oeicLETBk12MOmpDNxmpShP2EJ5hDak8=;
+	b=ADzlAeHEXAatNzE6LgBiU+yT1kHG5W7Smgka5DyYE35qXWULXuWwWrVCbBOtQvPbcjM3
+	 tAJgtHI5/6aQZlhlOOPyG9HgWvcGgBUZWUOCNbGUMZSeSMO60Yj5mkMTQ29/qyC6vg9WA
+	 HGU01q7jaU0vZoyzDzzBjxIqZx18gqek1T6eUorRZqGyl5FF4u0r31JRm6SBTY+J8XE/f
+	 rP2teTxsV7LdXE52KunMHEM2ifdzc1VHu0uvq7xdI8F+GngO+jK8vyy4vHwBxSlV12FFH
+	 3eNHU6BXqwzfCKw+xSgMkWEecDgbxJ5Z5KJnBMTL4CzVl+CkejJiMTMlJuSoJ6zaVFQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oOejBpq3;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=M09Vnh26;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id D94E3606A31D;
-	Tue,  8 Dec 2026 22:30:33 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 9AF2C606A31D;
+	Tue,  8 Dec 2026 22:43:24 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oOejBpq3
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id AB9BE1F0092B;
-	Tue,  8 Dec 2026 22:30:32 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=M09Vnh26
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 97B421F0092B;
+	Tue,  8 Dec 2026 22:43:23 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796769033;
-	bh=Ho2vO5BCd7zNGQnrcROdNVSY3XcoYcRiHoVSd+vBMxY=;
+	s=k20260515; t=1796769804;
+	bh=2BICrgxWT08oeicLETBk12MOmpDNxmpShP2EJ5hDak8=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=oOejBpq3REsSx8Xv8aTSHq1Xv8m528K71vLZSTH3/aVeAvSphntnMsuiy2DNJsNIh
-	 RVMHy8ltn3Y405hCDOrtXmVM1c9lcm/dCqZSm67ADL+G0rWGFKzIIMmtToLo+qAvNc
-	 kw0tvo4YQOA4aPdO/AQ7/XjXnzH+JkbKm2li1ZCAexaNUUyHIKynhXvd5zlHRRkMMw
-	 lUqptvClx32qES4yMJZ+K26del1QMrFD5fl/AiB+MhORCDJ6OLa4m/FzFmF0TKqZRe
-	 nteJlL9DiCodHGo5/fOYPs2ozcKgHTEqgMPfnCmbFiWkyXONgpuGcqsboINPSbMbPJ
-	 LXO61Si9Lw2QA==
-Date: Wed, 9 Dec 2026 00:30:29 +0200
+	b=M09Vnh26M/Q9ckrXCMic9giJ7TjWpQ2tPvH+FYOC+V7lPEL7amOhI1SACe/oOgjY/
+	 VrLE9NU5Ekr0jcZKiITPn+FqtwWQJy5mtf5nbtJOdVFF5LsN+biwvq4Tu3ofGNFxfP
+	 b0VBIkGyDTxWCZh3hbBqd3+01E75eW7xesSzV77YU+VWLlYscdd0EGm680tuDasb1E
+	 +2/h5G7Fe1ZqXObOZNEz5366GRR0PUdH+KcJxdW90kDZ/SkuhYUUeN4T07nSax88Qf
+	 x7aSXsVSa2/2ypn4Fo1XENw2UpdgCk75PSvQXBqq/P0ALIvv/kQMr50pLAwAlhV88Q
+	 mKALSvA9uNPUw==
+Date: Wed, 9 Dec 2026 00:43:20 +0200
 From: Jarkko Sakkinen <jarkko@kernel.org>
 To: "David Hildenbrand (Arm)" <david@kernel.org>
 Cc: fsdevel@vger.kernel.org, bpf@vger.kernel.org,
@@ -104,9 +104,10 @@ Cc: fsdevel@vger.kernel.org, bpf@vger.kernel.org,
 	Yonghong Song <yonghong.song@linux.dev>,
 	Zygmunt Krynicki <zygmunt.krynicki@canonical.com>
 Subject: Re: [RFC PATCH v12 00/30] runfd: Staged PID 1 execution
-Message-ID: <axiFBSrKLr-Waw6X@kernel.org>
+Message-ID: <axiICL3p1qPeGI8r@kernel.org>
 References: <20261208144501.1176622-1-jarkko@kernel.org>
  <a64fd9ab-ac89-4f9e-a833-6c43436d7e83@kernel.org>
+ <axiFBSrKLr-Waw6X@kernel.org>
 X-Mailing-List: containers@lists.linux.dev
 List-Id: <containers.lists.linux.dev>
 List-Post: <mailto:containers@lists.linux.dev>
@@ -118,55 +119,74 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <a64fd9ab-ac89-4f9e-a833-6c43436d7e83@kernel.org>
+In-Reply-To: <axiFBSrKLr-Waw6X@kernel.org>
 
-On Tue, Dec 08, 2026 at 03:57:13PM +0100, David Hildenbrand (Arm) wrote:
-> On 12/8/26 15:44, Jarkko Sakkinen wrote:
-> > This is an outcome of my own analysis, which I'm quite happy about after
-> > all this, as I could understand the role of Cells finaly, and harmonize
-> > the architecture accordingly. My personal take is that the sum is better
-> > than its parts.
+On Wed, Dec 09, 2026 at 12:30:33AM +0200, Jarkko Sakkinen wrote:
+> On Tue, Dec 08, 2026 at 03:57:13PM +0100, David Hildenbrand (Arm) wrote:
+> > On 12/8/26 15:44, Jarkko Sakkinen wrote:
+> > > This is an outcome of my own analysis, which I'm quite happy about after
+> > > all this, as I could understand the role of Cells finaly, and harmonize
+> > > the architecture accordingly. My personal take is that the sum is better
+> > > than its parts.
+> > > 
+> > > This is a pretty good ending for this season. I think, despite the mayhem,
+> > > it was good that I took this to the end up to this point. I would never
+> > > have been able to understand Cells as well as I do now, and get is
+> > > value, if I had not gone through the rabbit hole. I'll just leave it
+> > > there.
+> > > 
+> > > Hope this provides some insight, regardless of standing point on this
+> > > matter. The definition of Cells can be freely corrected as I just wrote
+> > > down my informal understanding of it.
+> > > 
+> > > Thank you.
 > > 
-> > This is a pretty good ending for this season. I think, despite the mayhem,
-> > it was good that I took this to the end up to this point. I would never
-> > have been able to understand Cells as well as I do now, and get is
-> > value, if I had not gone through the rabbit hole. I'll just leave it
-> > there.
+> > I think you now sent 5 revisions since a human last replied.
 > > 
-> > Hope this provides some insight, regardless of standing point on this
-> > matter. The definition of Cells can be freely corrected as I just wrote
-> > down my informal understanding of it.
-> > 
-> > Thank you.
+> > Please stop sending new revisions until you received some proper feedback on the
+> > approach from relevant maintainers.
 > 
-> I think you now sent 5 revisions since a human last replied.
+> This is something I conceptualized already early this year, time has
+> gone, and there's still no suitable tool to patch these issues. When I
+> saw Cells LWN article I realized that container management comes first,
+> and let's see a few years more... I got fed up to the situation, and
+> thought that if no one bothers to fix the toilet, then I'll have to fix
+> it
 > 
-> Please stop sending new revisions until you received some proper feedback on the
-> approach from relevant maintainers.
+> I think with the current AI madness giving 8 moths of window to have
+> others their own solutions is a lot in such an urgent issue.
+> 
+> What we absolutely cannot do is to handcuff the management goal and
+> security goals. We need a faster path for legacy patching.
+> 
+> The code surface of runfd() has no formally any obvious top subsystem
+> maintainer. And since I based this a lot on SGX experiences and this
+> was never taken this far in 2019, I have very few others than David
+> than myself from who to ask. I think it was better that I did this
+> semi-offensive mode just to spark some fresh thinking.
+> 
+> For the independent NS features e.g., NS_SET_IDMAP they are of course
+> have a maintainer but they I still decoupled from runns().  It moves
+> the arrows in the sequence diagram fully to the left lane in every
+> IRL softwware package I tried to patch so a practical LLM sec
+> problem provably attenuated.
 
-This is something I conceptualized already early this year, time has
-gone, and there's still no suitable tool to patch these issues. When I
-saw Cells LWN article I realized that container management comes first,
-and let's see a few years more... I got fed up to the situation, and
-thought that if no one bothers to fix the toilet, then I'll have to fix
-it
+I mean as a security associated in Linux maintainer this is what I
+*have* to do at extreme. It was a legit secop. If that looses my
+professional brand, likability or whatever, it is a non-concern. I aim
+to perform and address the threats when I have necessary knowledge to do
+so.  And I give time, bunch of it (8 months this time). If I had known
+earlier that nothing's gonna happen I would not have fast-forwarded
+12 iterations in 2-3 weeks.
 
-I think with the current AI madness giving 8 moths of window to have
-others their own solutions is a lot in such an urgent issue.
+Further, to clear the air a bit I offer to help making Cells great as a
+reviewer, as I've dissected it from reading the source, writing ucells
+emulator etc. I learned that I was wrong that it is bad. I have clear
+idea what I think is good in it and what I think where it surpasses
+its boundaries. It is not getting whole a lot attention and as a
+reviewer I think it is kind of cool topic.
 
-What we absolutely cannot do is to handcuff the management goal and
-security goals. We need a faster path for legacy patching.
-
-The code surface of runfd() has no formally any obvious top subsystem
-maintainer. And since I based this a lot on SGX experiences and this
-was never taken this far in 2019, I have very few others than David
-than myself from who to ask. I think it was better that I did this
-semi-offensive mode just to spark some fresh thinking.
-
-For the independent NS features e.g., NS_SET_IDMAP they are of course
-have a maintainer but they I still decoupled from runns().  It moves
-the arrows in the sequence diagram fully to the left lane in every
-IRL softwware package I tried to patch so a practical LLM sec
-problem provably attenuated.
+This is also because it feels stupid to learn fully an implementation
+and have no use for the information after.
 
 Br, Jarkko
