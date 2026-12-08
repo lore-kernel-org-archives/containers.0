@@ -1,47 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.44
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796741854;
-	b=VQjLNvH2ScXr9z4WjmgkiiZk05Vw/ySt66BLi+f0Ja9+x11JXHcvhgOLNEhJCh55TbYu
-	 7lNl937G8JSD9R7jFpyBa4CJnveIvQKirl7/m146SnW1ZrLAI/7EZ74ijuk2jr7pVqvje
-	 uCL+31PiWPJz+cjyWgfqSXvqRwFL9XfBm8v1pN4AEwISN8oS5cV3fqGAJbcJKx7xzM3qm
-	 js11RTgY5hL0uk9IsB+D1qz+Z8tinm/bLLet1HZuqFBrBp5i60SVH/PkMhiICIN4Y8NMX
-	 lJzcB1dlhrDB+vhv082KTIUAW53xw8qoM3U7ybeaPXawAz7pThWoDZMqDcChutYpKcA==
+	t=1796747242;
+	b=VAlxTsfirfqLcpRO2Xpqd2RCvIQn57bV6UDlWGS/bJPV71k9D7sDweYySluzJp++OL6P
+	 Lv+T2hFgL1Tn/YOQyjwGYgK8W/t34TwjwDEf4k7hC52DyLom0+0n8WEZBZesfVaY0Pp43
+	 fNbb0KmedzB1us1VN7saAi9VEBMi+6GXv1cdxny0eh3W9BwHxt2YNORtjkPAMUv1egyPO
+	 v9L34xOUzD2oZdt1iL30dVy6hmDErGTgUBtMSkm8+jKl3G2CQmUN2NGMRXt6ubPrEeTwO
+	 SDgD/MxQwd1vpKRSku6wVjya6vrV3IEOOQepgDClmYHw9n5R1bIOdLSBp+Q515kctVQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796741854;
-	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=GiMhUsaWKQFHQx/XjJGnZNBfR3YwRRIx4qrLZ858il8=;
-	b=NBiVeoGsryLTr/qigp92NQAPkHIRo9opjVGgEXOEZzV/A3tmUYqivXRudAQZbCvwZBhT
-	 MzEVLfCBgXEhUU1bDUxwHdRpcb8D6oqVOiddbb7KehETiE7Y8ZGfXmTzv5LToh6cTNPTJ
-	 bfx+E5/HItVc4GEbO0vVXH6vGDsED6cJlxhDl93uj2AZRnOC9KFjjfWGXPidwM4j0T9Ic
-	 2CqfFIVIMU6hpZQmpWisiKz9Ec085p3sJ93iZJRfqasmT8qAlyIx2wGfB2Y0nqGNoD5ro
-	 zeVjdeXsvNUXOkOFILptGpSEXJIa0R15TusS1eNOdvIDppSBYJcl3Ll3acAY0SkEdWQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796747242;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Mime-Version:Content-Transfer-Encoding:Content-Type:Date:Message-Id:
+	 Subject:From:To:Cc:X-Mailer:References:In-Reply-To;
+	bh=dAK4E2W+nmhFMygf4Wo0l0H7Pcwmhl43e6lT7+HvPJE=;
+	b=mrJ7fPhLSLKjZ/0RHUciJNAywE4sZrc7JSrr8u9j+jFzhfH9rtmqi8Xupr/VT+fHkdmz
+	 0ABJx8Bp1joVQgG5tovpGsMCWhg13+oJn9ulOCK2ThqLuMgkpmZ7kqOqdibXjez3mlLp4
+	 17qIev6vqp6FLJTCmjunBzQFkvMrPFMl039knRWtan5nSDRSAsouycY2EsE/Ff/EblaUg
+	 vjIP7sK4L/7n6tQn0vaTjxEeLHNtXKqcUQVdQHg/GCCMoxc1MuJ1w5AMd+sU8/9IcrKBq
+	 TIgXlVpE7JoRonGfiz2EZL/KFdCJ3Re2zZUpFbEMKKOHR0olMfwAI4KpIk3iBZ1tS1A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ClurdtNJ;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=P9JiEi3v;
+	arc=none smtp.remote-ip=209.85.222.44
+Received: from mail-ua1-f44.google.com (mail-ua1-f44.google.com [209.85.222.44])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A268A606A31D;
-	Tue,  8 Dec 2026 14:57:34 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 43595606A335
+	for <containers@lists.linux.dev>; Tue,  8 Dec 2026 16:27:22 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 43595606A335
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ClurdtNJ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 317E51F00936;
-	Tue,  8 Dec 2026 14:57:17 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796741854;
-	bh=GiMhUsaWKQFHQx/XjJGnZNBfR3YwRRIx4qrLZ858il8=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=ClurdtNJ78YWXJ84KSVib5EV/IeKcfpVeirJNH3CZtrjTwEv8wNjegFWtBtBHr847
-	 gWM8bFh8dgybuQcHq5m2keJVJ3ck0Y/bVLo0s+/7gaT2XD1vnydJOXaUXk06Nic+sA
-	 BC3SMWjOHddOAFMjURYdkIYhfodLK92CDYI0zOPcwtjP8VoQo980/aQi/h1K9R9hq9
-	 rlLoE5vRvxtjJkdfsjuH1ssvG68IHFmcdp125qxzivkmZoTNmjYA6kHg+5lSxgBN8c
-	 Y8uyOr8E02mvLV+rezQvIshtMXaBjiGibf77POPF+6B8EF/dFYOBE3NMbP7if3RV45
-	 JSwbstNgYi+xQ==
-Message-ID: <a64fd9ab-ac89-4f9e-a833-6c43436d7e83@kernel.org>
-Date: Tue, 8 Dec 2026 15:57:13 +0100
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=P9JiEi3v
+Received: by mail-ua1-f44.google.com with SMTP id a1e0cc1a2514c-99b49d6a5caso1065639241.2
+        for <containers@lists.linux.dev>; Tue, 08 Dec 2026 08:27:22 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796747241; x=1797352041; darn=lists.linux.dev;
+        h=in-reply-to:references:cc:to:from:subject:message-id:date
+         :content-type:content-transfer-encoding:mime-version:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=dAK4E2W+nmhFMygf4Wo0l0H7Pcwmhl43e6lT7+HvPJE=;
+        b=P9JiEi3vk782S1VZJpYKaOKjwGZ17HGdVqMfv1MNdjFCE2PwlBro/KKGcq+N0kDQwL
+         nJzGAOaV/5YXlt+O9g+O59MOwRtp2TXRdNFd0v7Dp+OOHNGcMA6Xs/CTXWrinyRHOnAl
+         jKTr1/RKoNrLlfVQhEAohVJrMGAq5qNaL/c/jKbVmIYvN4ZQXiom4NVrADOuV8mPo6VS
+         nQC8DpxOA/HOTZJu5fyKwv4POZd2UeLjQEPhvwDNl3MUvnibnpnYCz5GEL1iARFHA27i
+         CeUFvJF4QjCxh5hUXyo3iohu6Q6RxzQ+Vrn0AgEbSZYZiZCMSEEqnY/96I7pUdHgZyC6
+         AFGQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796747241; x=1797352041;
+        h=in-reply-to:references:cc:to:from:subject:message-id:date
+         :content-type:content-transfer-encoding:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=dAK4E2W+nmhFMygf4Wo0l0H7Pcwmhl43e6lT7+HvPJE=;
+        b=SK/GF0y3gs0Jj0WjffTEqsGuAO0+DdezDXarP95KYZ6NcN/IImZO37RhdagWctlGEf
+         w5I2y8EYLaq/T0RbKIByx1cMJj5EVee4d125JCC9ebUgN9gnI8A4ignvypV8hQsrWBar
+         s3rGkJ3+EWdJadUz886+qshb3jo3UToSLJCubDQz3zhGQCVgIPWL9azlnMb1x0XZVQsC
+         n/jTbHyqE5mgvKyRtEew7RNE9D1n82wrt02/brS0X3Za5olJ3FZxbRLz9FtGeWaQcRfd
+         /xDcTkBANLj8xs4cvK2kFWGH83bch0NMoij2IJJxTgDD+knDBL2ud3qhThDRWFeVdKRU
+         3B+w==
+X-Forwarded-Encrypted: i=1; AL+hErFI7RvHvtzhZ3DJ4NiGiTo76sU6BFbo32w9f57dbbNGZ8xCcEvV0ALlYI4u1y3T0XL9GUuSKsB9CoYL@lists.linux.dev
+X-Gm-Message-State: AB4q+uF4qnfEPFNe+uYot/9KJUd+fl+wqM9Jsv6fELtL2wdHzRxyyGfX
+	kMyb4jVoo4AICaAcHT6dVa3mNgcs7dWjsC08E49CG71KsCp+goUnaoLt
+X-Gm-Gg: AZFdTZc2p4jMPa4GdxxbQ1f6KZkhBljEquLRNQmBEAsJo6LuCHvXfucEF3kWGZ5ouue
+	CuidiY29ugpTfnl4ot3WjvLnD09MtviRNya9dzJzbjBkvCR5WuUPSXj4WLoyBKnmhVqr8aiR2Bp
+	E/yQQh5nOVd5UC1AXFmwETDU27BhANZ5PVNUj6tOpsRZxl9NL8XV7M957jcO+leaZauRd+8PVRa
+	cHFS8NLQ8fWAQCXi2dJ6H/mGFWm7pcKuwq/Hh6FJnQIN0UKsPcxcA6nPdfqPZpBuyG0WSCwU8p5
+	2UOwL/TZdce99ojuDFkCNeJRFJNKiR1U6L7yhmFpHxG6BwmoxtykXlSOfR8GkUUJ4KUWwMn1azd
+	nY88q+d7wmZ4Km32ct72F29h7TlCibOpgK1uA1qwGFykJ7wT92gLIfdQUWjBKae8ZUmrr+Wevg6
+	iXFN7MusOjkyFkAleq0km4LGzaihXI2P3JfJtOK4+n9ULQH/7omfQ9650NvS2UeBNqTwcb5u/Lg
+	DLymR6tndfKzjDeNePOxYJq/d/I0MxZx0bXpYnSeEY8wFzsTOGJxTpr1ziNgxGr/0nagZ7CBh4D
+	LE34bkb/sqXj3ZBqxQ5OOkbck9zF0LFbICla03fcdCAqUJ0mWs3vdhaNoo0NKlxntcSh9zfKKnC
+	kygWO/EcJPJZPnyNhPx40+TIZwflZYyoM7iUj4v3AA+E5A23jHOnPNu4kZA==
+X-Received: by 2002:a05:6122:6b08:b0:5f0:3994:62e9 with SMTP id 71dfb90a1353d-5f03994665bmr6469933e0c.11.1796747240863;
+        Tue, 08 Dec 2026 08:27:20 -0800 (PST)
+Received: from [127.0.0.1] (251.204.73.34.bc.googleusercontent.com. [34.73.204.251])
+        by smtp.gmail.com with ESMTPSA id a1e0cc1a2514c-99f22dbbf48sm6655979241.8.2026.12.08.08.27.20
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 08 Dec 2026 08:27:20 -0800 (PST)
 X-Mailing-List: containers@lists.linux.dev
 List-Id: <containers.lists.linux.dev>
 List-Post: <mailto:containers@lists.linux.dev>
@@ -50,132 +88,93 @@ List-Subscribe: <mailto:containers+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:containers+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:containers+owner@lists.linux.dev>
 Precedence: list
-MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [RFC PATCH v12 00/30] runfd: Staged PID 1 execution
-To: Jarkko Sakkinen <jarkko@kernel.org>, fsdevel@vger.kernel.org
-Cc: bpf@vger.kernel.org, containers@lists.linux.dev,
- linux-api@vger.kernel.org, linux-arch@vger.kernel.org,
- linux-doc@vger.kernel.org, linux-fsdevel@vger.kernel.org,
- linux-integrity@vger.kernel.org, linux-kernel@vger.kernel.org,
- linux-kselftest@vger.kernel.org, linux-mm@kvack.org,
- linux-security-module@vger.kernel.org, Aleksa Sarai <aleksa@amutable.com>,
- Alexander Mikhalitsyn <alex@amutable.com>,
- Alexander Viro <viro@zeniv.linux.org.uk>, Alexei Starovoitov
- <ast@kernel.org>, Andrew Morton <akpm@linux-foundation.org>,
- Andrii Nakryiko <andrii@kernel.org>, Andy Lutomirski <luto@amacapital.net>,
- Arnd Bergmann <arnd@arndb.de>, Baolin Wang <baolin.wang@linux.alibaba.com>,
- Ben Segall <bsegall@google.com>, Christian Brauner <brauner@kernel.org>,
- Daniel Borkmann <daniel@iogearbox.net>, David Howells <dhowells@redhat.com>,
- David Woodhouse <dwmw2@infradead.org>, Davidlohr Bueso <dave@stgolabs.net>,
- Dietmar Eggemann <dietmar.eggemann@arm.com>,
- Eduard Zingerman <eddyz87@gmail.com>, Emil Tsalapatis
- <emil@etsalapatis.com>, Eric Biggers <ebiggers@kernel.org>,
- Georgia Garcia <georgia.garcia@canonical.com>,
- Giuseppe Scrivano <giuseppe@scrivano.org>, =?UTF-8?Q?G=C3=BCnther_Noack?=
- <gnoack@google.com>, Hugh Dickins <hughd@google.com>,
- Ihor Solodrai <ihor.solodrai@linux.dev>, Ingo Molnar <mingo@redhat.com>,
- James Morris <jmorris@namei.org>, Jan Kara <jack@suse.cz>,
- Jason Gunthorpe <jgg@nvidia.com>, Jeff Layton <jlayton@kernel.org>,
- Jiri Olsa <jolsa@kernel.org>, John Johansen <john.johansen@canonical.com>,
- Jonathan Corbet <corbet@lwn.net>, Josef Bacik <josef@toxicpanda.com>,
- Juri Lelli <juri.lelli@redhat.com>, Kees Cook <kees@kernel.org>,
- K Prateek Nayak <kprateek.nayak@amd.com>, KP Singh <kpsingh@kernel.org>,
- Kumar Kartikeya Dwivedi <memxor@gmail.com>,
- Lennart Poettering <lennart@poettering.net>,
- "Liam R. Howlett" <liam@infradead.org>,
- Manfred Spraul <manfred@colorfullife.com>,
- Martin KaFai Lau <martin.lau@linux.dev>, Matt Bobrowski
- <matt@bobrowski.net>, Mel Gorman <mgorman@suse.de>,
- Michal Hocko <mhocko@suse.com>, =?UTF-8?Q?Micka=C3=ABl_Sala=C3=BCn?=
- <mic@digikod.net>, Mike Rapoport <rppt@kernel.org>,
- Neal Gompa <neal@gompa.dev>, Oleg Nesterov <oleg@redhat.com>,
- Paul Moore <paul@paul-moore.com>,
- Pavel Tikhomirov <ptikhomirov@virtuozzo.com>,
- Peter Zijlstra <peterz@infradead.org>, Randy Dunlap <rdunlap@infradead.org>,
- "Serge E. Hallyn" <serge@hallyn.com>, Serge Hallyn <sergeh@kernel.org>,
- Shuah Khan <skhan@linuxfoundation.org>, Song Liu <song@kernel.org>,
- Stephen Smalley <stephen.smalley.work@gmail.com>,
- Steven Rostedt <rostedt@goodmis.org>,
- Valentin Schneider <vschneid@redhat.com>,
- Vincent Guittot <vincent.guittot@linaro.org>,
- Yonghong Song <yonghong.song@linux.dev>,
- Zygmunt Krynicki <zygmunt.krynicki@canonical.com>
-References: <20261208144501.1176622-1-jarkko@kernel.org>
-From: "David Hildenbrand (Arm)" <david@kernel.org>
-Content-Language: en-US
-Autocrypt: addr=david@kernel.org; keydata=
- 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
- qIws/H2t
-In-Reply-To: <20261208144501.1176622-1-jarkko@kernel.org>
+Mime-Version: 1.0
+Content-Transfer-Encoding: quoted-printable
 Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Date: Tue, 08 Dec 2026 08:27:18 -0800
+Message-Id: <DNFHQMBR5QZY.SLQ8NNJ50PN5@gmail.com>
+Subject: Re: [RFC PATCH v12 00/30] runfd: Staged PID 1 execution
+From: "Alexei Starovoitov" <alexei.starovoitov@gmail.com>
+To: "David Hildenbrand (Arm)" <david@kernel.org>, "Jarkko Sakkinen"
+ <jarkko@kernel.org>, <fsdevel@vger.kernel.org>
+Cc: <bpf@vger.kernel.org>, <containers@lists.linux.dev>,
+ <linux-api@vger.kernel.org>, <linux-arch@vger.kernel.org>,
+ <linux-doc@vger.kernel.org>, <linux-fsdevel@vger.kernel.org>,
+ <linux-integrity@vger.kernel.org>, <linux-kernel@vger.kernel.org>,
+ <linux-kselftest@vger.kernel.org>, <linux-mm@kvack.org>,
+ <linux-security-module@vger.kernel.org>, "Aleksa Sarai"
+ <aleksa@amutable.com>, "Alexander Mikhalitsyn" <alex@amutable.com>,
+ "Alexander Viro" <viro@zeniv.linux.org.uk>, "Alexei Starovoitov"
+ <ast@kernel.org>, "Andrew Morton" <akpm@linux-foundation.org>, "Andrii
+ Nakryiko" <andrii@kernel.org>, "Andy Lutomirski" <luto@amacapital.net>,
+ "Arnd Bergmann" <arnd@arndb.de>, "Baolin Wang"
+ <baolin.wang@linux.alibaba.com>, "Ben Segall" <bsegall@google.com>,
+ "Christian Brauner" <brauner@kernel.org>, "Daniel Borkmann"
+ <daniel@iogearbox.net>, "David Howells" <dhowells@redhat.com>, "David
+ Woodhouse" <dwmw2@infradead.org>, "Davidlohr Bueso" <dave@stgolabs.net>,
+ "Dietmar Eggemann" <dietmar.eggemann@arm.com>, "Eduard Zingerman"
+ <eddyz87@gmail.com>, "Emil Tsalapatis" <emil@etsalapatis.com>, "Eric
+ Biggers" <ebiggers@kernel.org>, "Georgia Garcia"
+ <georgia.garcia@canonical.com>, "Giuseppe Scrivano"
+ <giuseppe@scrivano.org>, =?utf-8?q?G=C3=BCnther_Noack?=
+ <gnoack@google.com>, "Hugh Dickins" <hughd@google.com>, "Ihor Solodrai"
+ <ihor.solodrai@linux.dev>, "Ingo Molnar" <mingo@redhat.com>, "James Morris"
+ <jmorris@namei.org>, "Jan Kara" <jack@suse.cz>, "Jason Gunthorpe"
+ <jgg@nvidia.com>, "Jeff Layton" <jlayton@kernel.org>, "Jiri Olsa"
+ <jolsa@kernel.org>, "John Johansen" <john.johansen@canonical.com>,
+ "Jonathan Corbet" <corbet@lwn.net>, "Josef Bacik" <josef@toxicpanda.com>,
+ "Juri Lelli" <juri.lelli@redhat.com>, "Kees Cook" <kees@kernel.org>, "K
+ Prateek Nayak" <kprateek.nayak@amd.com>, "KP Singh" <kpsingh@kernel.org>,
+ "Kumar Kartikeya Dwivedi" <memxor@gmail.com>, "Lennart Poettering"
+ <lennart@poettering.net>, "Liam R. Howlett" <liam@infradead.org>, "Manfred
+ Spraul" <manfred@colorfullife.com>, "Martin KaFai Lau"
+ <martin.lau@linux.dev>, "Matt Bobrowski" <matt@bobrowski.net>, "Mel Gorman"
+ <mgorman@suse.de>, "Michal Hocko" <mhocko@suse.com>,
+ =?utf-8?q?Micka=C3=ABl_Sala=C3=BCn?= <mic@digikod.net>, "Mike Rapoport"
+ <rppt@kernel.org>, "Neal Gompa" <neal@gompa.dev>, "Oleg Nesterov"
+ <oleg@redhat.com>, "Paul Moore" <paul@paul-moore.com>, "Pavel Tikhomirov"
+ <ptikhomirov@virtuozzo.com>, "Peter Zijlstra" <peterz@infradead.org>,
+ "Randy Dunlap" <rdunlap@infradead.org>, "Serge E. Hallyn"
+ <serge@hallyn.com>, "Serge Hallyn" <sergeh@kernel.org>, "Shuah Khan"
+ <skhan@linuxfoundation.org>, "Song Liu" <song@kernel.org>, "Stephen
+ Smalley" <stephen.smalley.work@gmail.com>, "Steven Rostedt"
+ <rostedt@goodmis.org>, "Valentin Schneider" <vschneid@redhat.com>, "Vincent
+ Guittot" <vincent.guittot@linaro.org>, "Yonghong Song"
+ <yonghong.song@linux.dev>, "Zygmunt Krynicki"
+ <zygmunt.krynicki@canonical.com>
+X-Mailer: aerc 0.22.0
+References: <20261208144501.1176622-1-jarkko@kernel.org>
+ <a64fd9ab-ac89-4f9e-a833-6c43436d7e83@kernel.org>
+In-Reply-To: <a64fd9ab-ac89-4f9e-a833-6c43436d7e83@kernel.org>
 
-On 12/8/26 15:44, Jarkko Sakkinen wrote:
-> This is an outcome of my own analysis, which I'm quite happy about after
-> all this, as I could understand the role of Cells finaly, and harmonize
-> the architecture accordingly. My personal take is that the sum is better
-> than its parts.
-> 
-> This is a pretty good ending for this season. I think, despite the mayhem,
-> it was good that I took this to the end up to this point. I would never
-> have been able to understand Cells as well as I do now, and get is
-> value, if I had not gone through the rabbit hole. I'll just leave it
-> there.
-> 
-> Hope this provides some insight, regardless of standing point on this
-> matter. The definition of Cells can be freely corrected as I just wrote
-> down my informal understanding of it.
-> 
-> Thank you.
+On Tue Dec 8, 2026 at 6:57 AM PST, David Hildenbrand (Arm) wrote:
+> On 12/8/26 15:44, Jarkko Sakkinen wrote:
+>> This is an outcome of my own analysis, which I'm quite happy about after
+>> all this, as I could understand the role of Cells finaly, and harmonize
+>> the architecture accordingly. My personal take is that the sum is better
+>> than its parts.
+>>=20
+>> This is a pretty good ending for this season. I think, despite the mayhe=
+m,
+>> it was good that I took this to the end up to this point. I would never
+>> have been able to understand Cells as well as I do now, and get is
+>> value, if I had not gone through the rabbit hole. I'll just leave it
+>> there.
+>>=20
+>> Hope this provides some insight, regardless of standing point on this
+>> matter. The definition of Cells can be freely corrected as I just wrote
+>> down my informal understanding of it.
+>>=20
+>> Thank you.
+>
+> I think you now sent 5 revisions since a human last replied.
+>
+> Please stop sending new revisions until you received some proper feedback=
+ on the
+> approach from relevant maintainers.
 
-I think you now sent 5 revisions since a human last replied.
++1
 
-Please stop sending new revisions until you received some proper feedback on the
-approach from relevant maintainers.
-
--- 
-Cheers,
-
-David
+Jarkko,
+pls stop cc-ing me or bpf mailing list for all future reposts.
+None of it is relevant to bpf.
