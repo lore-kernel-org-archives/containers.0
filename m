@@ -1,45 +1,45 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796752003;
-	b=v4a3KNo53ZyrrZBDHJSgB4cYtZVkKk3dAJvWt3SYJoHT5OYPw51gj7zfsvm2xPu+NZpd
-	 5OEhGGf+kwrcWBKGXOkBUWlqRdD/OPZ6oyb1BkDA9iiWb4FJ7vxb0U/Fqms655mZv/A+T
-	 axbslzEur288LzcB8bnMXsP49u8I0at6Qv6IhKCLodLi6U6/RsVLhfAvBecPiKCVKY8VO
-	 NW/Ji1tC8MVfFpbRAsi0pP8GyFEIaVmouGC5MZk3tkzfEpuNEu4ItekQGxE8KkYdtE9Id
-	 qA9aBwMcdTfoCgJCFjb0VF65/sNvn8/iDxgzKCJ62akg9WskeTfbfQsvI+xvwwl8jLQ==
+	t=1796755863;
+	b=eHnULcTWb9FbEYZZgiaSTPBfyWxtLYfYPdMBoe9C/T57RzkALBjNf4nQnHH8OsS7Gxoc
+	 RcH7LfK7MpLNeS7HyW2/xON19bxCLjm13jRpamu6tLl1N/qoEOEjBd0N8PE3Pjzu5fqZJ
+	 RQrvLJBrkv9iPA7FhBfL2LFZZcimt4L69iUfumzrxcG+71OTy/Cq1V9YvMVXxp+PMH2xo
+	 /mwhVkjT1zufvecjN79XdOqljVR0qMrtDhboyHsklWpxyNKXCm69+Dy4I50vsxFuWS4/w
+	 5QmKPKZmSR+CAfh69GtdgbjvBWymF2dw9muaKq/1npcM2EPb6eo8EyumBOEJ+/Gkh5w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796752003;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796755863;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=5nfAdVKV1pl6iN0yADrHNEtsM3eSNF+QqFc/IDE8Vxk=;
-	b=lOOLlip0yJQuHFLY515z4VjHI/hZkKqHtDfFqCtD+EfFUy9AZ+NqX9t58zkGtZNOHK1N
-	 Y+7uvd68u2KwtWh8c2Arm87wz48VXT4f9aPaTaOmJZ9VoqwQskQkoA8C+xXywsY6W4eVk
-	 DX1KDMBhwwb1nsMpnFHkhgryqTnpMYNCQmJL5VpttrhtOlSrXXd1Psy4kXoQ8Tv3HPJZi
-	 FvB95nBBedvINxQZo/kNjQgE+fI/pZ0mYR6j2WRSOQAGe6v873h0lrIbm7/66UHZzu0AS
-	 j2mwc/E6zZb5xB8EZixRzPWHLibjJCyPQqIbs98HssOCi/iUggu+cLDtT8gbyGv87Bg==
+	bh=PMnz+DndE9mDE0xdy6v7r3vGATegQLDkeyHTa3p8p6E=;
+	b=ZwWGPYZNrdUTzikHFLtYIt8hwQooIlbvEqanc08BCbex1nOJOBkhnvWXeYLDPM1NS0du
+	 mQLQmuzdaXAJXvLYehX5eVkDBupwq+mP83R8Bo18MgWxkIcB938p/H11ZTLP0hQE9HCS2
+	 JCv8rFhMMVYB0HXqBbapDhTq+tsND8X6g6j/5HMZpvsS1mMyJcT0gjbXkMXXjUC131EEd
+	 m82R3GbZGtjhZD9bV30XnBwn6czeyAs1SkBU8KsyZk5gtKjwYg3/GDNcyvu29OFi/tSCZ
+	 aDNmNJscDPM9egJtTE17ltdQacQe+GXOq01fC5kT2XQOQhRhafAe+z0SBi/Ax9+EuAA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NOGYRgrF;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VTaG8Ijc;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 961E4606A330;
-	Tue,  8 Dec 2026 17:46:43 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 812ED606A338;
+	Tue,  8 Dec 2026 18:51:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NOGYRgrF
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 73A531F00A10;
-	Tue,  8 Dec 2026 17:46:42 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VTaG8Ijc
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 509921F00936;
+	Tue,  8 Dec 2026 18:51:02 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796752003;
-	bh=5nfAdVKV1pl6iN0yADrHNEtsM3eSNF+QqFc/IDE8Vxk=;
+	s=k20260515; t=1796755863;
+	bh=PMnz+DndE9mDE0xdy6v7r3vGATegQLDkeyHTa3p8p6E=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=NOGYRgrFLsz9omg1Mrrq9MxsJhCsaPG9lPx1ngMZi47+6j4m9UOszT8qP4zvKH38U
-	 YQ5b4PNVbt5F15jdRH06JS/sm1OInvnA9wKnLx0/r3d5t+5JTFMxCqGX7WgcRd3KBR
-	 looDpgfT1aefE16PfX/rSFKP8FjGgMTi+gS82QIvIxP/Q1yHmxI2iCXS4exsw7kISi
-	 FzwgiNjGOuizTm0M8w6f3q2kdQnUAxmSw9N+K31Pc8ZhDJxJ3yOR6fgC8vcadblouR
-	 l7EK0+dPUkho5dtsfnsmDANugyRoUfqSlZTjMhh6bkkTQ0ZZHSCc3GFWxADMDxFz+O
-	 SsdS9SRptTElw==
-Date: Tue, 8 Dec 2026 19:46:39 +0200
+	b=VTaG8IjcOk/J12oeyOUebC23+oCMIcimF+wnaoyaX1IgJsIMesxJIIpr8WVyE61Mw
+	 N2YeLFDylhHzhYfTs/xYKM2WlGbjEsDbiklWH+NVKvcYjljimAHkRWnLRlyRQL3irs
+	 BwwjWedsANAK6VWcFGTU3hhkFEr+0f5KgsQgVDlolk6ZB+JqDC5280z/i7Hs1AIFcu
+	 KctAv1xcQ7x5V81RyCBy54jLGXaoWfvyeuk0MSon2DOLDCUmjj5ga5ssy9i9AOm41Q
+	 pPQeZZStZKHEgERabNMsFwIihjGspHb0PBvzKsaOUf/rvj/w+uQ3F/G/B7MAjr8xYE
+	 ztZcBkHronltw==
+Date: Tue, 8 Dec 2026 20:50:59 +0200
 From: Jarkko Sakkinen <jarkko@kernel.org>
 To: Alexei Starovoitov <alexei.starovoitov@gmail.com>
 Cc: "David Hildenbrand (Arm)" <david@kernel.org>, fsdevel@vger.kernel.org,
@@ -105,10 +105,11 @@ Cc: "David Hildenbrand (Arm)" <david@kernel.org>, fsdevel@vger.kernel.org,
 	Yonghong Song <yonghong.song@linux.dev>,
 	Zygmunt Krynicki <zygmunt.krynicki@canonical.com>
 Subject: Re: [RFC PATCH v12 00/30] runfd: Staged PID 1 execution
-Message-ID: <axhCfw9CV3ZP8ZKW@kernel.org>
+Message-ID: <axhRk8G2xRhii-09@kernel.org>
 References: <20261208144501.1176622-1-jarkko@kernel.org>
  <a64fd9ab-ac89-4f9e-a833-6c43436d7e83@kernel.org>
  <DNFHQMBR5QZY.SLQ8NNJ50PN5@gmail.com>
+ <axhCfw9CV3ZP8ZKW@kernel.org>
 X-Mailing-List: containers@lists.linux.dev
 List-Id: <containers.lists.linux.dev>
 List-Post: <mailto:containers@lists.linux.dev>
@@ -120,77 +121,15 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <DNFHQMBR5QZY.SLQ8NNJ50PN5@gmail.com>
+In-Reply-To: <axhCfw9CV3ZP8ZKW@kernel.org>
 
-On Tue, Dec 08, 2026 at 08:27:18AM -0800, Alexei Starovoitov wrote:
-> On Tue Dec 8, 2026 at 6:57 AM PST, David Hildenbrand (Arm) wrote:
-> > On 12/8/26 15:44, Jarkko Sakkinen wrote:
-> >> This is an outcome of my own analysis, which I'm quite happy about after
-> >> all this, as I could understand the role of Cells finaly, and harmonize
-> >> the architecture accordingly. My personal take is that the sum is better
-> >> than its parts.
-> >> 
-> >> This is a pretty good ending for this season. I think, despite the mayhem,
-> >> it was good that I took this to the end up to this point. I would never
-> >> have been able to understand Cells as well as I do now, and get is
-> >> value, if I had not gone through the rabbit hole. I'll just leave it
-> >> there.
-> >> 
-> >> Hope this provides some insight, regardless of standing point on this
-> >> matter. The definition of Cells can be freely corrected as I just wrote
-> >> down my informal understanding of it.
-> >> 
-> >> Thank you.
-> >
-> > I think you now sent 5 revisions since a human last replied.
-> >
-> > Please stop sending new revisions until you received some proper feedback on the
-> > approach from relevant maintainers.
-> 
-> +1
-> 
-> Jarkko,
-> pls stop cc-ing me or bpf mailing list for all future reposts.
-> None of it is relevant to bpf.
+On Tue, Dec 08, 2026 at 07:46:43PM +0200, Jarkko Sakkinen wrote:
+> My patch set does not have a "relevant maintainer" or I was not able to
+> define it formally at least as it is not e.g. under namespaces as the
+> implementation is not coupled.
 
-It's done (the list must have picked by BPF LSM) and in good shape (for
-what it is).
-
-I had a hunch given some past experiences that something is going wrong
-in separation of concerns in Cells i.e., it can't work in a way it was
-defined.
-
-The patch set has been trial to make an argument about separation of
-concerns. It has reached that goal with quantitative evidence i.e., it
-has really served already its purpose.
-
-The gathered evidence and data is more useful than code here, and now
-e.g., in Cells execution can be considered better, and it likely won't
-go down the drain.
-
-Here the other option would have been to ignore the topic after reading
-the article. Despite all, I believe this option was better take; also
-given shortage of feedback on this area for Cells.
-
-My patch set does not have a "relevant maintainer" or I was not able to
-define it formally at least as it is not e.g. under namespaces as the
-implementation is not coupled.
-
-Since containers are usually a topic that is discussed there, and
-usually features are more associated to namespaces than runfd() is, I
-guess this is exactly right place to give feedback to the unnamed
-maintainers.
-
-What my patch set showed was need for better dissection, and getting rid
-of "namespace feature" mindset, which hopefully gets addressed in
-somewhere with some kind of more trampoline like tool because the
-situation is anyway out there and there's actual need also to patch
-legacy systems.
-
-It showed that and capability to resolve concurrency issues at launch
-(an example of how to do that plus extensive documentation on
- conditions). Please someone else give your considered opinions
-about separation of concerns, and pinpoint the same problems
-so that the wagon would finally move. I've done my part now.
+Formally there is no top subsystem. If agreed, that PID 1 trampoline for
+tasks is a namespace specific feature, then it is. As of now, it is
+unclear, as this dissection was only now just pointed out.
 
 Br, Jarkko
