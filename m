@@ -1,44 +1,44 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796741146;
-	b=uK/dOACwwZWA7UPmHJVFw/vdUCATvykWQi7mM/AI4xuSPezhz+aR4FXXbSRFOv0kh+R8
-	 lfFkZeuELKPQYxADaikFqF35mzBE6p8vuON8RCVTB6/aHPQPG/ogqMWzvY0XpFSvcq6n8
-	 RpEXsDx1CRO4WDYnJAE7XUjDMp5H5IgUwkBrCGfs1ZJfPl9jTyNBNo7985LeaCwJmBVPz
-	 0qvfQUj9yHbbwbTPORlo1r7ATl60yKAGQgFPvN/SL/7LgtvVL+i6+i+V3EnRaXQkjjPRK
-	 D3bZpDl0w6bUcURCJi762YacqrYm/Ha42PGkxhAbv1wLVow7jl89K90reFFXPEGgJww==
+	t=1796741150;
+	b=3/fmKMs6ij405S2ZFWX6rLGDKgbuY8+4uAPKxW0OsFhillfgDjKIAXM7FamNWEJB6WiT
+	 CoNIbopoFtg0gJ+J52GPifIKkQFDCV09ZDwCreG9h5K6sWMtWGpuEbZR92ViBX8bZaF0i
+	 e6xkTpRTAU3FDjzIakTkNRKmoVlS7HSpurXdoBVTrbx4YJyNfLQNVE+yHKakmxcdrPZ9S
+	 10q9bFJLhyv+aVMzUsR1L2VrFG+PJbi22/jdqRSkyuzZOKdzoV3Zw00viwR/hxOaJZWc4
+	 vsadEsKnYBusqkeac+0xtPDyoPpoas5Usgw7VZ3+1Q2nj0VloK0DEbLFJUoZO6Mgbzw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796741146;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796741150;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=dx8lDmfMcTQQLXQn75hjEBHMwSRbd7B7KZ/L5fEXZsU=;
-	b=RUSF5w1OeKRniu8sRH/ZqHOBbHHKaYJrOKuQqRO/qdJfktwPb5HFkQwrtlsHmjyXzRZu
-	 1K9yK1Zlrik/rqL+ADIfCBizm++WZJRcGh04w8avtJV6zMrmdWvUw7EBRkP2jETv8yyzp
-	 cRvv/sDwyhgTFmA32CRK9hdKjvFT4bGG6eVPB/S2lbnSB6e5Z2Qgvj47FiqUnu+qPjE/t
-	 m9/QRugSKEQ3qq56ybLOEHDyR8/ljfnTkXmEvLgN6r8I5A0YhjPqZ9c4yLyzcfV8/c5Xh
-	 cWWPrQz1x3+Xjk/MG8uGjKH0rNlYNXOJ9DAnLNKQz15+NuoUDsNd48ehTMfeNSZxepg==
+	bh=uNlpzyaPdhF2e3HcyWU3cx3+15DyHnklsTKUxKZVQfA=;
+	b=ECzqCzHw/vEgTh9LHfUwFJiVILHg2mVjvywbgnFgYQHb89XUtFNV/bOYXrQbDJf/iFvf
+	 9MiYidGiRcZjLdPV34fykvnVJRrtq7s4aJUI5WjbsXpXPKRZPoNL7W7OQGlarlNQ9WgX5
+	 sf71Khh4bYykAycLHTCd5WOgjmt56nK7usCCQs236AIz7mBdOPymC3wQ4RM7VifJ+aR0q
+	 mhNNZx6Z7BUEBZ7GbRR3UCSb2ji8LR/SX883OV+8YofJAw3KYGmqP6G3qDqKzGexNrnAU
+	 RstBLPx5AQ1U/KAHL9ifYY/WdJsfGfPXm/F4AdjOuhLey/KPpIJYiN+tGGua7GHeJyw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=chuZFrhX;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Fg7yTYSA;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 61022606A334;
-	Tue,  8 Dec 2026 14:45:46 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 2A823606A33F;
+	Tue,  8 Dec 2026 14:45:50 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=chuZFrhX
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 7F3101F0092B;
-	Tue,  8 Dec 2026 14:45:45 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Fg7yTYSA
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 4EAD11F00A14;
+	Tue,  8 Dec 2026 14:45:49 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796741146;
-	bh=dx8lDmfMcTQQLXQn75hjEBHMwSRbd7B7KZ/L5fEXZsU=;
+	s=k20260515; t=1796741150;
+	bh=uNlpzyaPdhF2e3HcyWU3cx3+15DyHnklsTKUxKZVQfA=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=chuZFrhX97OmLHhBVFV0bHEaIthuJzFJX4dwY3fM7To2pUICTTBOZwWAjy320vP8T
-	 MVan3+SmWcIm8orHowhZTD0htijZVO3MsOpt1RHMtD1AfWDZdgR4eh7Ba+hrXyOkqM
-	 sQwnF7kl77fcUjRoidLBANvkK1mmY1SQP1LChgDIFUJ4q4f8CjrC9zhlEoPfOlw+Y5
-	 wC2TWNRBxFUBQtqVkOsyxhLsqkv+0TDp0y+RSAzCVZXhv9St1u57+y48Ll6DuLlEEm
-	 EIh1nYbrv21YPvggXHZw41ZDd+VeRZTYVwnk0yk+bKTBHthZEKRrqVqeKSseAlKfU7
-	 hLCRhzSLRgB2A==
+	b=Fg7yTYSA5AuHUoqB1uXKE2wRXWSmFJbjB+fAApfkmOFunsaoRdcFCqXw77KBi5LWA
+	 WPHkXZTswmbJG5FtvCUy/Kvo3Y6wIE/EW7vbWw31aQPJW/hESFhndAn+TprcNsquKp
+	 a6FgWvJnMGTNQt6If9LBSV1z46VjsFIvphsowkt5MTHAJ2+hrin5S87dig+cKsSPTS
+	 NUHTNbQnbY9rWnWqMC7IkaQxi9C3F8QdTeQVidAmWGWO2FKa2gJV4uwhP+l0h5hb/f
+	 W81fD43FtaaYOXfm4i1QqogHczHGC0Qsuzcv6EfOsH4shva+oU4nyOIl5Dx9ZVJ9kV
+	 LWpJd8h9+NF3w==
 From: Jarkko Sakkinen <jarkko@kernel.org>
 To: fsdevel@vger.kernel.org
 Cc: Jarkko Sakkinen <jarkko@kernel.org>,
@@ -117,9 +117,9 @@ Cc: Jarkko Sakkinen <jarkko@kernel.org>,
 	Vincent Guittot <vincent.guittot@linaro.org>,
 	Yonghong Song <yonghong.song@linux.dev>,
 	Zygmunt Krynicki <zygmunt.krynicki@canonical.com>
-Subject: [RFC PATCH v12 09/30] userns: Factor out install_user_ns_cred()
-Date: Tue,  8 Dec 2026 16:44:39 +0200
-Message-ID: <20261208144501.1176622-10-jarkko@kernel.org>
+Subject: [RFC PATCH v12 10/30] nsproxy: Expose create_new_namespaces()
+Date: Tue,  8 Dec 2026 16:44:40 +0200
+Message-ID: <20261208144501.1176622-11-jarkko@kernel.org>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <20261208144501.1176622-1-jarkko@kernel.org>
 References: <20261208144501.1176622-1-jarkko@kernel.org>
@@ -134,77 +134,79 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-userns_install() updates a credential's owning user namespace and
-rebinds its ucounts inline, which cannot be reused by fork paths that
-switch a newly allocated child credential into a target user namespace.
+create_new_namespaces() is currently static to kernel/nsproxy.c,
+preventing callers outside kernel/nsproxy.c from constructing a child
+nsproxy without mutating a task.
 
-Factor this logic out into install_user_ns_cred() with a !CONFIG_USER_NS
-stub so callers outside kernel/user_namespace.c can install a target
-user namespace on a prepared struct cred.
+Expose create_new_namespaces() in <linux/nsproxy.h> so runfd()
+can allocate a detached namespace set from current.
 
 Co-developed-by: David Howells <dhowells@redhat.com>
 Signed-off-by: David Howells <dhowells@redhat.com>
 Signed-off-by: Jarkko Sakkinen <jarkko@kernel.org>
 ---
- include/linux/user_namespace.h |  7 +++++++
- kernel/user_namespace.c        | 12 ++++++++----
- 2 files changed, 15 insertions(+), 4 deletions(-)
+ include/linux/nsproxy.h |  4 ++++
+ kernel/nsproxy.c        | 24 +++++++++++++++++-------
+ 2 files changed, 21 insertions(+), 7 deletions(-)
 
-diff --git a/include/linux/user_namespace.h b/include/linux/user_namespace.h
-index 4b6c46b3db46..8c35f423f5ac 100644
---- a/include/linux/user_namespace.h
-+++ b/include/linux/user_namespace.h
-@@ -191,6 +191,7 @@ static inline struct user_namespace *get_user_ns(struct user_namespace *ns)
+diff --git a/include/linux/nsproxy.h b/include/linux/nsproxy.h
+index dc2447f5f092..d611c40cb4ce 100644
+--- a/include/linux/nsproxy.h
++++ b/include/linux/nsproxy.h
+@@ -12,6 +12,7 @@ struct ipc_namespace;
+ struct pid_namespace;
+ struct cgroup_namespace;
+ struct fs_struct;
++struct user_namespace;
+ 
+ /*
+  * A structure to contain pointers to all per-process
+@@ -92,6 +93,9 @@ static inline struct cred *nsset_cred(struct nsset *set)
+  *
+  */
+ 
++struct nsproxy *create_new_namespaces(u64 flags, struct task_struct *tsk,
++				      struct user_namespace *user_ns,
++				      struct fs_struct *new_fs);
+ int copy_namespaces(u64 flags, struct task_struct *tsk);
+ void switch_cred_namespaces(const struct cred *old, const struct cred *new);
+ void exit_nsproxy_namespaces(struct task_struct *tsk);
+diff --git a/kernel/nsproxy.c b/kernel/nsproxy.c
+index 2dcf105e8ee2..8e6f08f85050 100644
+--- a/kernel/nsproxy.c
++++ b/kernel/nsproxy.c
+@@ -80,14 +80,24 @@ void deactivate_nsproxy(struct nsproxy *ns)
+ 	nsproxy_free(ns);
  }
  
- extern int create_user_ns(struct cred *new);
-+int install_user_ns_cred(struct cred *cred, struct user_namespace *user_ns);
- extern int unshare_userns(unsigned long unshare_flags, struct cred **new_cred);
- extern void __put_user_ns(struct user_namespace *ns);
- 
-@@ -235,6 +236,12 @@ static inline int create_user_ns(struct cred *new)
- 	return -EINVAL;
- }
- 
-+static inline int install_user_ns_cred(struct cred *cred,
-+				       struct user_namespace *user_ns)
-+{
-+	return -EINVAL;
-+}
-+
- static inline int unshare_userns(unsigned long unshare_flags,
- 				 struct cred **new_cred)
+-/*
+- * Create new nsproxy and all of its the associated namespaces.
+- * Return the newly created nsproxy.  Do not attach this to the task,
+- * leave it to the caller to do proper locking and attach it to task.
++/**
++ * create_new_namespaces - create a detached namespace proxy
++ * @flags: 64-bit clone flags selecting which namespaces to create
++ * @tsk: current or an unpublished child being created by current
++ * @user_ns: owning user namespace for newly created namespaces
++ * @new_fs: private filesystem state to update for a new mount namespace,
++ *          or NULL to skip the update
++ *
++ * The caller validates the clone flags and checks permission to create the
++ * requested namespaces. The returned proxy is not attached to @tsk and holds
++ * passive namespace references. Release it with nsproxy_free() unless it has
++ * been activated, after which put_nsproxy() releases it.
++ *
++ * Return: The new namespace proxy or an ERR_PTR() on failure.
+  */
+-static struct nsproxy *create_new_namespaces(u64 flags,
+-	struct task_struct *tsk, struct user_namespace *user_ns,
+-	struct fs_struct *new_fs)
++struct nsproxy *create_new_namespaces(u64 flags, struct task_struct *tsk,
++				      struct user_namespace *user_ns,
++				      struct fs_struct *new_fs)
  {
-diff --git a/kernel/user_namespace.c b/kernel/user_namespace.c
-index b15cc0c62dba..4935192789ba 100644
---- a/kernel/user_namespace.c
-+++ b/kernel/user_namespace.c
-@@ -1559,6 +1559,13 @@ static void userns_put(struct ns_common *ns)
- 	put_user_ns(to_user_ns(ns));
- }
- 
-+int install_user_ns_cred(struct cred *cred, struct user_namespace *user_ns)
-+{
-+	put_user_ns(cred->user_ns);
-+	set_cred_user_ns(cred, get_user_ns(user_ns));
-+	return set_cred_ucounts(cred);
-+}
-+
- static int userns_install(struct nsset *nsset, struct ns_common *ns)
- {
- 	struct user_namespace *user_ns = to_user_ns(ns);
-@@ -1593,10 +1600,7 @@ static int userns_install(struct nsset *nsset, struct ns_common *ns)
- 	if (!cred)
- 		return -EINVAL;
- 
--	put_user_ns(cred->user_ns);
--	set_cred_user_ns(cred, get_user_ns(user_ns));
--
--	if (set_cred_ucounts(cred) < 0)
-+	if (install_user_ns_cred(cred, user_ns) < 0)
- 		return -EINVAL;
- 
- 	return 0;
+ 	struct nsproxy *new_nsp;
+ 	int err;
 -- 
 2.47.3
 
