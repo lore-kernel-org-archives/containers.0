@@ -1,45 +1,45 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796779522;
-	b=JDHTzwxAbKc/FWkkUybOd8zf05ilEX/jfli4li+C2chqdL+1GxV/xS41OUuSKkvLg9Nc
-	 iDAvkoOWfyOYzRTYQPZ1nLvkzEYBE3UTO/jZzhpVfK6o2BZmRVVERn6Xzg93hImiiF5iF
-	 HKHXeYXDjenIIDPbgatYe/uMBiHwMlhAX53Ijh7tniwe1SUmm5O+xn2ILnS35AZt2/2ZW
-	 Y/f8HiXasK9aUXgmOOipkrdpqchuIhoSKmqoXMLRiIEHbhAQ76XURslxE3D03NE6EwfRl
-	 VmbrvSyb/ZUAkIospJLk6iegE1kJQtbesF0omi1LvmX5OuRh643TbXquj9lCoJj2+/g==
+	t=1796780584;
+	b=xV9moC1DNw44TBX5ZS08rJk5vcbPnC8KwXY7WcSpZOpaROOefOrhjeriOA0WV4LVeayG
+	 pKoZUS+b9AWY2ysAZZLwQlFYQK0OJsJKuzxkbYPTFf+Us3AuyKImjm5ebakvFLQIQHKXN
+	 fZzO08wXkhAEPoJyXelHybwZWx5Y0mByjY0zFNIZxlrh2ICftEsrIAUlyHUf6WSnFK7I+
+	 05FLmhz880cy6sQ7qXPRt3X2VJRvoIV0fKQaXAOO+AipLxzQaPy4GIZWPzahq+YfP1uBf
+	 h9LN/K6Abbu0AAug23/LA7Pjxcze0lrQYMmAoYRvM76qpYnRQRE0xgF/Kze52oewgKg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796779522;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796780584;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=hXmkLI0hdBU8J1XoWJP3WWxkoSI6YXNi+BhQ8tXxTPE=;
-	b=5GlfQ22+D2/qttCyzivVLPMblcEQrKG7RuTscd5u6tJ7MQR9qzgRZxPQO0ff3kCnsjUq
-	 8lkE3MDhA6OrHrhwuD6EEQewXe4xrbt8iwP/3GwsjX5GrIZajJPOgx3t7VRjU8Snhr2Bp
-	 gDcZ8dB/aoU59HZL+joUyfMTsclY7I0SFzJv/Syr9l8rkZWmWhgoFc+t0iuHF33oYqMpS
-	 ip2CJ6ug+5UYpYWTEvnt17EfJywwCIRian1yqviAPdZFM1AYo49dkzBIBysJ5Y+pXSFFf
-	 sPHeY6J4Dk4NSFhIsg0De5xvSMoIN7/OCeZ4CsKv3034yJgUkJXyKDBQvjFaU0uydaA==
+	bh=aQKQfSsHlV90Z7WanqDHlPzqZfm5ZDyP2JrI8Lf6xcQ=;
+	b=ULcL8jedhaOiEUs2yBpy4v2c58+SOpVXXXzpq/Cx6o14SMeEFg++YI810zmnuElavp99
+	 p6H0r6CDz+DDBS6nbkzgd0KXd0sMVCNm1GW9wl1PLJDETKkgwdu5a1NU42180WxXu9U0C
+	 gZzoQ/+JxCkGuSGtPy6KGn/UAaU8Qr2o0E9XlFeHm+U6hlMdjkbCfNUGN+VQI8v4iUk+h
+	 MX+ruLUsQ/ZvPjj2KqPXR2Wj5i0C3rvs8YRxmNC0ydsydVwe5jT7KmvSxDLM+26GfXjj1
+	 h4Mk0kDiTngHZn++07EYWXPg5YOjNkFp7hvXjv+svGmj+N0wPRxI61n5Hqi31QqgZRA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="ny/aCSof";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CgFRZ+TN;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id BEB16606A31D;
-	Wed,  9 Dec 2026 01:25:22 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 3D164606A31D;
+	Wed,  9 Dec 2026 01:43:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ny/aCSof
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id D65E51F00936;
-	Wed,  9 Dec 2026 01:25:21 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CgFRZ+TN
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 0ECBD1F0092B;
+	Wed,  9 Dec 2026 01:43:03 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796779522;
-	bh=hXmkLI0hdBU8J1XoWJP3WWxkoSI6YXNi+BhQ8tXxTPE=;
+	s=k20260515; t=1796780583;
+	bh=aQKQfSsHlV90Z7WanqDHlPzqZfm5ZDyP2JrI8Lf6xcQ=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=ny/aCSofOK+WIW4ccDpSh7DgAoU0J3g0Nj5s84QdofJuUmwJ3CHLU/pZ9ZwxS/C6h
-	 EX3L95T6VLrSySEAm3XwBKZ2mEiHbr6g7mbzVRbLbwjGBivOc3Lbr39rU2Tw1sr5wV
-	 6jSbRsIXb8+vukMH0W4CIw3icSZfCIM5Zy8KHdJEZnOwweO0B8nzmm7BgNnXTu+2rP
-	 YeYaZRvbVuro6AjME4FvOzeJhKxTHcgSfz+ShT7CG2O99ONzkkHw5cwx9TqLdIozgD
-	 20EIrHG4KoRklJD5PRVuY23RMQWu37HeYRWE7nhB1jCRcSKBqVeGVeAFlHjLNx9Ozp
-	 RQCyT9Kf5ONsg==
-Date: Wed, 9 Dec 2026 03:25:18 +0200
+	b=CgFRZ+TN3hDJC7tiuPPzD7lb3tym/DWgZpe8EKqN03S2eWblpcG+ujOVOD1IUSCgr
+	 FYhWrU8lQOWJs7cbJ9ZA8eUNziC28QOxuf61tpnVDIQSvdDGv1hiTPxNb9FT7uukIX
+	 /qdjUy8uPAviTai76vpNtPL4SmiOo+Rd/6KkKIzkutG5kaVwdFCFlQodxFVgoWQatJ
+	 4TdC5wRdU/fpFQeKuFSs+1vUhUVtPhTMEXRBH57ALu8UrznGOYkorIsrvJcsYtU27F
+	 D+mAEgbK7hx7TXpFuK+cd7mcbh0EK0DUVzZBrKAB3JuLKfqIMuEMSSxH0LC42JPMWW
+	 94Hf7tTVkcz6A==
+Date: Wed, 9 Dec 2026 03:43:00 +0200
 From: Jarkko Sakkinen <jarkko@kernel.org>
 To: fsdevel@vger.kernel.org
 Cc: bpf@vger.kernel.org, containers@lists.linux.dev,
@@ -105,9 +105,10 @@ Cc: bpf@vger.kernel.org, containers@lists.linux.dev,
 	Yonghong Song <yonghong.song@linux.dev>,
 	Zygmunt Krynicki <zygmunt.krynicki@canonical.com>
 Subject: Re: [RFC PATCH v12 00/30] runfd: Staged PID 1 execution
-Message-ID: <axit_jH7TaDSkzkE@kernel.org>
+Message-ID: <axiyJGxQSObSNuj7@kernel.org>
 References: <20261208144501.1176622-1-jarkko@kernel.org>
  <axirN3FwHMSZ1AYN@kernel.org>
+ <axit_jH7TaDSkzkE@kernel.org>
 X-Mailing-List: containers@lists.linux.dev
 List-Id: <containers.lists.linux.dev>
 List-Post: <mailto:containers@lists.linux.dev>
@@ -119,51 +120,68 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <axirN3FwHMSZ1AYN@kernel.org>
+In-Reply-To: <axit_jH7TaDSkzkE@kernel.org>
 
-On Wed, Dec 09, 2026 at 03:13:31AM +0200, Jarkko Sakkinen wrote:
-> On Tue, Dec 08, 2026 at 04:44:30PM +0200, Jarkko Sakkinen wrote:
-> > This is an outcome of my own analysis, which I'm quite happy about after
-> > all this, as I could understand the role of Cells finaly, and harmonize
-> > the architecture accordingly. My personal take is that the sum is better
-> > than its parts.
+On Wed, Dec 09, 2026 at 03:25:22AM +0200, Jarkko Sakkinen wrote:
+> On Wed, Dec 09, 2026 at 03:13:31AM +0200, Jarkko Sakkinen wrote:
+> > On Tue, Dec 08, 2026 at 04:44:30PM +0200, Jarkko Sakkinen wrote:
+> > > This is an outcome of my own analysis, which I'm quite happy about after
+> > > all this, as I could understand the role of Cells finaly, and harmonize
+> > > the architecture accordingly. My personal take is that the sum is better
+> > > than its parts.
+> > > 
+> > > This is a pretty good ending for this season. I think, despite the mayhem,
+> > > it was good that I took this to the end up to this point. I would never
+> > > have been able to understand Cells as well as I do now, and get is
+> > > value, if I had not gone through the rabbit hole. I'll just leave it
+> > > there.
+> > > 
+> > > Hope this provides some insight, regardless of standing point on this
+> > > matter. The definition of Cells can be freely corrected as I just wrote
+> > > down my informal understanding of it.
+> > > 
+> > > Thank you.
 > > 
-> > This is a pretty good ending for this season. I think, despite the mayhem,
-> > it was good that I took this to the end up to this point. I would never
-> > have been able to understand Cells as well as I do now, and get is
-> > value, if I had not gone through the rabbit hole. I'll just leave it
-> > there.
+> > I can promise to provide 8 month window for as critical issues as this.
+> > This was the max wait-window.
 > > 
-> > Hope this provides some insight, regardless of standing point on this
-> > matter. The definition of Cells can be freely corrected as I just wrote
-> > down my informal understanding of it.
+> > To have longer windows I would have to stop thinking or reading about
+> > anything. For me this was more like a frustrating itch than anything
+> > else.
 > > 
-> > Thank you.
+> > I would assume that it is very common sense to think kernel having two
+> > tracks for process containment:
+> > 
+> > 1. A faster track to provide tools that are considered but do not
+> >    require anything massive for kernel that it already dos not have.
+> > 2. A slower track focused on making the management of containers better
+> >    and more secure. The faster track should aim not to cause any
+> >    bottelenecks over here.
+> > 
+> > Just with vim, patching Chromium sandbox took me 15 minutes, and last
+> > time I've looked Chromium's source code was 2011. Trace derived
+> > sequence diagrams for anything I put this on hard to not get in
+> > balance. They look boringly same.
+> > 
+> > This tells me that give it to bot and they can mass patch like hell.
 > 
-> I can promise to provide 8 month window for as critical issues as this.
-> This was the max wait-window.
-> 
-> To have longer windows I would have to stop thinking or reading about
-> anything. For me this was more like a frustrating itch than anything
-> else.
-> 
-> I would assume that it is very common sense to think kernel having two
-> tracks for process containment:
-> 
-> 1. A faster track to provide tools that are considered but do not
->    require anything massive for kernel that it already dos not have.
-> 2. A slower track focused on making the management of containers better
->    and more secure. The faster track should aim not to cause any
->    bottelenecks over here.
-> 
-> Just with vim, patching Chromium sandbox took me 15 minutes, and last
-> time I've looked Chromium's source code was 2011. Trace derived
-> sequence diagrams for anything I put this on hard to not get in
-> balance. They look boringly same.
-> 
-> This tells me that give it to bot and they can mass patch like hell.
+> Try it with an agent harness. If you do use my tree over patch set for
+> up to date version, which is just bug fixes because uAPI is good.
 
-Try it with an agent harness. If you do use my tree over patch set for
-up to date version, which is just bug fixes because uAPI is good.
+Cells is neither enforced to use this. My Cells example was to
+only so what is imaginable rather than what I think it should
+be.
+
+There are two possible futures here:
+
+A. Cells would use runs.
+B. Calls would not use runs.
+
+In the future B, it would be quite likely that Cells ought to be
+for more data center centric use cases and fbrun() at the other
+end. Nothing wrong in that.
+
+Cells is not designed for what fbrun() is good at, and that goes
+in the both ways.
 
 Br, Jarkko
