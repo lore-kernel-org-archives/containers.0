@@ -1,48 +1,48 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796912362;
-	b=RoBNxqCIPAG1EtJ7ormzfHzhbvb+8XPmjjSHt1DihAkgLtDhMg+rO7+NsauVlFnMucce
-	 8DVI9D3QnlPOlPiEmjfHPOdCT3BcxxySD0C6d+xZS3yE22/BC2C/tHD7gNcHzGS/cyJNo
-	 zuxpYz5X7KzVWYAAQKFvsA8yD3TeE2DkpBXEGjayg8xQYrdOeNoDrWOPEr6aLuY7/283x
-	 80kwV9GIN9d1W9xcQfLVe7w1kE8xASyfyR4BMspcLzrwk0JgJlrtqUEzz05vUyqCgGqSr
-	 VK4mvWZz4F2+0UIoFrUWLZc/dZ87dKjNpxdYbfyOcQyOWh3NiIQYeU5sCN/Dr4rw1uQ==
+	t=1796912809;
+	b=ci6dkUipJvGb3YrGk6gqxHZbdtV1nRjxXCPBARd2PtEXXi0oAMwUBQ/l4QLMzpB9ugt6
+	 F3dMP9w375M+oNdXrznU09fsgHGREgoV8eI0PxCU9FEfIRbNgePA4CPj1MJkx2uRFY2Kb
+	 47xTE2toD8CdLIW7GQP9XQTCFb2NnceJaerGRr5oXfULTqQCJk9Cxc/+59Hr9YF4FwSSO
+	 K1BX7FuQjoSU6QGE9u9kNbDH99K/Y9oVssJZXue7qV7Q4+ZwI/p3kp9qlr87MyvMrO9a0
+	 SwFdOpvt+tvjny6eH5l3Q8C7Sml9vaukYVA+xN2mHKX+2lWkv9RvLvgmMWFVPC5p17g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796912362;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796912809;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=xtvBFmsveVa/NodLZhMmr5ifOJnuYYeLu7g2lhgV1eU=;
-	b=kFt+3s3kvWLyPO0UsEzI+3aNz81RKpn6YNjMBPnfZO7pwnG7a3CJroa6u/pbCzSVFpRw
-	 ezeRDss+8S0toukk35UsfHUDQbX4E495xsoDQnN2jGG4/DNMMCyRtAyh7U8QAmTzFxLcb
-	 MlivcOixw6IUPEsSyaMdR2p8okgyjGcXfh5NZNc0eWFlOo5jwsTnFkfJWLuQ7ylCfYBzY
-	 oqz3o3waQuVzNvGFgQQan3UAVBXb4KnBLsvJrh46+5h/7aW1bY40Mb7MCZeZyjMKxv1C8
-	 rq+XcnHo//Sf4GwR91qzb0cB7lhzAAc1JZtkt4RSDJIGIO3J8WLC1D/suYh+d2X/c9A==
+	bh=pdfLAVvUElXJBks5pHJYj7iBhHUT+OltpLjfnZvcrzw=;
+	b=edNJl0muDDF9C10yZoiIyLPLI89hyK2UtOEpzEzHN5cSp5SuIkZlLKaKyN9iSaqRGjC8
+	 leiHXT0BLv+TGCjrZlAlfKN0heb2LjC/Y+hVaGV2NONFrAlQhIOOqqHZ3cA7VeZCPMnsG
+	 dSLAGpN9bvjQIn+KhbpJD2RcQfQZeykon7liATqkrLOWLjQXZ+dhTA7HDxxTgBBFbbKVr
+	 GR1mO9mJ+v2Tir+qJ7zNsVsEYDFM5IU1wO4SNjIhQh84OSVZAegrmiMZutI1nSn2nmV3V
+	 14kANnar8dB7ZnP7MLM2/93fC5L+aKYAFhd6qBswR7xmPH0RP5TYEGsMWjMpx5zLjHA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EJXTLURO;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eiQ2BERJ;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 719CA606A327;
-	Thu, 10 Dec 2026 14:19:22 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C7D9D606A31D;
+	Thu, 10 Dec 2026 14:26:49 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EJXTLURO
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B7FC71F0092B;
-	Thu, 10 Dec 2026 14:19:16 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eiQ2BERJ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E8E4A1F00936;
+	Thu, 10 Dec 2026 14:26:43 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796912362;
-	bh=xtvBFmsveVa/NodLZhMmr5ifOJnuYYeLu7g2lhgV1eU=;
+	s=k20260515; t=1796912809;
+	bh=pdfLAVvUElXJBks5pHJYj7iBhHUT+OltpLjfnZvcrzw=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=EJXTLURO9fIsZKeJ0OPNS98fc6v2ZRNXFnbJ+sPWU2nx9o6Qym6xSgHO0uNy992be
-	 dQjCia+G7RM2Pb12be+QbAWu26qBOrQmVhY4gZwNlXgsjO5Ktj/I8OajhOYJDQx8Dy
-	 L3jdRNRl2miG/h0NMLUj6mYIrSr4I8cKp7u3siJK1PB3HyLiZhdO1wTHbVBRoyQLCw
-	 AKc1oNgmJsbRk9RyBc1H8oO0etF6dBPgq74arMYhWuemiV6YKrMH1sCMTXnt3IHUyA
-	 Ln4ekIZO4QNCLR/FTzVyo/GSAgCqcdVG9XoXmB0y9yEnwS6A+9guzSpYsGAj7eejhP
-	 eM1kNC9YTH65w==
-Date: Thu, 10 Dec 2026 15:19:14 +0100
+	b=eiQ2BERJ8Xb+c4XKjTh7Mtfb8tdGts/EEFIDKANs9a2YWw9LAfI1Ufj68ORMjeda8
+	 RooYDRzltkccgz5GnQHxGTzpywp+Ek+lDTC3IGN2cyDE4t+2Tsim3yQcA3UrmKHt73
+	 v2SFrqIL/98qrYvaTnKP4r+rmZkFuOaN10Lx2r+wIbNdHObebjneBi2xuVJP9Vhk2/
+	 hKyakbbcb5E+knmf2SmbMR2UyCmVKBUplxoxyM0EiyP/fCXYXHW4/Q/x589Isqqisj
+	 JMVyBR4ykMbT4PAsVAM5yPYaJadRFA7gg+I24uvbnFAhZtA3x8LgPTUVQhVX//RltP
+	 XlnEgw6R3CvIQ==
+Date: Thu, 10 Dec 2026 15:26:41 +0100
 From: Christian Brauner <brauner@kernel.org>
-To: Andy Lutomirski <luto@amacapital.net>
-Cc: Andy Lutomirski <luto@kernel.org>, 
+To: Andy Lutomirski <luto@kernel.org>
+Cc: selinux@vger.kernel.org, apparmor@lists.ubuntu.com, 
 	"Hallgrimur H. Gunnarsson" <halg@google.com>, Serge Hallyn <sergeh@kernel.org>, 
 	Paul Moore <paul@paul-moore.com>, James Morris <jmorris@namei.org>, 
 	David Howells <dhowells@redhat.com>, Jarkko Sakkinen <jarkko@kernel.org>, Kees Cook <kees@kernel.org>, 
@@ -55,12 +55,13 @@ Cc: Andy Lutomirski <luto@kernel.org>,
 	containers@lists.linux.dev, keyrings@vger.kernel.org, 
 	"open list:DOCUMENTATION" <linux-doc@vger.kernel.org>, 
 	"open list:KERNEL SELFTEST FRAMEWORK" <linux-kselftest@vger.kernel.org>, LKML <linux-kernel@vger.kernel.org>
-Subject: Re: [PATCH v2 1/4] userns: introduce capability bounding set for
- user namespaces
-Message-ID: <20261210-badezimmer-wegbleiben-skaten-999eab1fea1c@brauner>
-References: <CALCETrV=zSxb6sgA08DLiK2bQovdMEj9ycG=Cc71mLn2C5Pgeg@mail.gmail.com>
- <20261130-panisch-betreffen-gehasst-54fc826abec6@brauner>
- <CALCETrVWx-AmSSSqe8CBRHKaRXYSyiquboRgP_d+7KwNcNFRAA@mail.gmail.com>
+Subject: Re: CLONE_CLEAR_NNP (Re: [PATCH v2 1/4] userns: introduce capability
+ bounding set for user namespaces)
+Message-ID: <20261210-winkt-yuppie-angezapft-4e63c719dbba@brauner>
+References: <CALCETrVHsA8uW3sPiR2x6oucq-be9eqB_QZSvK3=s8qUF2MiLg@mail.gmail.com>
+ <20261201-raufen-belieben-seegurke-8f2da01d79b0@brauner>
+ <CALCETrUM=gdZBmVkx0T0Vf+hLmqkgPDbUTnLW17dEaiK5DhMdA@mail.gmail.com>
+ <CALCETrWV++G_o_NaThrMM7e4AQ4cduBC3bRuiCHpm3MgReW1Wg@mail.gmail.com>
 X-Mailing-List: containers@lists.linux.dev
 List-Id: <containers.lists.linux.dev>
 List-Post: <mailto:containers@lists.linux.dev>
@@ -72,36 +73,25 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <CALCETrVWx-AmSSSqe8CBRHKaRXYSyiquboRgP_d+7KwNcNFRAA@mail.gmail.com>
+In-Reply-To: <CALCETrWV++G_o_NaThrMM7e4AQ4cduBC3bRuiCHpm3MgReW1Wg@mail.gmail.com>
 
-On Mon, Nov 30, 2026 at 10:59:47AM -0800, Andy Lutomirski wrote:
-> I don't think that, say, splitting CAP_MOUNT_PROC_NOTPIDONLY into a
-> new bit using the existing capability system is straightforward.  I
-> suppose we could say that CAP_SYS_ADMIN also grants it, but then we
-> have sort of the same issue as with NNP: there is lots of existing
-> code, including things that will live in containers, that wants
-> CAP_SYS_ADMIN and won't know how to handle having only a subset of
-> that subset does not involve having the literal CAP_SYS_ADMIN bit set.
+On Tue, Dec 01, 2026 at 02:38:33PM -0800, Andy Lutomirski wrote:
+> I'm thinking that this isn't a problem (except with LSMs, and I have
+> that covered).  So I actually suggest relaxing the rule so that
+> CLONE_PIDFD_AUTOKILL | CLONE_NEWUSER | CLONE_CLEAR_NNP is also
+> allowed, mostly for consistency.  (I'm less comfortable with it
+> without the CLONE_CLEAR_NNP part because that would bypass LSMs, at
+> least the way I've structured it.)
+> 
+> What do you think?
 
-Hm, it is what we did for CAP_BPF, CAP_PERFMON and CAP_CHECKPOINT_RESTORE
-though. CAP_SYS_ADMIN keeps granting everything it grants today and the new
-capability grants only the subset.
+Yeah, that sounds totally fine. The caller owns the new user namespace.
+Which means they have CAP_KILL over everything. So they can already
+kill(2) whatever autokill would kill.
 
-This means nothing that runs with CAP_SYS_ADMIN now changes. And code that
-insists the CAP_SYS_ADMIN bit only breaks if someone hands it the new
-capability instead of CAP_SYS_ADMIN. That's an opt-in by whoever sets up the
-container and it's on them to make sure their workload copes?
-
-And don't eprivs have the same problem, just worse? With eprivs a task
-has CAP_SYS_ADMIN and the operation still fails because some EPRIV_* bit
-is off. And since nothing looks at the capability sets yet can tell why.
-So with a split capability the task at least sees that it doesn't have
-CAP_SYS_ADMIN.
-
-> (Even people's fingers typing --cap-add=CAP_SYS_ADMIN will get
-> confused.  I even have a script that does that for reasons that I
-> consider to be utterly ludicrous.)
-
---cap-add=CAP_SYS_ADMIN keeps doing exactly what it does today though?
+And the child can't circumvent this by exec'ing something setuid.
+bprm_fill_uid() ignores s*id bits when the file's owner isn't mapped and
+an unprivileged caller can't map host root. And fscaps only grant
+capabilities in the child's user namespace.
 
 -- 
