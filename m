@@ -1,45 +1,45 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796928804;
-	b=cd2Jmr8ezJ/40NYY/prH/yfFIxMWyKs1W6Z6eU97Jj9ccgc+1VGEcmcbL+2T+AoEnvlS
-	 Q4T4Qkn+sujSF0dxVYWP4sAW6iDuTA7ZdeFPXbs9gprnep71fAQKVGIDZRQ4eIGaubbVD
-	 M3Jkk4o7J5v6XWG2l/xIjvW8EUjcUtgMpsDShTHao//hel5cZ6BqNnfsZoWuyD/SWDhk1
-	 +pkV20t1qj+WmOHYnFy+SBpULlj75jpitP9Ic9lp6nJxXPUL6l5O4K3jyx/P7nCnZqw+9
-	 S8YPfbuJpKQEbrcGlALgGef7XJ1Nb7wUXyAn/Q3QxEmak0GH3aWnNlDKrlKTXXKRXPg==
+	t=1796930313;
+	b=34tYomqKSTEP9ErNEFay3yCdCy5RiFEthDnNqbL/Zpkbc93DBRHacmt1O+3oGw7Ywv7D
+	 VnMUt/LP60Cx9eNTQJUrdGlnq1ixhBWDlTnnLQplzZ8/Wy+BVc/QG0IfeBM52tgb2PN2H
+	 mvM5bZszXlkB8fNBVnOnbJaZxfplyEvXTB6Zn1IBJdpucswz2R1dpVWVI5f/4woBSr2oR
+	 JrltrfyQ/UAVkzVGY14OvCYzVrBMTavRn4OKC8RLIECanlGy2Xhro0he9Qj5Y/7bMdF9U
+	 d2NssJHM5darhtXB8BfaxfelzPUekmXjyxeS7lknGtzeR5G8d5BcWIqsyeXEBuF+TgA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796928804;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796930313;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=kPNgLC6w3BmUdiEEg7ovT64cIsHO9aoR4lWi+liqa68=;
-	b=qcXzyy0z9bPwsWwKQNzDIAWsvUAqzfI16Ot0BKnAorAovRG8okKbdydZDZWJmyXxTlCS
-	 koGs3ssVOI0QSpz/tWYAqL38IAF8ylXs2wX9eA9Sp06FKFYl++BoVoW7o4S/3Q9Rvpq+1
-	 WDMaijeRgtTCIc0g0n5LQ1I6R5+zR8ZacbeM/+4iWzbakHvcJmwL9pDasGX9bLRLeCjFa
-	 H+06kyRoSlcxjArYAqo/Ct+s6uKEQWglxToRTZ9l85yumepBjfGWAJoaHPcfIX7RJSl3L
-	 A+IFA9GCm4up5BzU1RH8oBTex2/C9SIH8tV6lzGmFR95+NtYF68zuw9NXTbDQBh1fvA==
+	bh=buuupCnWnsLz6jja8alYws49hluiPuXbnktmI1DmyrI=;
+	b=NUr5Emep4fOwlIWEHQOPMMVYtV/4tyagEDGiMFr1n+4ykZScCWpxzCCXvIswMrGDmsx4
+	 TsBaBvimQTXLYwzy9PmBr4QkPN2d7Vl6kgJy+mGkCqNZXe1VViNNCxm0GQqbdgPuwwMa3
+	 UbW0kob/04sKrAY9sFKO+sGKBRRZ0u77p6Pp1crPQ0IfpLPuLxr+KEJq3hDCbtEIvC8E3
+	 9qV4iD2e6RIiN3QenwAjEcscyMfEX2x8OynUT30j1VRDfuXKwmdbXV/Do08dsQD1JrG0X
+	 MAyAV0Rm8i4ToSOK7o9IUtojFrl9D8LCCuQ1BhJnmXf1/fNzKpPF7uuGGVkAu+vQnZA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NakbgmiB;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FSW4pitH;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 102B8606A325;
-	Thu, 10 Dec 2026 18:53:23 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 2D500606A31A;
+	Thu, 10 Dec 2026 19:18:33 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NakbgmiB
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 01B4A1F00936;
-	Thu, 10 Dec 2026 18:53:23 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FSW4pitH
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 4BCC11F0092B;
+	Thu, 10 Dec 2026 19:18:32 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796928803;
-	bh=kPNgLC6w3BmUdiEEg7ovT64cIsHO9aoR4lWi+liqa68=;
+	s=k20260515; t=1796930313;
+	bh=buuupCnWnsLz6jja8alYws49hluiPuXbnktmI1DmyrI=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=NakbgmiBA9JzUzUphikJxzd7COGxX2CcQIGgqJIF4IQeFmvgtHnu2t5Q5CoOsyojG
-	 OrC8t5nl/Ck2PJlEK9NoRxxmBwqr+QLMtb+SadtCl8xa/8j07GRYuXDTK4ea092w3L
-	 g8WOtgAPsnorthGkBSSdmFZUlYz5NQuotXdkA16gTf+x61cALkCmP+hJ/Kzxc/pgWJ
-	 ELo7BDIGyt1I0GvXnry5QYtajZLT+fspvdV8/b3rPLSRlFldFeLgcIZyjmkisNiEF0
-	 QGG0qbJz0hmtZAW2LW/lSVplJVMfv0y/qXN6VrLDRS3RZJV/8se0b5E4kEYbAVnpOI
-	 TVM88pDWFPsQg==
-Date: Thu, 10 Dec 2026 20:53:20 +0200
+	b=FSW4pitHs3vMqdwhBW+BPUTtC/v+g1WQrrdiQ+uo71W9n2PqkSos5R0OdHCkpA9im
+	 0lSDSS/xHzBN6fjBmMP0TQL63ZfrxMr6Yw7v9SiRef5u5c1C1ToH0FsQZvABb33Pbj
+	 p1H6twlSJD+I9dakaLJuUyGIdgbQApVHytParAG2Y8LBae8/hAaOGMvn0WJ2Sih02J
+	 tnhIuMMpxemkmT4lJb/RKq4Ek6qFn1M98MV6aQqyON7e/qffKbtGmGJRbATKcTJsx1
+	 5z6czMjRaW5j53EPJO2TgzE2IdK9sW0OIH8u3dSv9e1mujtGfDJIkFz7JWsAEasYvH
+	 zfeYnazdDgt5g==
+Date: Thu, 10 Dec 2026 21:18:29 +0200
 From: Jarkko Sakkinen <jarkko@kernel.org>
 To: Christian Brauner <brauner@kernel.org>
 Cc: fsdevel@vger.kernel.org, bpf@vger.kernel.org,
@@ -104,10 +104,11 @@ Cc: fsdevel@vger.kernel.org, bpf@vger.kernel.org,
 	Yonghong Song <yonghong.song@linux.dev>,
 	Zygmunt Krynicki <zygmunt.krynicki@canonical.com>
 Subject: Re: [RFC PATCH v12 00/30] runfd: Staged PID 1 execution
-Message-ID: <axr1IIQ1PW3blocC@kernel.org>
+Message-ID: <axr7BcCcQtp38e02@kernel.org>
 References: <20261208144501.1176622-1-jarkko@kernel.org>
  <20261210-navigieren-gondel-sitzgelegenheit-0c14e6f83929@brauner>
  <axr0NyxXtY4UpjH1@kernel.org>
+ <axr1IIQ1PW3blocC@kernel.org>
 X-Mailing-List: containers@lists.linux.dev
 List-Id: <containers.lists.linux.dev>
 List-Post: <mailto:containers@lists.linux.dev>
@@ -119,34 +120,53 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <axr0NyxXtY4UpjH1@kernel.org>
+In-Reply-To: <axr1IIQ1PW3blocC@kernel.org>
 
-On Thu, Dec 10, 2026 at 08:49:32PM +0200, Jarkko Sakkinen wrote:
-> On Thu, Dec 10, 2026 at 01:50:55PM +0100, Christian Brauner wrote:
-> > And stop brain-storming solutions on-list.
+On Thu, Dec 10, 2026 at 08:53:24PM +0200, Jarkko Sakkinen wrote:
+> On Thu, Dec 10, 2026 at 08:49:32PM +0200, Jarkko Sakkinen wrote:
+> > On Thu, Dec 10, 2026 at 01:50:55PM +0100, Christian Brauner wrote:
+> > > And stop brain-storming solutions on-list.
+> > 
+> > Thanks for the response. I'll go this through and improve the test that
+> > I've been developing for artificial concurrent runs so that the state
+> > graph has chance to end up some of the conditions. By doing that the
+> > feature will improve along the way, or shows that it is not feasible.
+> > 
+> > I'll make the test itself run with mainline, with runfd, and later on
+> > with cells.  I can test runfd and cells even  with the same running
+> > kernel, which gives fourth test target.
+> > 
+> > Some of the issues in this patch set that you mentioned have been fixed
+> > but it is not the main focal point anymore. It can passively improve
+> > in the process.
+> > 
+> > I have a few possible bugs written down that I need recheck outside of
+> > this feature (or actually source is yet to be confirmed). One of more
+> > obvious looking I posted already yesterday for vdso/timens, which popped
+> > up by reading call traces of test, not through failing test. Sent it
+> > just in case, not 100% sure but at least Sashiko confirmed it.
 > 
-> Thanks for the response. I'll go this through and improve the test that
-> I've been developing for artificial concurrent runs so that the state
-> graph has chance to end up some of the conditions. By doing that the
-> feature will improve along the way, or shows that it is not feasible.
-> 
-> I'll make the test itself run with mainline, with runfd, and later on
-> with cells.  I can test runfd and cells even  with the same running
-> kernel, which gives fourth test target.
-> 
-> Some of the issues in this patch set that you mentioned have been fixed
-> but it is not the main focal point anymore. It can passively improve
-> in the process.
-> 
-> I have a few possible bugs written down that I need recheck outside of
-> this feature (or actually source is yet to be confirmed). One of more
-> obvious looking I posted already yesterday for vdso/timens, which popped
-> up by reading call traces of test, not through failing test. Sent it
-> just in case, not 100% sure but at least Sashiko confirmed it.
+> Or browsing source code while going to through call graph of successful
+> runs to be exact. Not a merit of the test since I just by chance found
+> it but good reference point for improving the concurrent version, like
+> are all the remarks you made.
 
-Or browsing source code while going to through call graph of successful
-runs to be exact. Not a merit of the test since I just by chance found
-it but good reference point for improving the concurrent version, like
-are all the remarks you made.
+It would require more time to fully agree or disagree on everything, and
+when I do that I use testing route rather than this route. The only part
+that I disagree without proper investigation at first is that no effort
+was done but it is not relevant and I'm fine for you think to have an
+opposite opinion on that. However, I don't think this is 100% true
+fact, that's all.
+
+When trying out Chromium it was still nice to be able to easily reorder
+the initialization path so that the the end point for namespace
+configuration is clone3(). Something is definitely needed to make this
+possible. And it does not have to be runfd().
+
+Also the myriad ways people use namespaces improperly is a large mass as
+a whole, which cannot be ignored given low cost of exploitation. I'm
+more interested on this mass, not proper use of OCI runtimes, and
+hopefully we'll get there. I'm not living inside data center, and
+at home most "smart" gadgets is part of this myriad category.
 
 Br, Jarkko
