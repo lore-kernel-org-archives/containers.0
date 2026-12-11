@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796935030;
-	b=DnzNyRA1+Aqtv9gSQ0a8MwJyCJiBX+4mqVn2NW+u+9sGL/pWGDysbeL2nKOt5JZ4vjrw
-	 my5mrGUHx+as61ZzMu/L9YSN0RGjJCgMj4RU9IJNCzD8SBH8ZJtVZxliOkzGqfKJg227x
-	 m755fE1/6cpG56pAkuvLLKdksxk4ff9M0UuwEnnTI5DDTJu1AnypFq9xhMaa8YXZqF9l9
-	 P4fiwYpA/Sdgb6YE0AYh/44qgRyWF435JU3Q/OYFJsBkdcAmYJ3u9vn/o9IG871BYTLEg
-	 Z0abUcbcTUw3AxQ0c3kQLdyp4jJTYNzcxG5hBQFHhAnbbfCAv6lh53xsYSnuZGPLJ/Q==
+	t=1796991101;
+	b=4K/SFRJVl3YqdgsyyXYO37V3yqN0GYk9VcY5T9+AvYOaFNs0TClW4Nwnbb2FMJ7bcrs8
+	 qWegRM/zoOHTbZfEmKq5tu1TtLg+3GhdgOlBhPvsgOa9efL0HqzaRflNXS/PiK0omF3/2
+	 JPeVTVyOOWpxJgv6WVtSl0PXEreAhoEclB/CgL/WpYcSLoEfOy1viFLCGZNYe/oHbvU6l
+	 uT6lEsVmQCERovZMXlUzhwbkzlMOpWqbpxoOtkl7Aj9wrckjJ26vp2J+OYVhbx2nQNbNy
+	 p9N9zkuUFDvshkToiZHQAFATo1+04JvtmdGzF3gLeA2smAUcZIr3JU4wqbsQgVC5brg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796935030;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796991101;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=J9kBmYqLaNIIn0omuBhlvpvMwngkxn+ePmtB35K6FSo=;
-	b=bGC8W3S6DZQGFoyvDQ8BlkdAjDXlG1XuuDFiWTjfFvWxdTmLQ45z51N6TqInSU4WPIWI
-	 ac1t3e1Vn4CYPxROikDtO+2zHiHBSdu27A2R/iYjMMO1r3a3MyemPzh00rNejDGN30L3d
-	 +kkbKdiVmp6BOQSwa8vXUNyETb+VqvP/hRWyad73fXgyouKraas8Dc/it/LUfOohKtzk/
-	 CW2iszZYSIT4d6Rj02l7CCEmOVoq0TMUPYeqhk855qkVGko5US/J0u2xqXKhEpUGjnp2E
-	 O+edQInxXiEw8mG45eq0N7FH9iC4YZgDwOPJPQ5wnqkbxo8UClQMsC/2xfe8TvCkLXg==
+	bh=fmgqzfDG56rcFi/zIhaQVJOH/buSFKjPXK4LK1o78U8=;
+	b=ZAWTVX6CvEO0p7E32hkvDCdYuWUVfLjTR2BsiWOnh3scmNU9JjHefsFEAZI6e52r3I9Q
+	 gLU3I+s9vgN5g6sxgrgCes91b0ZzgyojtqCQzkPURjwkt7thhGjQxtDH1ewlTgDU6Izl+
+	 UKjicNDLGEWFbe+NQnQlehJbjfrz+XJM9NaHPzScERQ5JHPoGysMoIhgNeF0jiX1DEKRN
+	 U9xyQkDJo6rjwF+sJKRi2hy/9CDs5Hv91If2WjRCjgRu0sEKXhBG1gMlLoYBRf4PRZass
+	 pcGVlH5WvizoZPC1PHkgPI25NeRipYkwWuOO38LY1yARL4TcAj5ilGUAlw34gxM2Ilg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AL+n+zKi;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hzDmqSnY;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 45C30606A31A;
-	Thu, 10 Dec 2026 20:37:09 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 47165606A32F;
+	Fri, 11 Dec 2026 12:11:41 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AL+n+zKi
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 087761F00936;
-	Thu, 10 Dec 2026 20:37:09 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hzDmqSnY
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 442A81F0092B;
+	Fri, 11 Dec 2026 12:11:40 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796935029;
-	bh=J9kBmYqLaNIIn0omuBhlvpvMwngkxn+ePmtB35K6FSo=;
+	s=k20260515; t=1796991100;
+	bh=fmgqzfDG56rcFi/zIhaQVJOH/buSFKjPXK4LK1o78U8=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=AL+n+zKiiHOH2RDvhl4yHd1bl7lyqcbM/l2be7Pg2xSQyz2eC+DDp6PmlwTfOkQ3t
-	 1rGeWP/v0VKJcgr2gCnTyeZPN50AJx+qg4CKFAw0uAzJ5E1q292RpvmKkF4gjuMkiE
-	 ke3h9QqozLY1pCA3VpBHEhSD4PZ17UFFaMM0hk+z3vse8A9O0fhiw5w7LWGxfGzm2u
-	 aJTSSnf59sXlj1PVASXd+nn49K239lngyjwAN90lS72xvMFP8W+9ZXq4AQ5eF6uZi4
-	 Gqyh2vTQ+dEVlT12vFZrJJf4axfeW/XkTZKAjOvWeTSDdoNKD0ptiNjpUGcTM6wJkP
-	 aFtI5HdwiZbVQ==
-Date: Thu, 10 Dec 2026 22:37:05 +0200
+	b=hzDmqSnYmCSIhPafJXnRggmGVUWLoo3FySiGWqB51GZE7+eCbQkgCiVUGOAcn2FJY
+	 AktDZI8bdR5c5PPnA/EDz/qbyqRjlYeVXVWTif3U3V1v3mocpoDg3d3R64pojNaw0M
+	 +MYYa7S/BpqupMn51x8v9WTYRrSFxJcOY8s01/PqIYIl+oM1YbfiJbZbkb+fIK0NSP
+	 rInG3psdIBMYWqEfmVSbVt3+fAxcH1dx+Awi+4wL+7qjOyVGUANwGA59XLHh5bBATs
+	 JVHHtv35oNcZB8kG56+n8Hh/7pp0isELvPNgazPU8TVO5UGcy64LYNQytLJo+rKopq
+	 uopubRiwBBUcQ==
+Date: Fri, 11 Dec 2026 14:11:37 +0200
 From: Jarkko Sakkinen <jarkko@kernel.org>
-To: "David Hildenbrand (Arm)" <david@kernel.org>
+To: Christian Brauner <brauner@kernel.org>
 Cc: fsdevel@vger.kernel.org, bpf@vger.kernel.org,
 	containers@lists.linux.dev, linux-api@vger.kernel.org,
 	linux-arch@vger.kernel.org, linux-doc@vger.kernel.org,
@@ -58,8 +58,8 @@ Cc: fsdevel@vger.kernel.org, bpf@vger.kernel.org,
 	Arnd Bergmann <arnd@arndb.de>,
 	Baolin Wang <baolin.wang@linux.alibaba.com>,
 	Ben Segall <bsegall@google.com>,
-	Christian Brauner <brauner@kernel.org>,
 	Daniel Borkmann <daniel@iogearbox.net>,
+	David Hildenbrand <david@kernel.org>,
 	David Howells <dhowells@redhat.com>,
 	David Woodhouse <dwmw2@infradead.org>,
 	Davidlohr Bueso <dave@stgolabs.net>,
@@ -104,12 +104,12 @@ Cc: fsdevel@vger.kernel.org, bpf@vger.kernel.org,
 	Yonghong Song <yonghong.song@linux.dev>,
 	Zygmunt Krynicki <zygmunt.krynicki@canonical.com>
 Subject: Re: [RFC PATCH v12 00/30] runfd: Staged PID 1 execution
-Message-ID: <axsNca3_e5hoHtJq@kernel.org>
+Message-ID: <axvoeawj1Ct2MGaF@kernel.org>
 References: <20261208144501.1176622-1-jarkko@kernel.org>
- <axirN3FwHMSZ1AYN@kernel.org>
- <axit_jH7TaDSkzkE@kernel.org>
- <axiyJGxQSObSNuj7@kernel.org>
- <c37788b4-952b-4fef-a196-3ede47e4fb4c@kernel.org>
+ <20261210-navigieren-gondel-sitzgelegenheit-0c14e6f83929@brauner>
+ <axr0NyxXtY4UpjH1@kernel.org>
+ <axr1IIQ1PW3blocC@kernel.org>
+ <axr7BcCcQtp38e02@kernel.org>
 X-Mailing-List: containers@lists.linux.dev
 List-Id: <containers.lists.linux.dev>
 List-Post: <mailto:containers@lists.linux.dev>
@@ -121,92 +121,54 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <c37788b4-952b-4fef-a196-3ede47e4fb4c@kernel.org>
+In-Reply-To: <axr7BcCcQtp38e02@kernel.org>
 
-On Thu, Dec 10, 2026 at 01:08:59PM +0100, David Hildenbrand (Arm) wrote:
-> On 12/9/26 02:43, Jarkko Sakkinen wrote:
-> > On Wed, Dec 09, 2026 at 03:25:22AM +0200, Jarkko Sakkinen wrote:
-> >> On Wed, Dec 09, 2026 at 03:13:31AM +0200, Jarkko Sakkinen wrote:
-> >>>
-> >>> I can promise to provide 8 month window for as critical issues as this.
-> >>> This was the max wait-window.
-> >>>
-> >>> To have longer windows I would have to stop thinking or reading about
-> >>> anything. For me this was more like a frustrating itch than anything
-> >>> else.
-> >>>
-> >>> I would assume that it is very common sense to think kernel having two
-> >>> tracks for process containment:
-> >>>
-> >>> 1. A faster track to provide tools that are considered but do not
-> >>>    require anything massive for kernel that it already dos not have.
-> >>> 2. A slower track focused on making the management of containers better
-> >>>    and more secure. The faster track should aim not to cause any
-> >>>    bottelenecks over here.
-> >>>
-> >>> Just with vim, patching Chromium sandbox took me 15 minutes, and last
-> >>> time I've looked Chromium's source code was 2011. Trace derived
-> >>> sequence diagrams for anything I put this on hard to not get in
-> >>> balance. They look boringly same.
-> >>>
-> >>> This tells me that give it to bot and they can mass patch like hell.
-> >>
-> >> Try it with an agent harness. If you do use my tree over patch set for
-> >> up to date version, which is just bug fixes because uAPI is good.
-> > 
-> > Cells is neither enforced to use this. My Cells example was to
-> > only so what is imaginable rather than what I think it should
-> > be.
-> > 
-> > There are two possible futures here:
-> > 
-> > A. Cells would use runs.
-> > B. Calls would not use runs.
-> > 
-> > In the future B, it would be quite likely that Cells ought to be
-> > for more data center centric use cases and fbrun() at the other
-> > end. Nothing wrong in that.
-> > 
-> > Cells is not designed for what fbrun() is good at, and that goes
-> > in the both ways.
+On Thu, Dec 10, 2026 at 09:18:29PM +0200, Jarkko Sakkinen wrote:
+> > Or browsing source code while going to through call graph of successful
+> > runs to be exact. Not a merit of the test since I just by chance found
+> > it but good reference point for improving the concurrent version, like
+> > are all the remarks you made.
 > 
-> I suggest to stop talking to yourself on the mailing list.
-> 
-> It annoys people.
-> 
-> To the point that I will put you on my spamlist if this continues.
+> It would require more time to fully agree or disagree on everything, and
+> when I do that I use testing route rather than this route. The only part
+> that I disagree without proper investigation at first is that no effort
+> was done but it is not relevant and I'm fine for you think to have an
+> opposite opinion on that. However, I don't think this is 100% true
+> fact, that's all.
 
-I answered to Christian what I'll do with this but here's the
-summary because I can give you heads up how this will continue:
+I'll do something harmless to work as progress meter that can be checked
+or ignored that I'll retain in 'runfd' branch and update when there is
+need to add an entry, or fix an existing entry:
 
-1. Improve the test. I'm developing concurrent artificial runs,
-   improving failing case recovery, as I want to simulate also
-   that instead of collapse on assertion.
-   
-   I also want to add Cells into this over time.
-2. I'll fix the bugs that come along. One fix was sent, due
-   investigation of succesful run tho but it's a start.
-3. That will as a side-effect likely mature this feature; or
-   alternatively drive into conclusion that it's a no-go.
-4. The main cornern is not good, enterprise use of namespaces.
-   It's the large mass of myriadic, i.e. not high standards,
-   use of namespaces, which is progressively cheaper to
-   exploit.
+1. validate.c: this will have deterministic tests for review comments
+   starting from 2017 up to your response. It exposes couple of aspects:
 
-This is "v13" of the patch set series. which leads to some mainline
-bug fixes at worst at the other end of the spectrum, up to to subset of
-characteristics making sense for the mainline.
+   1. If the test captures the review issue, then it is evidence
+      (note: not using the word 'proof') that review comment having
+      been addressed.
+   2. If the test does not capture the review issue, then it is
+      evidence that I've failed to capture the gist of an issue.
 
-It's good to maintain the branch, since feature is not huge, and do
-generally useful QA work around the topic, and also as it is based on
-non-conflicting choices with Cells, and can be compiled into same
-kernel (by tweaking only syscall numbers and cosmetic stuff).
-I.e., four test targets for edge cases.
+   This way the effort is exposed and open for critique. It can be
+   always checked from tools/testing/selftests/runfd/validate.c at
+   'runfd' branch.
+2. stress.c: the stress test which I'll. I'm working on improving the
+   state graph model, and making it progressively more concurrent,
+   and doing more dynamic stuff like live mounts etc.
 
-Just heads up for the spamlist decision but this is how it will
-go in the foreseeable future. In the process I learned a lot abot
-Cell's implementation and I'd hope to see some integrations for
-it but that's not my treat but I'm looking forward to try it
-out.
+   The approach is to try to do recovery on expected failure like it
+   was real software instead of unit test alike assert style. This
+   provides more interesting data from expected failures.
+
+   I'm right now uppgrading the test to have runfdless containers,
+   so that I can run it with a mainline or distribution kernel.
+
+This way I can occasionally revisit this branch, and if someone wants
+re-use or upgrade  e.g., NS_SET_IDMAP, then validation.c can be
+referenced to check its status.
+
+I'd believe these are for common good and fairplay goals that cannot
+cause any harm whatsoever. This is what I'll do and submit bug fixes
+if found during the process.
 
 Br, Jarkko
